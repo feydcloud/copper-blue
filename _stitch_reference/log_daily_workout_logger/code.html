@@ -1,0 +1,983 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0F14">
+  <meta name="description" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:title" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:description" content="Offline-only dark-mode dumbbell workout tracker with Ghost Sets, PR detection, and anatomical muscle tracking.">
+  <meta property="og:type" content="website">
+  <title>Copper Blue — Log Workout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#3B82F6',
+        'on-electric-blue': '#061224',
+        'warm-copper': '#C8754B',
+        'on-warm-copper': '#0B0F14',
+        'primary': '#3B82F6',
+        'primary-bright': '#60A5FA',
+        'on-primary': '#061224',
+        'primary-container': '#162C52',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#C8754B',
+        'on-secondary': '#0B0F14',
+        'secondary-container': '#3A2318',
+        'on-secondary-container': '#F6D3C1',
+        'tertiary': '#25BFAD',
+        'on-tertiary': '#00201C',
+        'tertiary-container': '#0B332E',
+        'on-tertiary-container': '#B4FFF1',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#0B2E22',
+        'on-success-container': '#BEFFDB',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#33220B',
+        'on-warning-container': '#FFEEDE',
+        'accent-indigo': '#7C87F3',
+        'on-accent-indigo': '#000767',
+        'accent-indigo-container': '#1B214A',
+        'on-accent-indigo-container': '#E0E0FF',
+        'surface': '#0B0F14',
+        'on-surface': '#F1F5F9',
+        'surface-container-low': '#131922',
+        'surface-container': '#171F2B',
+        'surface-container-high': '#1E2736',
+        'surface-container-highest': '#2A3548',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#78859B',
+        'outline-variant': '#1E293B',
+        'error': '#EF4444',
+        'on-error': '#0B0F14',
+        'error-container': '#451A1A',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'sans': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'display': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'headline': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'title': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'body': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'label': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'mono': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        'editorial': ['"New York"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; } .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .slashed-zero { font-variant-numeric: tabular-nums slashed-zero; } .hanging-quote { hanging-punctuation: first last; } [hidden] { display: none !important; } input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; } input[type="number"] { -moz-appearance: textfield; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div id="page-shell" class="min-h-[884px] max-w-md mx-auto flex flex-col px-page-margin pt-gutter-xl pb-28 gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-[100svh]">
+
+    <!-- Top Header: Today's Split Day, Switch/Edit Split, Auto-saved Indicator -->
+    <header class="flex flex-col gap-gutter-sm">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <span id="log-split-label" data-design-text-token="label-md" class="font-label text-label-md text-primary">UL (Upper/Lower)</span>
+          <h1 id="workout-today-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Upper Body A</h1>
+        </div>
+
+        <button id="switch-split-btn" type="button" aria-expanded="false" aria-controls="switch-split-panel" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-surface-container-high text-on-surface px-3.5 py-2 font-label text-label-md transition-all duration-150 ease-out hover:bg-surface-container-highest active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-md">Switch/Edit Split</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-tertiary-container px-2.5 py-1 text-on-tertiary-container whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-tertiary shadow-sm shadow-tertiary/50"></span>
+          <span id="autosave-status" data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Auto-saved • Session Recovery active</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero">Sat, Dec 19</span>
+      </div>
+    </header>
+
+    <!-- Collapsible Switch/Edit Split Panel -->
+    <section id="switch-split-panel" hidden aria-label="Switch or edit split" class="rounded-lg bg-surface-container-low border border-primary/40 p-gutter-lg flex flex-col gap-gutter-md transition-opacity duration-150">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Switch Today’s Session</span>
+        <a href="../equipment-split-editor/EquipmentSplitEditor.html" class="font-label text-label-sm font-semibold text-primary whitespace-nowrap hover:underline">Edit in Settings →</a>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-day="Upper Body A" class="day-swap-btn whitespace-nowrap rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-sm font-semibold">Upper Body A</button>
+        <button type="button" data-day="Lower Body A" class="day-swap-btn whitespace-nowrap rounded-full bg-surface-container-high text-on-surface-variant px-3 py-1 font-label text-label-sm font-medium hover:text-on-surface">Lower Body A</button>
+        <button type="button" data-day="Upper Body B" class="day-swap-btn whitespace-nowrap rounded-full bg-surface-container-high text-on-surface-variant px-3 py-1 font-label text-label-sm font-medium hover:text-on-surface">Upper Body B</button>
+        <button type="button" data-day="Rest Day" class="day-swap-btn whitespace-nowrap rounded-full bg-surface-container-high text-on-surface-variant px-3 py-1 font-label text-label-sm font-medium hover:text-on-surface">Rest Day</button>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Quick-Add Exercise</span>
+        <div id="quick-add-list" class="flex flex-wrap gap-1.5">
+          <button type="button" data-ex="Rear Delt Fly" data-muscles="Rear Delts" data-weight="10" data-reps="15" data-badge="Tick 2 • 20°" class="add-ex-btn whitespace-nowrap rounded-full bg-surface-container-high text-on-surface px-3 py-1 font-label text-label-sm font-medium hover:bg-surface-container-highest">+ Rear Delt Fly</button>
+          <button type="button" data-ex="Heavy DB Shrug" data-muscles="Traps" data-weight="30" data-reps="12" data-badge="Standing" class="add-ex-btn whitespace-nowrap rounded-full bg-surface-container-high text-on-surface px-3 py-1 font-label text-label-sm font-medium hover:bg-surface-container-highest">+ Heavy DB Shrug</button>
+          <button type="button" data-ex="DB Hammer Curl" data-muscles="Forearms • Biceps" data-weight="15" data-reps="12" data-badge="Standing" class="add-ex-btn whitespace-nowrap rounded-full bg-surface-container-high text-on-surface px-3 py-1 font-label text-label-sm font-medium hover:bg-surface-container-highest">+ DB Hammer Curl</button>
+          <button type="button" data-ex="Back Extension" data-muscles="Lower Back" data-weight="15" data-reps="12" data-badge="45° Bench" class="add-ex-btn whitespace-nowrap rounded-full bg-surface-container-high text-on-surface px-3 py-1 font-label text-label-sm font-medium hover:bg-surface-container-highest">+ Back Extension</button>
+          <button type="button" data-ex="DB Hip Thrust" data-muscles="Glutes • Hamstrings" data-weight="35" data-reps="10" data-badge="Flat Bench" class="add-ex-btn whitespace-nowrap rounded-full bg-surface-container-high text-on-surface px-3 py-1 font-label text-label-sm font-medium hover:bg-surface-container-highest">+ DB Hip Thrust</button>
+          <button type="button" data-ex="Standing Calf Raise" data-muscles="Calves" data-weight="25" data-reps="15" data-badge="Step Block" class="add-ex-btn whitespace-nowrap rounded-full bg-surface-container-high text-on-surface px-3 py-1 font-label text-label-sm font-medium hover:bg-surface-container-highest">+ Standing Calf Raise</button>
+          <button type="button" data-ex="Cable Woodchopper" data-muscles="Obliques • Abs" data-weight="12.5" data-reps="14" data-badge="Standing" class="add-ex-btn whitespace-nowrap rounded-full bg-surface-container-high text-on-surface px-3 py-1 font-label text-label-sm font-medium hover:bg-surface-container-highest">+ Cable Woodchopper</button>
+          <button type="button" data-ex="Incline DB Curl" data-muscles="Biceps" data-weight="12.5" data-reps="10" data-badge="Tick 3 • 30°" class="add-ex-btn whitespace-nowrap rounded-full bg-surface-container-high text-on-surface px-3 py-1 font-label text-label-sm font-medium hover:bg-surface-container-highest">+ Incline DB Curl</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weight Throttle Step Bar (1 / 2.5 / 5 kg for 2-dumbbell setup) -->
+    <section aria-label="Weight Throttle Step" class="rounded-md bg-surface-container-low px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-1.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">swipe</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Weight Throttle</span>
+      </div>
+      <div id="throttle-group" role="radiogroup" aria-label="Weight step size" class="inline-flex items-center gap-1 rounded-full bg-surface-container-high p-0.5">
+        <button type="button" data-step="1" aria-checked="false" class="throttle-btn rounded-full px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero whitespace-nowrap transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">1 kg</button>
+        <button type="button" data-step="2.5" aria-checked="true" class="throttle-btn rounded-full px-2.5 py-1 font-mono text-mono-sm bg-gradient-to-r from-primary to-primary-bright text-on-primary shadow-sm shadow-primary/25 tabular-nums slashed-zero whitespace-nowrap transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">2.5 kg</button>
+        <button type="button" data-step="5" aria-checked="false" class="throttle-btn rounded-full px-2.5 py-1 font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero whitespace-nowrap transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">5 kg</button>
+        <button id="throttle-rack-btn" type="button" data-step="rack" aria-checked="false" class="throttle-btn rounded-full px-2.5 py-1 font-label text-label-sm font-medium text-on-surface-variant whitespace-nowrap transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">My DBs</button>
+      </div>
+    </section>
+
+    <!-- Exercise Cards (Real-time auto-save, no bottom submit button) -->
+    <main id="exercise-list" class="flex flex-col gap-gutter-md">
+
+      <!-- Exercise 1 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Incline DB Press</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Chest • Front Delts</span>
+          </div>
+          <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="tick-badge shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-1 font-mono text-mono-sm tabular-nums slashed-zero transition-all duration-150 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="mono-sm">Tick 3 • 30°</span>
+          </button>
+        </header>
+
+        <!-- Column Headers -->
+        <div class="grid grid-cols-[1fr_64px_68px] items-center gap-gutter-sm text-on-surface-variant px-1">
+          <span id="dumbbell-col-label" data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Dumbbell (kg)</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-center">Reps</span>
+          <span class="w-16 sr-only">Actions</span>
+        </div>
+
+        <div class="sets-container flex flex-col gap-gutter-sm">
+          <!-- Set 1 (Live PR Detection - Completed & Locked) -->
+          <div class="set-row flex flex-col gap-1.5 rounded-md bg-gradient-to-br from-secondary-container/40 to-surface-container p-2.5 border border-secondary/50 shadow-md shadow-secondary/20 transition-all duration-150" data-locked="true">
+            <div class="flex items-center justify-between px-1">
+              <span data-design-text-token="label-sm" class="set-num font-label text-label-sm font-semibold text-secondary tabular-nums slashed-zero">Set 1</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-secondary-container to-secondary/30 text-on-secondary-container border border-secondary/60 shadow-sm shadow-secondary/30 px-2.5 py-0.5 whitespace-nowrap">
+                <span class="material-symbols-outlined text-[13px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+                <span id="pr-badge-label" data-design-text-token="label-sm" class="font-label text-label-sm font-semibold tabular-nums slashed-zero">PR +2.5kg</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-[1fr_64px_68px] items-center gap-gutter-sm">
+              <div role="group" aria-label="Set 1 Dumbbell Weight" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="stepper-group inline-flex items-center justify-between gap-1 rounded-DEFAULT bg-surface-container-high p-1 opacity-80 transition-opacity duration-150">
+                <button type="button" disabled aria-label="Decrease weight" class="step-down inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container-low text-on-surface hover:bg-surface-container-highest transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary opacity-35 pointer-events-none">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" disabled readonly inputmode="decimal" min="0" max="100" step="2.5" value="25" aria-label="Weight kg" class="weight-input w-12 bg-transparent border-0 text-center font-mono text-mono-md text-on-surface tabular-nums slashed-zero p-0 focus:ring-0 opacity-75 cursor-not-allowed">
+                <button type="button" disabled aria-label="Increase weight" class="step-up inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container-low text-primary hover:bg-surface-container-highest transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary opacity-35 pointer-events-none">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+              <input type="number" disabled readonly inputmode="numeric" value="10" aria-label="Set 1 Reps" class="reps-input w-full h-9 rounded-DEFAULT bg-surface-container-high border-0 text-center font-mono text-mono-md text-on-surface tabular-nums slashed-zero focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary opacity-75 cursor-not-allowed">
+              <div class="flex items-center justify-end gap-1">
+                <button type="button" hidden aria-label="Delete set 1" title="Delete set 1" class="set-delete inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-error border border-outline-variant/60 transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                </button>
+                <button type="button" aria-label="Set 1 completed" aria-pressed="true" disabled class="set-check inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-gradient-to-br from-primary to-primary-bright text-on-primary shadow-sm shadow-primary/30 transition-all duration-150 pointer-events-none">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                </button>
+                <button type="button" aria-label="Edit set 1" title="Edit set 1" class="set-edit inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant/60 transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Set 2 (Editable) -->
+          <div class="set-row flex flex-col gap-1.5 rounded-md bg-surface-container p-2.5 transition-all duration-150" data-locked="false">
+            <div class="flex items-center justify-between px-1">
+              <span data-design-text-token="label-sm" class="set-num font-label text-label-sm font-semibold text-on-surface-variant tabular-nums slashed-zero">Set 2</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-primary">Beat Last Set</span>
+            </div>
+            <div class="grid grid-cols-[1fr_64px_68px] items-center gap-gutter-sm">
+              <div role="group" aria-label="Set 2 Dumbbell Weight" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="stepper-group inline-flex items-center justify-between gap-1 rounded-DEFAULT bg-surface-container-high p-1 transition-opacity duration-150">
+                <button type="button" aria-label="Decrease weight" class="step-down inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container-low text-on-surface hover:bg-surface-container-highest transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" inputmode="decimal" min="0" max="100" step="2.5" value="22.5" aria-label="Weight kg" class="weight-input w-12 bg-transparent border-0 text-center font-mono text-mono-md text-on-surface-variant tabular-nums slashed-zero p-0 focus:ring-0">
+                <button type="button" aria-label="Increase weight" class="step-up inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container-low text-primary hover:bg-surface-container-highest transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+              <input type="number" inputmode="numeric" value="8" aria-label="Set 2 Reps" class="reps-input w-full h-9 rounded-DEFAULT bg-surface-container-high border-0 text-center font-mono text-mono-md text-on-surface-variant tabular-nums slashed-zero focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="flex items-center justify-end gap-1">
+                <button type="button" aria-label="Delete set 2" title="Delete set 2" class="set-delete inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-error border border-outline-variant/60 transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                </button>
+                <button type="button" aria-label="Mark set 2 complete" aria-pressed="false" class="set-check inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                </button>
+                <button type="button" hidden aria-label="Edit set 2" title="Edit set 2" class="set-edit inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant/60 transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="add-set-btn w-full inline-flex items-center justify-center gap-1.5 rounded-DEFAULT bg-surface-container hover:bg-surface-container-high border border-outline-variant/60 py-2 font-label text-label-sm font-medium text-primary transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          <span>Add Set</span>
+        </button>
+      </article>
+
+      <!-- Exercise 2 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Chest-Supported Row</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Lats • Upper Back</span>
+          </div>
+          <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="tick-badge shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-1 font-mono text-mono-sm tabular-nums slashed-zero transition-all duration-150 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="mono-sm">Tick 2 • 20°</span>
+          </button>
+        </header>
+
+        <div class="sets-container flex flex-col gap-gutter-sm">
+          <div class="set-row flex flex-col gap-1.5 rounded-md bg-surface-container p-2.5 transition-all duration-150" data-locked="true">
+            <div class="flex items-center justify-between px-1">
+              <span data-design-text-token="label-sm" class="set-num font-label text-label-sm font-semibold text-on-surface-variant tabular-nums slashed-zero">Set 1</span>
+            </div>
+            <div class="grid grid-cols-[1fr_64px_68px] items-center gap-gutter-sm">
+              <div role="group" aria-label="Row Set 1 Weight" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="stepper-group inline-flex items-center justify-between gap-1 rounded-DEFAULT bg-surface-container-high p-1 opacity-80 transition-opacity duration-150">
+                <button type="button" disabled aria-label="Decrease weight" class="step-down inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container-low text-on-surface hover:bg-surface-container-highest transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary opacity-35 pointer-events-none">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" disabled readonly inputmode="decimal" min="0" max="100" step="2.5" value="25" aria-label="Weight kg" class="weight-input w-12 bg-transparent border-0 text-center font-mono text-mono-md text-on-surface tabular-nums slashed-zero p-0 focus:ring-0 opacity-75 cursor-not-allowed">
+                <button type="button" disabled aria-label="Increase weight" class="step-up inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container-low text-primary hover:bg-surface-container-highest transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary opacity-35 pointer-events-none">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+              <input type="number" disabled readonly inputmode="numeric" value="12" aria-label="Row Set 1 Reps" class="reps-input w-full h-9 rounded-DEFAULT bg-surface-container-high border-0 text-center font-mono text-mono-md text-on-surface tabular-nums slashed-zero focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary opacity-75 cursor-not-allowed">
+              <div class="flex items-center justify-end gap-1">
+                <button type="button" hidden aria-label="Delete row set 1" title="Delete row set 1" class="set-delete inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-error border border-outline-variant/60 transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                </button>
+                <button type="button" aria-label="Row set 1 completed" aria-pressed="true" disabled class="set-check inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-gradient-to-br from-primary to-primary-bright text-on-primary shadow-sm shadow-primary/30 transition-all duration-150 pointer-events-none">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                </button>
+                <button type="button" aria-label="Edit row set 1" title="Edit row set 1" class="set-edit inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant/60 transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="add-set-btn w-full inline-flex items-center justify-center gap-1.5 rounded-DEFAULT bg-surface-container hover:bg-surface-container-high border border-outline-variant/60 py-2 font-label text-label-sm font-medium text-primary transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          <span>Add Set</span>
+        </button>
+      </article>
+
+      <!-- Exercise 3 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">DB Lateral Raise</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Side Delts</span>
+          </div>
+          <span class="shrink-0 whitespace-nowrap inline-flex items-center rounded-full bg-surface-container-high text-on-surface-variant px-2.5 py-1 font-mono text-mono-sm">Standing</span>
+        </header>
+
+        <div class="sets-container flex flex-col gap-gutter-sm">
+          <div class="set-row flex flex-col gap-1.5 rounded-md bg-surface-container p-2.5 transition-all duration-150" data-locked="false">
+            <div class="flex items-center justify-between px-1">
+              <span data-design-text-token="label-sm" class="set-num font-label text-label-sm font-semibold text-on-surface-variant tabular-nums slashed-zero">Set 1</span>
+            </div>
+            <div class="grid grid-cols-[1fr_64px_68px] items-center gap-gutter-sm">
+              <div role="group" aria-label="Lateral Raise Set 1 Weight" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="stepper-group inline-flex items-center justify-between gap-1 rounded-DEFAULT bg-surface-container-high p-1 transition-opacity duration-150">
+                <button type="button" aria-label="Decrease weight" class="step-down inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container-low text-on-surface hover:bg-surface-container-highest transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                </button>
+                <input type="number" inputmode="decimal" min="0" max="100" step="2.5" value="10" aria-label="Weight kg" class="weight-input w-12 bg-transparent border-0 text-center font-mono text-mono-md text-on-surface-variant tabular-nums slashed-zero p-0 focus:ring-0">
+                <button type="button" aria-label="Increase weight" class="step-up inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container-low text-primary hover:bg-surface-container-highest transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+              <input type="number" inputmode="numeric" value="15" aria-label="Lateral Raise Set 1 Reps" class="reps-input w-full h-9 rounded-DEFAULT bg-surface-container-high border-0 text-center font-mono text-mono-md text-on-surface-variant tabular-nums slashed-zero focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="flex items-center justify-end gap-1">
+                <button type="button" aria-label="Delete lateral raise set 1" title="Delete set 1" class="set-delete inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-error border border-outline-variant/60 transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                </button>
+                <button type="button" aria-label="Mark lateral raise set 1 complete" aria-pressed="false" class="set-check inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                </button>
+                <button type="button" hidden aria-label="Edit lateral raise set 1" title="Edit set 1" class="set-edit inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant/60 transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="add-set-btn w-full inline-flex items-center justify-center gap-1.5 rounded-DEFAULT bg-surface-container hover:bg-surface-container-high border border-outline-variant/60 py-2 font-label text-label-sm font-medium text-primary transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          <span>Add Set</span>
+        </button>
+      </article>
+
+    </main>
+
+  </div>
+
+  <!-- Consistent 5-Tab Floating Pill Navigation Bar -->
+  <nav id="main-nav" aria-label="Main navigation" class="fixed bottom-4 inset-x-0 z-30 px-4 pointer-events-none">
+    <div class="pointer-events-auto max-w-xs mx-auto grid grid-cols-5 items-center gap-1 rounded-full bg-surface-container-low border border-outline-variant shadow-lg p-1.5">
+      <a href="../home-workout-logger/HomeWorkoutLogger.html" aria-label="Home" title="Home" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+      </a>
+      <a href="../log-workout/LogWorkout.html" aria-current="page" aria-label="Log Workout" title="Log Workout" class="flex items-center justify-center h-11 rounded-full bg-primary text-on-primary shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add</span>
+      </a>
+      <a href="../muscle-tracking/MuscleTracking.html" aria-label="Muscle Tracking" title="Muscle Tracking" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">accessibility_new</span>
+      </a>
+      <a href="../history-stats/HistoryStats.html" aria-label="History &amp; Stats" title="History &amp; Stats" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+      </a>
+      <a href="../equipment-split-editor/EquipmentSplitEditor.html" aria-label="Profile &amp; Settings" title="Profile &amp; Settings" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const savedSplit = localStorage.getItem('cb_split');
+      const splitLabel = document.getElementById('log-split-label');
+      if (savedSplit && splitLabel) splitLabel.textContent = savedSplit;
+
+      const autosaveEl = document.getElementById('autosave-status');
+      let saveTimer = null;
+      function markSaved(msg) {
+        if (!autosaveEl) return;
+        autosaveEl.textContent = msg || 'Saved just now • Session Recovery active';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          autosaveEl.textContent = 'Auto-saved • Session Recovery active';
+        }, 1800);
+      }
+
+      const switchBtn = document.getElementById('switch-split-btn');
+      const switchPanel = document.getElementById('switch-split-panel');
+      if (switchBtn && switchPanel) {
+        switchBtn.addEventListener('click', () => {
+          const open = switchPanel.hidden;
+          switchPanel.hidden = !open;
+          switchBtn.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      function extractSessionTitle(raw, fallback = 'Upper Body A') {
+        let cur = raw;
+        for (let i = 0; i < 5; i++) {
+          if (!cur || typeof cur !== 'string') break;
+          const trimmed = cur.trim();
+          if (!trimmed.startsWith('{')) return trimmed;
+          try {
+            const parsed = JSON.parse(trimmed);
+            if (parsed && typeof parsed === 'object' && parsed.title) {
+              cur = parsed.title;
+            } else {
+              return fallback;
+            }
+          } catch (e) {
+            return fallback;
+          }
+        }
+        return (typeof cur === 'string' && !cur.trim().startsWith('{')) ? cur.trim() : fallback;
+      }
+
+      const workoutTitle = document.getElementById('workout-today-title');
+      const savedSession = localStorage.getItem('cb_today_session');
+      if (savedSession && workoutTitle) {
+        workoutTitle.textContent = extractSessionTitle(savedSession, 'Upper Body A');
+      }
+
+      const repeatRaw = localStorage.getItem('cb_repeat_workout');
+      if (repeatRaw) {
+        try {
+          const rep = JSON.parse(repeatRaw);
+          if (rep && rep.title && workoutTitle) {
+            workoutTitle.textContent = rep.title;
+            localStorage.setItem('cb_today_session', rep.title);
+            markSaved(`Loaded ${rep.title} • Session Recovery active`);
+          }
+          localStorage.removeItem('cb_repeat_workout');
+        } catch (e) {}
+      }
+
+      const exerciseList = document.getElementById('exercise-list');
+      const dayTemplates = {
+        'Upper Body A': [
+          { name: 'Incline DB Press', muscles: 'Chest • Front Delts', badge: 'Tick 3 • 30°', tickable: true, sets: [{ w: 25, r: 10 }, { w: 22.5, r: 8 }] },
+          { name: 'Chest-Supported Row', muscles: 'Lats • Upper Back', badge: 'Tick 2 • 20°', tickable: true, sets: [{ w: 25, r: 12 }] },
+          { name: 'DB Lateral Raise', muscles: 'Side Delts', badge: 'Standing', tickable: false, sets: [{ w: 10, r: 15 }] }
+        ],
+        'Lower Body A': [
+          { name: 'Bulgarian Split Squat', muscles: 'Quads • Glutes', badge: 'Flat Bench', tickable: false, sets: [{ w: 22.5, r: 10 }, { w: 22.5, r: 10 }] },
+          { name: 'DB Hip Thrust', muscles: 'Glutes • Hamstrings', badge: 'Flat Bench', tickable: false, sets: [{ w: 35, r: 12 }, { w: 35, r: 10 }] },
+          { name: 'Standing Calf Raise', muscles: 'Calves', badge: 'Step Block', tickable: false, sets: [{ w: 25, r: 15 }] }
+        ],
+        'Upper Body B': [
+          { name: 'Seated DB Shoulder Press', muscles: 'Front Delts • Triceps', badge: 'Tick 4 • 45°', tickable: true, sets: [{ w: 20, r: 10 }, { w: 20, r: 8 }] },
+          { name: 'Rear Delt Fly', muscles: 'Rear Delts • Upper Back', badge: 'Tick 2 • 20°', tickable: true, sets: [{ w: 10, r: 15 }] },
+          { name: 'Heavy DB Shrug', muscles: 'Traps • Forearms', badge: 'Standing', tickable: false, sets: [{ w: 30, r: 12 }] }
+        ],
+        'Rest Day': []
+      };
+
+      function getBenchTicks() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem('cb_bench_ticks'));
+          if (Array.isArray(parsed) && parsed.length) {
+            return parsed.map((t, i) => `Tick ${i} • ${t.deg}°`);
+          }
+        } catch (e) {}
+        return ['Tick 0 • 0°', 'Tick 1 • 15°', 'Tick 2 • 20°', 'Tick 3 • 30°', 'Tick 4 • 45°'];
+      }
+      function wireTickBadges(root) {
+        root.querySelectorAll('.tick-badge').forEach((badge) => {
+          badge.addEventListener('click', () => {
+            const ticks = getBenchTicks();
+            const span = badge.querySelector('span') || badge;
+            const idx = ticks.indexOf(span.textContent.trim());
+            const next = ticks[(idx + 1) % ticks.length];
+            span.textContent = next;
+            markSaved(`Bench ${next} • Auto-saved`);
+            syncTodaySession();
+          });
+        });
+      }
+
+      function renderDaySession(dayName) {
+        if (!exerciseList) return;
+        const tpl = dayTemplates[dayName];
+        if (!tpl) return;
+        if (!tpl.length) {
+          exerciseList.innerHTML = `<div class="rounded-lg bg-surface-container-low border border-tertiary/40 p-gutter-lg flex flex-col items-center text-center gap-gutter-sm"><span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-tertiary-container text-tertiary"><span class="material-symbols-outlined text-[24px]" aria-hidden="true">self_improvement</span></span><h2 class="font-title text-title-lg text-on-surface">Active Recovery Day</h2><p class="font-body text-body-md text-on-surface-variant">Let your primary muscle groups recover. Focus on light mobility, hydration, and sleep.</p></div>`;
+          syncTodaySession();
+          return;
+        }
+        exerciseList.innerHTML = '';
+        tpl.forEach((ex) => {
+          const card = document.createElement('article');
+          card.className = 'rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md';
+          const badgeHtml = ex.tickable
+            ? `<button type="button" class="tick-badge shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-1 font-mono text-mono-sm tabular-nums slashed-zero transition-all duration-150 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span>${ex.badge}</span></button>`
+            : `<span class="shrink-0 whitespace-nowrap inline-flex items-center rounded-full bg-surface-container-high text-on-surface-variant px-2.5 py-1 font-mono text-mono-sm">${ex.badge}</span>`;
+          const rowsHtml = ex.sets.map((s, idx) => `<div class="set-row flex flex-col gap-1.5 rounded-md bg-surface-container p-2.5 transition-all duration-150" data-locked="false"><div class="flex items-center justify-between px-1"><span class="set-num font-label text-label-sm font-semibold text-on-surface-variant tabular-nums slashed-zero">Set ${idx + 1}</span></div><div class="grid grid-cols-[1fr_64px_68px] items-center gap-gutter-sm"><div class="stepper-group inline-flex items-center justify-between gap-1 rounded-DEFAULT bg-surface-container-high p-1 transition-opacity duration-150"><button type="button" aria-label="Decrease weight" class="step-down w-7 h-7 rounded-sm bg-surface-container-low text-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span></button><input type="number" step="0.5" max="${activeUnit === 'imperial' ? 250 : 100}" value="${toDisplayWeight(s.w)}" aria-label="Weight ${unitSuffix()}" class="weight-input w-12 bg-transparent border-0 text-center font-mono text-mono-md text-on-surface tabular-nums slashed-zero p-0 focus:ring-0"><button type="button" aria-label="Increase weight" class="step-up w-7 h-7 rounded-sm bg-surface-container-low text-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span></button></div><input type="number" value="${s.r}" aria-label="Reps" class="reps-input w-full h-9 rounded-DEFAULT bg-surface-container-high border-0 text-center font-mono text-mono-md text-on-surface tabular-nums slashed-zero"><div class="flex items-center justify-end gap-1"><button type="button" aria-label="Delete set ${idx + 1}" title="Delete set ${idx + 1}" class="set-delete inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-error border border-outline-variant/60 transition-all duration-150 active:scale-[0.94]"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span></button><button type="button" aria-pressed="false" aria-label="Complete set ${idx + 1}" class="set-check w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary inline-flex items-center justify-center transition-all duration-150 active:scale-[0.94]"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span></button><button type="button" hidden aria-label="Edit set ${idx + 1}" title="Edit set ${idx + 1}" class="set-edit inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant/60 transition-all duration-150 active:scale-[0.94]"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span></button></div></div></div>`).join('');
+          card.innerHTML = `<header class="flex items-start justify-between gap-gutter-sm"><div class="flex flex-col gap-0.5"><h2 class="font-title text-title-lg text-on-surface">${ex.name}</h2><span class="font-label text-label-md text-on-surface-variant">${ex.muscles}</span></div>${badgeHtml}</header><div class="sets-container flex flex-col gap-gutter-sm">${rowsHtml}</div><button type="button" class="add-set-btn w-full inline-flex items-center justify-center gap-1.5 rounded-DEFAULT bg-surface-container hover:bg-surface-container-high border border-outline-variant/60 py-2 font-label text-label-sm font-medium text-primary transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span><span>Add Set</span></button>`;
+          exerciseList.appendChild(card);
+        });
+        wireTickBadges(exerciseList);
+        wireCardControls(exerciseList);
+        syncTodaySession();
+      }
+
+      document.querySelectorAll('.day-swap-btn').forEach((btn) => {
+        if (workoutTitle && btn.dataset.day === workoutTitle.textContent) {
+          document.querySelectorAll('.day-swap-btn').forEach((b) => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+            b.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+          });
+          btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+        }
+        btn.addEventListener('click', () => {
+          if (workoutTitle) workoutTitle.textContent = btn.dataset.day;
+          renderDaySession(btn.dataset.day);
+          markSaved(`Switched to ${btn.dataset.day} • Auto-saved`);
+          document.querySelectorAll('.day-swap-btn').forEach((b) => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+            b.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+          });
+          btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+        });
+      });
+
+      wireTickBadges(document);
+      let activeUnit = 'metric';
+      let currentStep = 2.5;
+      let snapToRack = Boolean(localStorage.getItem('cb_dumbbells'));
+      function unitSuffix() { return activeUnit === 'imperial' ? 'lbs' : 'kg'; }
+      function toDisplayWeight(kgVal) {
+        const n = parseFloat(kgVal) || 0;
+        return activeUnit === 'imperial' ? Math.round(n * 2.20462 * 2) / 2 : n;
+      }
+      function getRackWeightsDisplay() {
+        const defKg = [5, 7.5, 10, 15, 20, 22.5];
+        let listKg = defKg;
+        try {
+          const parsed = JSON.parse(localStorage.getItem('cb_dumbbells'));
+          if (Array.isArray(parsed) && parsed.length) {
+            listKg = parsed.map(Number).filter((n) => !Number.isNaN(n) && n > 0);
+          }
+        } catch (e) {}
+        return Array.from(new Set(listKg.map(toDisplayWeight))).sort((a, b) => a - b);
+      }
+      function selectThrottleBtn(targetBtn) {
+        document.querySelectorAll('.throttle-btn').forEach((b) => {
+          b.setAttribute('aria-checked', 'false');
+          b.classList.remove('bg-gradient-to-r', 'from-primary', 'to-primary-bright', 'text-on-primary', 'shadow-sm', 'shadow-primary/25');
+          b.classList.add('text-on-surface-variant');
+        });
+        if (targetBtn) {
+          targetBtn.setAttribute('aria-checked', 'true');
+          targetBtn.classList.remove('text-on-surface-variant');
+          targetBtn.classList.add('bg-gradient-to-r', 'from-primary', 'to-primary-bright', 'text-on-primary', 'shadow-sm', 'shadow-primary/25');
+        }
+      }
+      function applyWeightUnit(newUnit, convertInputs) {
+        const nextUnit = newUnit === 'imperial' ? 'imperial' : 'metric';
+        const prevUnit = activeUnit;
+        activeUnit = nextUnit;
+        const isImp = nextUnit === 'imperial';
+        const suf = unitSuffix();
+        const colLbl = document.getElementById('dumbbell-col-label');
+        if (colLbl) colLbl.textContent = `Dumbbell (${suf})`;
+        const prLbl = document.getElementById('pr-badge-label');
+        if (prLbl) prLbl.textContent = isImp ? 'PR +5lbs' : 'PR +2.5kg';
+
+        const steps = isImp ? [2.5, 5, 10] : [1, 2.5, 5];
+        const numBtns = Array.from(document.querySelectorAll('.throttle-btn')).filter((b) => b.dataset.step !== 'rack');
+        numBtns.forEach((b, idx) => {
+          const val = steps[idx] ?? steps[1];
+          b.dataset.step = String(val);
+          b.textContent = `${val} ${suf}`;
+          if (idx === 1) currentStep = val;
+        });
+        const rackBtn = document.getElementById('throttle-rack-btn');
+        if (snapToRack && rackBtn) {
+          selectThrottleBtn(rackBtn);
+        } else {
+          selectThrottleBtn(numBtns[1]);
+        }
+
+        document.querySelectorAll('.weight-input').forEach((inp) => {
+          inp.max = isImp ? '250' : '100';
+          inp.setAttribute('aria-label', `Weight ${suf}`);
+          if (convertInputs && prevUnit !== nextUnit) {
+            const v = parseFloat(inp.value) || 0;
+            inp.value = isImp
+              ? String(Math.round(v * 2.20462 * 2) / 2)
+              : String(Math.round((v / 2.20462) * 2) / 2);
+          }
+        });
+      }
+
+      document.querySelectorAll('.throttle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.step === 'rack') {
+            snapToRack = true;
+          } else {
+            snapToRack = false;
+            currentStep = parseFloat(btn.dataset.step) || (activeUnit === 'imperial' ? 5 : 2.5);
+          }
+          selectThrottleBtn(btn);
+        });
+      });
+
+      function setRowLocked(row, locked) {
+        if (!row) return;
+        row.dataset.locked = String(locked);
+        const stepperGroup = row.querySelector('.stepper-group');
+        if (stepperGroup) stepperGroup.classList.toggle('opacity-80', locked);
+
+        row.querySelectorAll('.step-down, .step-up').forEach((b) => {
+          b.disabled = locked;
+          b.classList.toggle('opacity-35', locked);
+          b.classList.toggle('pointer-events-none', locked);
+        });
+
+        row.querySelectorAll('.weight-input, .reps-input').forEach((inp) => {
+          inp.disabled = locked;
+          inp.readOnly = locked;
+          inp.classList.toggle('opacity-75', locked);
+          inp.classList.toggle('cursor-not-allowed', locked);
+        });
+
+        const checkBtn = row.querySelector('.set-check');
+        if (checkBtn) {
+          checkBtn.setAttribute('aria-pressed', String(locked));
+          checkBtn.disabled = locked;
+          if (locked) {
+            checkBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'hover:text-primary', 'active:scale-[0.94]');
+            checkBtn.classList.add('bg-gradient-to-br', 'from-primary', 'to-primary-bright', 'text-on-primary', 'shadow-sm', 'shadow-primary/30', 'pointer-events-none');
+          } else {
+            checkBtn.classList.remove('bg-gradient-to-br', 'from-primary', 'to-primary-bright', 'text-on-primary', 'shadow-sm', 'shadow-primary/30', 'pointer-events-none');
+            checkBtn.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'hover:text-primary', 'active:scale-[0.94]');
+          }
+        }
+
+        const editBtn = row.querySelector('.set-edit');
+        if (editBtn) {
+          editBtn.hidden = !locked;
+        }
+        const deleteBtn = row.querySelector('.set-delete');
+        if (deleteBtn) {
+          deleteBtn.hidden = locked;
+        }
+      }
+
+      function syncTodaySession() {
+        const title = extractSessionTitle(document.getElementById('workout-today-title')?.textContent, 'Upper Body A');
+        const cards = document.querySelectorAll('#exercise-list article');
+        const ex = [];
+        const primSet = new Set();
+        const secSet = new Set();
+        let totalSets = 0;
+        let totalReps = 0;
+        let totalVol = 0;
+
+        cards.forEach((card) => {
+          const name = card.querySelector('h2')?.textContent?.trim() || 'Exercise';
+          const tick = card.querySelector('.tick-badge')?.textContent?.trim();
+          const labelName = tick ? `${name} • ${tick.split('•')[0].trim()}` : name;
+          const musclesText = card.querySelector('header span')?.textContent || '';
+          const parts = musclesText.split('•').map((s) => s.trim()).filter((s) => s && s !== 'Added');
+          if (parts[0]) primSet.add(parts[0]);
+          if (parts[1]) secSet.add(parts[1]);
+
+          const rows = Array.from(card.querySelectorAll('.set-row'));
+          const completedRows = rows.filter((r) => r.dataset.locked === 'true');
+          const activeRows = completedRows.length ? completedRows : rows;
+          if (!activeRows.length) return;
+
+          let cardReps = 0;
+          let cardVol = 0;
+          const weights = [];
+          const repsArr = [];
+          activeRows.forEach((r) => {
+            const w = parseFloat(r.querySelector('.weight-input')?.value || '0') || 0;
+            const reps = parseInt(r.querySelector('.reps-input')?.value || '0', 10) || 0;
+            weights.push(w);
+            repsArr.push(reps);
+            cardReps += reps;
+            cardVol += w * reps;
+          });
+          totalSets += activeRows.length;
+          totalReps += cardReps;
+          totalVol += Math.round(cardVol);
+
+          const minR = Math.min(...repsArr);
+          const maxR = Math.max(...repsArr);
+          const repsStr = minR === maxR ? String(minR) : `${minR}–${maxR}`;
+          const minW = Math.min(...weights);
+          const maxW = Math.max(...weights);
+          const suf = unitSuffix();
+          const weightStr = minW === maxW ? `${minW}${suf}` : `${minW}–${maxW}${suf}`;
+          const summary = `${activeRows.length}×${repsStr} @ ${weightStr}`;
+          ex.push([labelName, summary]);
+        });
+
+        try {
+          localStorage.setItem('cb_today_session', JSON.stringify({
+            title,
+            ex,
+            prim: Array.from(primSet),
+            sec: Array.from(secSet),
+            totalSets,
+            totalReps,
+            totalVol,
+            unit: activeUnit,
+            updatedAt: Date.now()
+          }));
+        } catch (e) {}
+      }
+
+      function wireCardControls(root) {
+        root.querySelectorAll('.step-down').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+            const input = btn.parentElement.querySelector('.weight-input');
+            const cur = parseFloat(input.value) || 0;
+            if (snapToRack) {
+              const rack = getRackWeightsDisplay();
+              if (rack.length) {
+                const lower = rack.filter((w) => w < cur - 0.01);
+                input.value = lower.length ? lower[lower.length - 1] : rack[0];
+              } else {
+                input.value = Math.max(0, cur - currentStep);
+              }
+            } else {
+              input.value = Math.max(0, cur - currentStep);
+            }
+            markSaved();
+            syncTodaySession();
+          });
+        });
+        root.querySelectorAll('.step-up').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+            const input = btn.parentElement.querySelector('.weight-input');
+            const cur = parseFloat(input.value) || 0;
+            if (snapToRack) {
+              const rack = getRackWeightsDisplay();
+              if (rack.length) {
+                const higher = rack.find((w) => w > cur + 0.01);
+                input.value = higher !== undefined ? higher : rack[rack.length - 1];
+              } else {
+                input.value = Math.min(activeUnit === 'imperial' ? 250 : 100, cur + currentStep);
+              }
+            } else {
+              input.value = Math.min(activeUnit === 'imperial' ? 250 : 100, cur + currentStep);
+            }
+            markSaved();
+            syncTodaySession();
+          });
+        });
+        root.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('change', () => { markSaved(); syncTodaySession(); });
+        });
+        root.querySelectorAll('.set-check').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const row = btn.closest('.set-row');
+            setRowLocked(row, true);
+            markSaved('Set locked • Auto-saved');
+            syncTodaySession();
+          });
+        });
+        root.querySelectorAll('.set-edit').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const row = btn.closest('.set-row');
+            setRowLocked(row, false);
+            const firstInput = row ? row.querySelector('.weight-input') : null;
+            if (firstInput) firstInput.focus();
+            markSaved('Editing set • Auto-saved');
+            syncTodaySession();
+          });
+        });
+        root.querySelectorAll('.set-delete').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const row = btn.closest('.set-row');
+            const container = row ? row.closest('.sets-container') : null;
+            if (!row || !container) return;
+            row.remove();
+            container.querySelectorAll('.set-row .set-num').forEach((numEl, idx) => {
+              numEl.textContent = `Set ${idx + 1}`;
+            });
+            markSaved('Set removed • Auto-saved');
+            syncTodaySession();
+          });
+        });
+        root.querySelectorAll('.add-set-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const card = btn.closest('article');
+            const container = card ? card.querySelector('.sets-container') : null;
+            if (!container) return;
+            const existingRows = container.querySelectorAll('.set-row');
+            const nextNum = existingRows.length + 1;
+            const lastRow = existingRows[existingRows.length - 1];
+            const lastWeight = lastRow ? (lastRow.querySelector('.weight-input')?.value || '20') : '20';
+            const lastReps = lastRow ? (lastRow.querySelector('.reps-input')?.value || '10') : '10';
+            const newRow = document.createElement('div');
+            newRow.className = 'set-row flex flex-col gap-1.5 rounded-md bg-surface-container p-2.5 transition-all duration-150';
+            newRow.dataset.locked = 'false';
+            newRow.innerHTML = `<div class="flex items-center justify-between px-1"><span class="set-num font-label text-label-sm font-semibold text-on-surface-variant tabular-nums slashed-zero">Set ${nextNum}</span></div><div class="grid grid-cols-[1fr_64px_68px] items-center gap-gutter-sm"><div role="group" aria-label="Set ${nextNum} Weight" class="stepper-group inline-flex items-center justify-between gap-1 rounded-DEFAULT bg-surface-container-high p-1 transition-opacity duration-150"><button type="button" aria-label="Decrease weight" class="step-down inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container-low text-on-surface hover:bg-surface-container-highest transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span></button><input type="number" inputmode="decimal" min="0" max="${activeUnit === 'imperial' ? 250 : 100}" step="0.5" value="${lastWeight}" aria-label="Weight ${unitSuffix()}" class="weight-input w-12 bg-transparent border-0 text-center font-mono text-mono-md text-on-surface tabular-nums slashed-zero p-0 focus:ring-0"><button type="button" aria-label="Increase weight" class="step-up inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container-low text-primary hover:bg-surface-container-highest transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span></button></div><input type="number" inputmode="numeric" value="${lastReps}" aria-label="Set ${nextNum} Reps" class="reps-input w-full h-9 rounded-DEFAULT bg-surface-container-high border-0 text-center font-mono text-mono-md text-on-surface tabular-nums slashed-zero focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><div class="flex items-center justify-end gap-1"><button type="button" aria-label="Delete set ${nextNum}" title="Delete set ${nextNum}" class="set-delete inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-error border border-outline-variant/60 transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span></button><button type="button" aria-pressed="false" aria-label="Mark set ${nextNum} complete" class="set-check inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span></button><button type="button" hidden aria-label="Edit set ${nextNum}" title="Edit set ${nextNum}" class="set-edit inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant/60 transition-all duration-150 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span></button></div></div>`;
+            container.appendChild(newRow);
+            wireCardControls(newRow);
+            markSaved(`Added Set ${nextNum} • Auto-saved`);
+            syncTodaySession();
+          });
+        });
+      }
+      const savedUnit = localStorage.getItem('cb_unit_system') === 'imperial' ? 'imperial' : 'metric';
+      if (workoutTitle && workoutTitle.textContent !== 'Upper Body A' && dayTemplates[workoutTitle.textContent]) {
+        applyWeightUnit(savedUnit, false);
+        renderDaySession(workoutTitle.textContent);
+      } else {
+        applyWeightUnit(savedUnit, true);
+        wireCardControls(document);
+        syncTodaySession();
+      }
+
+      function wireQuickAddBtn(btn) {
+        btn.addEventListener('click', () => {
+          if (!exerciseList || btn.dataset.added === 'true') return;
+          btn.dataset.added = 'true';
+          btn.textContent = '✓ ' + btn.dataset.ex;
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+          const initWeight = toDisplayWeight(btn.dataset.weight || '10');
+          const initReps = btn.dataset.reps || '12';
+          const initBadge = btn.dataset.badge || 'Standing';
+          const card = document.createElement('article');
+          card.className = 'rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md';
+          card.innerHTML = `<header class="flex items-start justify-between gap-gutter-sm"><div class="flex flex-col gap-0.5"><h2 class="font-title text-title-lg text-on-surface">${btn.dataset.ex}</h2><span class="font-label text-label-md text-on-surface-variant">${btn.dataset.muscles} • Added</span></div><span class="shrink-0 whitespace-nowrap inline-flex items-center rounded-full bg-surface-container-high text-on-surface-variant px-2.5 py-1 font-mono text-mono-sm">${initBadge}</span></header><div class="sets-container flex flex-col gap-gutter-sm"><div class="set-row flex flex-col gap-1.5 rounded-md bg-surface-container p-2.5 transition-all duration-150" data-locked="false"><div class="flex items-center justify-between px-1"><span class="set-num font-label text-label-sm font-semibold text-on-surface-variant tabular-nums slashed-zero">Set 1</span></div><div class="grid grid-cols-[1fr_64px_68px] items-center gap-gutter-sm"><div class="stepper-group inline-flex items-center justify-between gap-1 rounded-DEFAULT bg-surface-container-high p-1 transition-opacity duration-150"><button type="button" aria-label="Decrease weight" class="step-down w-7 h-7 rounded-sm bg-surface-container-low text-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span></button><input type="number" step="0.5" max="${activeUnit === 'imperial' ? 250 : 100}" value="${initWeight}" aria-label="Weight ${unitSuffix()}" class="weight-input w-12 bg-transparent border-0 text-center font-mono text-mono-md text-on-surface tabular-nums slashed-zero p-0 focus:ring-0"><button type="button" aria-label="Increase weight" class="step-up w-7 h-7 rounded-sm bg-surface-container-low text-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span></button></div><input type="number" value="${initReps}" aria-label="Reps" class="reps-input w-full h-9 rounded-DEFAULT bg-surface-container-high border-0 text-center font-mono text-mono-md text-on-surface tabular-nums slashed-zero"><div class="flex items-center justify-end gap-1"><button type="button" aria-label="Delete set 1" title="Delete set 1" class="set-delete inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-error border border-outline-variant/60 transition-all duration-150 active:scale-[0.94]"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span></button><button type="button" aria-pressed="false" aria-label="Complete set 1" class="set-check w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary inline-flex items-center justify-center transition-all duration-150 active:scale-[0.94]"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span></button><button type="button" hidden aria-label="Edit set 1" title="Edit set 1" class="set-edit inline-flex items-center justify-center w-8 h-9 rounded-DEFAULT bg-surface-container-high text-on-surface-variant hover:text-primary border border-outline-variant/60 transition-all duration-150 active:scale-[0.94]"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span></button></div></div></div></div><button type="button" class="add-set-btn w-full inline-flex items-center justify-center gap-1.5 rounded-DEFAULT bg-surface-container hover:bg-surface-container-high border border-outline-variant/60 py-2 font-label text-label-sm font-medium text-primary transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span><span>Add Set</span></button>`;
+          exerciseList.appendChild(card);
+          wireCardControls(card);
+          markSaved(`Added ${btn.dataset.ex} • Auto-saved`);
+          syncTodaySession();
+        });
+      }
+      document.querySelectorAll('.add-ex-btn').forEach(wireQuickAddBtn);
+      function renderCustomQuickAdd() {
+        const list = document.getElementById('quick-add-list');
+        if (!list) return;
+        list.querySelectorAll('.custom-add-ex-btn').forEach((el) => el.remove());
+        try {
+          const custom = JSON.parse(localStorage.getItem('cb_custom_exercises'));
+          if (!Array.isArray(custom)) return;
+          custom.forEach((ex) => {
+            if (!ex || !ex.name) return;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.ex = ex.name;
+            btn.dataset.muscles = ex.muscles || 'Full Body';
+            btn.dataset.weight = String(ex.weight || 15);
+            btn.dataset.reps = '12';
+            btn.dataset.badge = 'Custom';
+            btn.className = 'add-ex-btn custom-add-ex-btn whitespace-nowrap rounded-full bg-secondary-container text-on-secondary-container border border-secondary/35 px-3 py-1 font-label text-label-sm font-medium hover:brightness-110';
+            btn.textContent = `+ ${ex.name}`;
+            list.appendChild(btn);
+            wireQuickAddBtn(btn);
+          });
+        } catch (e) {}
+      }
+      renderCustomQuickAdd();
+
+      function applyNavPosition(pos) {
+        const nav = document.getElementById('main-nav');
+        const shell = document.getElementById('page-shell');
+        if (!nav || !shell) return;
+        if (pos === 'top') {
+          nav.classList.remove('bottom-4');
+          nav.classList.add('top-4');
+          shell.classList.remove('pt-gutter-xl', 'pb-28');
+          shell.classList.add('pt-24', 'pb-gutter-xl');
+        } else {
+          nav.classList.remove('top-4');
+          nav.classList.add('bottom-4');
+          shell.classList.remove('pt-24', 'pb-gutter-xl');
+          shell.classList.add('pt-gutter-xl', 'pb-28');
+        }
+      }
+      applyNavPosition(localStorage.getItem('cb_nav_pos'));
+
+      const themes = {
+        'seafoam-copper': { p: '#25BFAD', pb: '#4FDBC8', op: '#00201C', pc: '#0B332E', opc: '#B4FFF1', s: '#C8754B', os: '#0B0F14', sc: '#3A2318', osc: '#F6D3C1' },
+        'indigo-teal': { p: '#7C87F3', pb: '#9BA4FF', op: '#000767', pc: '#1B214A', opc: '#E0E0FF', s: '#25BFAD', os: '#00201C', sc: '#0B332E', osc: '#B4FFF1' },
+        'emerald-amber': { p: '#26C289', pb: '#4EDEA3', op: '#002113', pc: '#0B2E22', opc: '#BEFFDB', s: '#EE9800', os: '#2A1700', sc: '#33220B', osc: '#FFEEDE' }
+      };
+      function hexRgba(hex, a) {
+        const h = hex.replace('#', '');
+        const n = parseInt(h, 16);
+        return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+      }
+      function applyTheme(id) {
+        const prev = document.getElementById('cb-theme-overrides');
+        if (prev) prev.remove();
+        const t = themes[id];
+        if (t) {
+          const st = document.createElement('style');
+          st.id = 'cb-theme-overrides';
+          st.textContent = `.bg-primary{background-color:${t.p}!important}.text-primary{color:${t.p}!important}.border-primary{border-color:${t.p}!important}.border-primary\\/30{border-color:${hexRgba(t.p,0.3)}!important}.border-primary\\/35{border-color:${hexRgba(t.p,0.35)}!important}.border-primary\\/40{border-color:${hexRgba(t.p,0.4)}!important}.from-primary{--tw-gradient-from:${t.p} var(--tw-gradient-from-position)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}.to-primary-bright{--tw-gradient-to:${t.pb} var(--tw-gradient-to-position)!important}.bg-primary-container{background-color:${t.pc}!important}.text-on-primary{color:${t.op}!important}.text-on-primary-container{color:${t.opc}!important}.bg-secondary{background-color:${t.s}!important}.text-secondary{color:${t.s}!important}.border-secondary{border-color:${t.s}!important}.border-secondary\\/40{border-color:${hexRgba(t.s,0.4)}!important}.bg-secondary-container{background-color:${t.sc}!important}.text-on-secondary{color:${t.os}!important}.text-on-secondary-container{color:${t.osc}!important}.fill-primary{fill:${t.p}!important}.fill-secondary{fill:${t.s}!important}`;
+          document.head.appendChild(st);
+        }
+      }
+      function applyTabOrder() {
+        const navInner = document.querySelector('#main-nav > div');
+        if (!navInner) return;
+        const map = { 'Home': 'Home', 'Log': 'Log Workout', 'Muscle': 'Muscle Tracking', 'History': 'History & Stats', 'Profile': 'Profile & Settings' };
+        try {
+          const order = JSON.parse(localStorage.getItem('cb_tab_order'));
+          if (Array.isArray(order) && order.length === 5) {
+            order.forEach((key) => {
+              const link = navInner.querySelector(`a[aria-label="${map[key] || key}"]`);
+              if (link) navInner.appendChild(link);
+            });
+          }
+        } catch (e) {}
+      }
+      applyTabOrder();
+      applyTheme(localStorage.getItem('cb_theme'));
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'cb_theme') applyTheme(e.newValue);
+        if (e.key === 'cb_nav_pos') applyNavPosition(e.newValue);
+        if (e.key === 'cb_unit_system') applyWeightUnit(e.newValue, true);
+        if (e.key === 'cb_tab_order') applyTabOrder();
+        if (e.key === 'cb_custom_exercises') renderCustomQuickAdd();
+        if (e.key === 'cb_split' && splitLabel) splitLabel.textContent = e.newValue || 'UL (Upper/Lower)';
+      });
+      window.addEventListener('pageshow', () => {
+        const sp = localStorage.getItem('cb_split');
+        if (sp && splitLabel) splitLabel.textContent = sp;
+        applyTheme(localStorage.getItem('cb_theme'));
+        applyNavPosition(localStorage.getItem('cb_nav_pos'));
+        applyTabOrder();
+        renderCustomQuickAdd();
+        applyWeightUnit(localStorage.getItem('cb_unit_system') === 'imperial' ? 'imperial' : 'metric', true);
+      });
+    })();
+  </script>
+
+
+</body></html>

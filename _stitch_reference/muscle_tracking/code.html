@@ -1,0 +1,821 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0F14">
+  <meta name="description" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:title" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:description" content="Offline-only dark-mode dumbbell workout tracker with Ghost Sets, PR detection, and anatomical muscle tracking.">
+  <meta property="og:type" content="website">
+  <title>Copper Blue — Muscle Tracking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#3B82F6',
+        'on-electric-blue': '#061224',
+        'warm-copper': '#C8754B',
+        'on-warm-copper': '#0B0F14',
+        'primary': '#3B82F6',
+        'primary-bright': '#60A5FA',
+        'on-primary': '#061224',
+        'primary-container': '#162C52',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#C8754B',
+        'on-secondary': '#0B0F14',
+        'secondary-container': '#3A2318',
+        'on-secondary-container': '#F6D3C1',
+        'tertiary': '#25BFAD',
+        'on-tertiary': '#00201C',
+        'tertiary-container': '#0B332E',
+        'on-tertiary-container': '#B4FFF1',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#0B2E22',
+        'on-success-container': '#BEFFDB',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#33220B',
+        'on-warning-container': '#FFEEDE',
+        'accent-indigo': '#7C87F3',
+        'on-accent-indigo': '#000767',
+        'accent-indigo-container': '#1B214A',
+        'on-accent-indigo-container': '#E0E0FF',
+        'surface': '#0B0F14',
+        'on-surface': '#F1F5F9',
+        'surface-container-low': '#131922',
+        'surface-container': '#171F2B',
+        'surface-container-high': '#1E2736',
+        'surface-container-highest': '#2A3548',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#78859B',
+        'outline-variant': '#1E293B',
+        'error': '#EF4444',
+        'on-error': '#0B0F14',
+        'error-container': '#451A1A',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'sans': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'display': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'headline': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'title': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'body': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'label': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'mono': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        'editorial': ['"New York"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; } .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .slashed-zero { font-variant-numeric: tabular-nums slashed-zero; } .hanging-quote { hanging-punctuation: first last; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col px-page-margin pt-gutter-xl pb-28 gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-[100svh]">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-0.5">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Copper Blue • Anatomy</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Muscle Tracking</h1>
+      </div>
+      <a href="../equipment-split-editor/EquipmentSplitEditor.html#panel-appearance" aria-label="Anatomy and Muscle Settings" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-low border border-outline-variant hover:bg-surface-container px-3 py-1.5 font-label text-label-sm font-semibold text-on-surface transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">tune</span>
+        <span>Settings</span>
+      </a>
+    </header>
+
+    <!-- High-Definition Anatomical Front & Back SVG Model -->
+    <section aria-labelledby="diagram-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+        <h2 id="diagram-heading" class="sr-only">Anatomical Front and Back Muscle Model</h2>
+        <div class="flex items-center gap-gutter-md flex-wrap">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary shadow-sm shadow-primary/50"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface">Primary</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-sm shadow-secondary/50"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Secondary</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-surface-container-high border border-outline"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Rested</span>
+          </span>
+        </div>
+        <a id="anatomy-model-badge" href="../equipment-split-editor/EquipmentSplitEditor.html#panel-appearance" data-design-text-token="label-sm" class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm font-semibold whitespace-nowrap hover:brightness-110 transition-all duration-150">Male Model</a>
+      </div>
+
+      <div id="anatomy-male" class="grid grid-cols-2 gap-gutter-md items-center">
+        <!-- Front Anatomical View -->
+        <div class="flex flex-col items-center gap-gutter-sm">
+          <svg viewBox="0 0 180 320" class="w-full max-w-[160px] h-auto" role="img" aria-label="Anatomical front muscle model">
+            <!-- Head, Jaw & Neck -->
+            <path d="M90 12 C80 12 74 20 75 30 C76 38 82 44 90 44 C98 44 104 38 105 30 C106 20 100 12 90 12 Z" class="fill-surface-container-high stroke-outline-variant" stroke-width="1.2"></path>
+            <path d="M80 42 L100 42 L104 54 L76 54 Z" class="fill-surface-container-high"></path>
+
+            <!-- Traps (Anterior) -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="traps" tabindex="0" role="button" aria-label="Traps">
+              <path d="M76 52 L54 58 L78 62 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M104 52 L126 58 L102 62 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Chest / Pectoralis Major -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="chest" tabindex="0" role="button" aria-label="Pectoralis Major">
+              <path d="M56 62 C68 58 84 62 88 68 C89 80 86 92 78 94 C64 95 54 86 52 74 Z" class="muscle-shape fill-primary stroke-on-surface transition-all duration-150" stroke-width="2"></path>
+              <path d="M124 62 C112 58 96 62 92 68 C91 80 94 92 102 94 C116 95 126 86 128 74 Z" class="muscle-shape fill-primary stroke-on-surface transition-all duration-150" stroke-width="2"></path>
+            </g>
+
+            <!-- Anterior Deltoids -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="front_delts" tabindex="0" role="button" aria-label="Front Delts">
+              <path d="M54 60 C44 62 40 72 42 84 C48 86 52 80 54 74 Z" class="muscle-shape fill-secondary stroke-surface transition-all duration-150" stroke-width="1.2"></path>
+              <path d="M126 60 C136 62 140 72 138 84 C132 86 128 80 126 74 Z" class="muscle-shape fill-secondary stroke-surface transition-all duration-150" stroke-width="1.2"></path>
+            </g>
+
+            <!-- Lateral / Side Deltoids -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="side_delts" tabindex="0" role="button" aria-label="Side Delts">
+              <path d="M44 62 C36 66 34 78 38 88 C41 88 43 84 42 74 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M136 62 C144 66 146 78 142 88 C139 88 137 84 138 74 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Biceps Brachii -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="biceps" tabindex="0" role="button" aria-label="Biceps">
+              <path d="M38 90 C32 102 32 116 38 128 C44 126 48 112 48 92 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M142 90 C148 102 148 116 142 128 C136 126 132 112 132 92 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Forearms -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="forearms" tabindex="0" role="button" aria-label="Forearms">
+              <path d="M36 130 L46 130 L40 168 L30 165 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M144 130 L134 130 L140 168 L150 165 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Rectus Abdominis -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="abs" tabindex="0" role="button" aria-label="Abdominals">
+              <rect x="73" y="98" width="15" height="16" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+              <rect x="92" y="98" width="15" height="16" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+              <rect x="73" y="117" width="15" height="16" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+              <rect x="92" y="117" width="15" height="16" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+              <rect x="75" y="136" width="13" height="18" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+              <rect x="92" y="136" width="13" height="18" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+            </g>
+
+            <!-- Obliques -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="obliques" tabindex="0" role="button" aria-label="Obliques">
+              <path d="M58 98 L70 100 L70 150 L60 144 C56 130 56 114 58 98 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M122 98 L110 100 L110 150 L120 144 C124 130 124 114 122 98 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Quadriceps -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="quads" tabindex="0" role="button" aria-label="Quadriceps">
+              <path d="M58 162 C50 184 52 214 60 236 L76 234 C78 208 82 184 86 164 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M122 162 C130 184 128 214 120 236 L104 234 C102 208 98 184 94 164 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Calves -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="calves" tabindex="0" role="button" aria-label="Calves">
+              <path d="M60 244 C56 266 58 286 64 304 L74 304 C76 284 78 264 76 244 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M120 244 C124 266 122 286 116 304 L106 304 C104 284 102 264 104 244 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+          </svg>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Front</span>
+        </div>
+
+        <!-- Back Anatomical View -->
+        <div class="flex flex-col items-center gap-gutter-sm">
+          <svg viewBox="0 0 180 320" class="w-full max-w-[160px] h-auto" role="img" aria-label="Anatomical back muscle model">
+            <!-- Head -->
+            <path d="M90 12 C80 12 74 20 75 30 C76 38 82 44 90 44 C98 44 104 38 105 30 C106 20 100 12 90 12 Z" class="fill-surface-container-high stroke-outline-variant" stroke-width="1.2"></path>
+
+            <!-- Upper Trapezius -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="traps" tabindex="0" role="button" aria-label="Traps">
+              <path d="M74 44 L106 44 L120 60 L90 70 L60 60 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Upper Back (Rhomboids / Mid-Traps) -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="upper_back" tabindex="0" role="button" aria-label="Upper Back">
+              <path d="M60 62 L90 72 L120 62 L114 86 L90 92 L66 86 Z" class="muscle-shape fill-secondary stroke-surface transition-all duration-150" stroke-width="1.2"></path>
+            </g>
+
+            <!-- Latissimus Dorsi -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="lats" tabindex="0" role="button" aria-label="Lats">
+              <path d="M56 70 L66 88 L88 92 L84 134 C68 128 58 108 54 86 Z" class="muscle-shape fill-primary stroke-surface transition-all duration-150" stroke-width="1.2"></path>
+              <path d="M124 70 L114 88 L92 92 L96 134 C112 128 122 108 126 86 Z" class="muscle-shape fill-primary stroke-surface transition-all duration-150" stroke-width="1.2"></path>
+            </g>
+
+            <!-- Rear Deltoids -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="rear_delts" tabindex="0" role="button" aria-label="Rear Delts">
+              <path d="M54 60 C44 62 40 72 42 86 C48 86 52 78 56 70 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M126 60 C136 62 140 72 138 86 C132 86 128 78 124 70 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Side Deltoids -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="side_delts" tabindex="0" role="button" aria-label="Side Delts">
+              <path d="M44 62 C36 66 34 78 38 88 C41 88 43 84 42 74 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M136 62 C144 66 146 78 142 88 C139 88 137 84 138 74 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Triceps Brachii -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="triceps" tabindex="0" role="button" aria-label="Triceps">
+              <path d="M38 90 C32 104 32 118 38 128 C44 124 48 110 48 90 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M142 90 C148 104 148 118 142 128 C136 124 132 110 132 90 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Forearms -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="forearms" tabindex="0" role="button" aria-label="Forearms">
+              <path d="M36 130 L46 130 L40 168 L30 165 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M144 130 L134 130 L140 168 L150 165 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Erector Spinae / Lower Back -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="lower_back" tabindex="0" role="button" aria-label="Lower Back">
+              <rect x="76" y="132" width="28" height="26" rx="6" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+            </g>
+
+            <!-- Gluteus Maximus -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="glutes" tabindex="0" role="button" aria-label="Glutes">
+              <path d="M56 160 C54 176 62 192 88 190 L88 160 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M124 160 C126 176 118 192 92 190 L92 160 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Hamstrings -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="hamstrings" tabindex="0" role="button" aria-label="Hamstrings">
+              <path d="M58 192 C54 212 56 226 62 238 L84 236 L86 192 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M122 192 C126 212 124 226 118 238 L96 236 L94 192 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Gastrocnemius / Calves -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="calves" tabindex="0" role="button" aria-label="Calves">
+              <path d="M60 244 C54 262 56 284 64 304 L74 304 C78 282 78 262 76 244 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M120 244 C126 262 124 284 116 304 L106 304 C102 282 102 262 104 244 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+          </svg>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Back</span>
+        </div>
+      </div>
+
+      <div id="anatomy-female" hidden class="grid grid-cols-2 gap-gutter-md items-center">
+        <!-- Female Front Anatomical View -->
+        <div class="flex flex-col items-center gap-gutter-sm">
+          <svg viewBox="0 0 180 320" class="w-full max-w-[160px] h-auto" role="img" aria-label="Female anatomical front muscle model">
+            <!-- Head, Jaw & Slimmer Neck -->
+            <path d="M90 12 C81 12 76 19 77 29 C78 37 83 43 90 43 C97 43 102 37 103 29 C104 19 99 12 90 12 Z" class="fill-surface-container-high stroke-outline-variant" stroke-width="1.2"></path>
+            <path d="M83 41 L97 41 L100 54 L80 54 Z" class="fill-surface-container-high"></path>
+
+            <!-- Traps (Anterior) -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="traps" tabindex="0" role="button" aria-label="Traps">
+              <path d="M80 52 L60 58 L81 62 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M100 52 L120 58 L99 62 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Chest / Pectorals -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="chest" tabindex="0" role="button" aria-label="Pectoralis Major">
+              <path d="M62 63 C72 60 85 64 88 70 C89 80 86 90 78 92 C66 93 58 84 58 74 Z" class="muscle-shape fill-primary stroke-on-surface transition-all duration-150" stroke-width="2"></path>
+              <path d="M118 63 C108 60 95 64 92 70 C91 80 94 90 102 92 C114 93 122 84 122 74 Z" class="muscle-shape fill-primary stroke-on-surface transition-all duration-150" stroke-width="2"></path>
+            </g>
+
+            <!-- Anterior Deltoids -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="front_delts" tabindex="0" role="button" aria-label="Front Delts">
+              <path d="M60 61 C51 63 47 72 49 82 C54 83 57 79 60 73 Z" class="muscle-shape fill-secondary stroke-surface transition-all duration-150" stroke-width="1.2"></path>
+              <path d="M120 61 C129 63 133 72 131 82 C126 83 123 79 120 73 Z" class="muscle-shape fill-secondary stroke-surface transition-all duration-150" stroke-width="1.2"></path>
+            </g>
+
+            <!-- Lateral / Side Deltoids -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="side_delts" tabindex="0" role="button" aria-label="Side Delts">
+              <path d="M51 63 C44 67 42 77 46 86 C48 86 50 82 49 74 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M129 63 C136 67 138 77 134 86 C132 86 130 82 131 74 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Biceps -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="biceps" tabindex="0" role="button" aria-label="Biceps">
+              <path d="M46 88 C41 100 41 114 46 126 C51 124 54 110 54 90 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M134 88 C139 100 139 114 134 126 C129 124 126 110 126 90 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Forearms -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="forearms" tabindex="0" role="button" aria-label="Forearms">
+              <path d="M44 128 L52 128 L47 166 L39 163 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M136 128 L128 128 L133 166 L141 163 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Tapered Core / Abdominals -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="abs" tabindex="0" role="button" aria-label="Abdominals">
+              <rect x="76" y="96" width="12" height="15" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+              <rect x="92" y="96" width="12" height="15" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+              <rect x="77" y="114" width="11" height="15" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+              <rect x="92" y="114" width="11" height="15" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+              <rect x="76" y="132" width="12" height="17" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+              <rect x="92" y="132" width="12" height="17" rx="4" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+            </g>
+
+            <!-- Obliques -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="obliques" tabindex="0" role="button" aria-label="Obliques">
+              <path d="M62 96 L73 98 L73 146 L63 142 C60 128 60 112 62 96 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M118 96 L107 98 L107 146 L117 142 C120 128 120 112 118 96 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Quadriceps & Wider Hip Contour -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="quads" tabindex="0" role="button" aria-label="Quadriceps">
+              <path d="M55 156 C46 180 48 212 58 236 L75 234 C78 208 82 182 86 158 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M125 156 C134 180 132 212 122 236 L105 234 C102 208 98 182 94 158 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Calves -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="calves" tabindex="0" role="button" aria-label="Calves">
+              <path d="M58 244 C55 266 57 286 63 304 L72 304 C74 284 76 264 74 244 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M122 244 C125 266 123 286 117 304 L108 304 C106 284 104 264 106 244 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+          </svg>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Front</span>
+        </div>
+
+        <!-- Female Back Anatomical View -->
+        <div class="flex flex-col items-center gap-gutter-sm">
+          <svg viewBox="0 0 180 320" class="w-full max-w-[160px] h-auto" role="img" aria-label="Female anatomical back muscle model">
+            <!-- Head -->
+            <path d="M90 12 C81 12 76 19 77 29 C78 37 83 43 90 43 C97 43 102 37 103 29 C104 19 99 12 90 12 Z" class="fill-surface-container-high stroke-outline-variant" stroke-width="1.2"></path>
+
+            <!-- Upper Traps -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="traps" tabindex="0" role="button" aria-label="Traps">
+              <path d="M77 44 L103 44 L115 60 L90 68 L65 60 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Upper Back -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="upper_back" tabindex="0" role="button" aria-label="Upper Back">
+              <path d="M65 62 L90 70 L115 62 L110 84 L90 90 L70 84 Z" class="muscle-shape fill-secondary stroke-surface transition-all duration-150" stroke-width="1.2"></path>
+            </g>
+
+            <!-- Lats -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="lats" tabindex="0" role="button" aria-label="Lats">
+              <path d="M62 70 L70 86 L88 90 L84 130 C72 124 64 106 60 84 Z" class="muscle-shape fill-primary stroke-surface transition-all duration-150" stroke-width="1.2"></path>
+              <path d="M118 70 L110 86 L92 90 L96 130 C108 124 116 106 120 84 Z" class="muscle-shape fill-primary stroke-surface transition-all duration-150" stroke-width="1.2"></path>
+            </g>
+
+            <!-- Rear Deltoids -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="rear_delts" tabindex="0" role="button" aria-label="Rear Delts">
+              <path d="M60 61 C51 63 47 72 49 84 C54 84 58 77 62 70 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M120 61 C129 63 133 72 131 84 C126 84 122 77 118 70 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Side Deltoids -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="side_delts" tabindex="0" role="button" aria-label="Side Delts">
+              <path d="M51 63 C44 67 42 77 46 86 C48 86 50 82 49 74 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M129 63 C136 67 138 77 134 86 C132 86 130 82 131 74 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Triceps -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="triceps" tabindex="0" role="button" aria-label="Triceps">
+              <path d="M46 88 C41 102 41 116 46 126 C51 122 54 108 54 88 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M134 88 C139 102 139 116 134 126 C129 122 126 108 126 88 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Forearms -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="forearms" tabindex="0" role="button" aria-label="Forearms">
+              <path d="M44 128 L52 128 L47 166 L39 163 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M136 128 L128 128 L133 166 L141 163 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Lower Back -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="lower_back" tabindex="0" role="button" aria-label="Lower Back">
+              <rect x="78" y="130" width="24" height="24" rx="6" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></rect>
+            </g>
+
+            <!-- Glutes -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="glutes" tabindex="0" role="button" aria-label="Glutes">
+              <path d="M52 154 C48 174 58 192 88 190 L88 156 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M128 154 C132 174 122 192 92 190 L92 156 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Hamstrings -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="hamstrings" tabindex="0" role="button" aria-label="Hamstrings">
+              <path d="M55 192 C52 212 55 226 61 238 L83 236 L86 192 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M125 192 C128 212 125 226 119 238 L97 236 L94 192 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+
+            <!-- Calves -->
+            <g class="muscle-group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-muscle="calves" tabindex="0" role="button" aria-label="Calves">
+              <path d="M58 244 C53 262 55 284 63 304 L72 304 C75 282 75 262 74 244 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+              <path d="M122 244 C127 262 125 284 117 304 L108 304 C105 282 105 262 106 244 Z" class="muscle-shape fill-surface-container-high stroke-outline-variant transition-all duration-150" stroke-width="1"></path>
+            </g>
+          </svg>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Back</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Muscle Slide-Up Detail Card -->
+    <section id="muscle-detail-card" aria-labelledby="selected-muscle-name" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-gradient-to-br from-surface-container-low to-primary-container/25 border border-primary/50 shadow-lg shadow-primary/20 p-gutter-lg flex flex-col gap-gutter-md transition-all duration-150 ease-out">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-primary">Selected Muscle</span>
+          <h2 id="selected-muscle-name" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Pectoralis Major (Chest)</h2>
+        </div>
+        <span id="selected-muscle-recovery" data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-warning-container text-on-warning-container shadow-sm shadow-warning/25 px-2.5 py-1 rounded-full tabular-nums slashed-zero whitespace-nowrap">24% Recovered</span>
+      </header>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="rounded-md bg-surface-container p-gutter-md flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Primary vs. Secondary</span>
+          <span id="selected-muscle-volume" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums slashed-zero">630 kg / 180 kg</span>
+        </div>
+        <div class="rounded-md bg-surface-container p-gutter-md flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Last Trained</span>
+          <span id="selected-muscle-last" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums slashed-zero">Today • Dec 19</span>
+        </div>
+      </div>
+
+      <!-- 7-Day Recovery Trend -->
+      <div class="rounded-md bg-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">7-Day Recovery Trend</span>
+          <span id="selected-muscle-trend" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums slashed-zero">48h cycle • +14% capacity</span>
+        </div>
+        <div class="flex items-end gap-1 h-5" aria-hidden="true">
+          <span class="w-1.5 h-2 rounded-full bg-surface-container-highest"></span>
+          <span class="w-1.5 h-3 rounded-full bg-tertiary/50"></span>
+          <span class="w-1.5 h-4 rounded-full bg-tertiary/75"></span>
+          <span class="w-1.5 h-5 rounded-full bg-tertiary"></span>
+          <span class="w-1.5 h-2.5 rounded-full bg-warning"></span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Exercises Hitting This Muscle</span>
+        <p id="selected-muscle-exercises" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Incline DB Press (Tick 3), Flat DB Fly (Tick 0)</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Consistent 5-Tab Floating Pill Navigation Bar -->
+  <nav id="main-nav" aria-label="Main navigation" class="fixed bottom-4 inset-x-0 z-30 px-4 pointer-events-none">
+    <div class="pointer-events-auto max-w-xs mx-auto grid grid-cols-5 items-center gap-1 rounded-full bg-surface-container-low border border-outline-variant shadow-lg p-1.5">
+      <a href="../home-workout-logger/HomeWorkoutLogger.html" aria-label="Home" title="Home" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+      </a>
+      <a href="../log-workout/LogWorkout.html" aria-label="Log Workout" title="Log Workout" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+      </a>
+      <a href="../muscle-tracking/MuscleTracking.html" aria-current="page" aria-label="Muscle Tracking" title="Muscle Tracking" class="flex items-center justify-center h-11 rounded-full bg-primary text-on-primary shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">accessibility_new</span>
+      </a>
+      <a href="../history-stats/HistoryStats.html" aria-label="History &amp; Stats" title="History &amp; Stats" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+      </a>
+      <a href="../equipment-split-editor/EquipmentSplitEditor.html" aria-label="Profile &amp; Settings" title="Profile &amp; Settings" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const muscleData = {
+        chest: {
+          name: 'Pectoralis Major (Chest)',
+          recovery: '24% Recovered',
+          volume: '630 kg / 180 kg',
+          last: 'Today • Dec 19',
+          exercises: 'Incline DB Press (Tick 3), Flat DB Fly (Tick 0)'
+        },
+        lats: {
+          name: 'Latissimus Dorsi (Lats)',
+          recovery: '32% Recovered',
+          volume: '575 kg / 140 kg',
+          last: 'Today • Dec 19',
+          exercises: 'Weighted Pull-Up, Single-Arm DB Row'
+        },
+        upper_back: {
+          name: 'Upper Back (Rhomboids & Mid-Traps)',
+          recovery: '42% Recovered',
+          volume: '420 kg / 210 kg',
+          last: 'Today • Dec 19',
+          exercises: 'Chest-Supported DB Row (Tick 2), Seal Row'
+        },
+        traps: {
+          name: 'Trapezius (Upper Traps)',
+          recovery: '78% Ready',
+          volume: '340 kg / 160 kg',
+          last: 'Yesterday • Dec 18',
+          exercises: 'Heavy DB Shrugs, Rack Pulls'
+        },
+        lower_back: {
+          name: 'Erector Spinae (Lower Back)',
+          recovery: '85% Ready',
+          volume: '280 kg / 195 kg',
+          last: '2 days ago • Dec 17',
+          exercises: 'Back Extension, Romanian Deadlift'
+        },
+        front_delts: {
+          name: 'Anterior Deltoids (Front Delts)',
+          recovery: '48% Recovered',
+          volume: '240 kg / 310 kg',
+          last: 'Today • Dec 19',
+          exercises: 'Seated DB Shoulder Press (Tick 4), Incline DB Press'
+        },
+        side_delts: {
+          name: 'Lateral Deltoids (Side Delts)',
+          recovery: '64% Recovered',
+          volume: '290 kg / 120 kg',
+          last: 'Yesterday • Dec 18',
+          exercises: 'Cable Lateral Raise, Seated DB Lateral Raise'
+        },
+        rear_delts: {
+          name: 'Posterior Deltoids (Rear Delts)',
+          recovery: '72% Recovered',
+          volume: '210 kg / 150 kg',
+          last: 'Yesterday • Dec 18',
+          exercises: 'Reverse Pec Deck, Bent-Over DB Rear Delt Fly'
+        },
+        biceps: {
+          name: 'Biceps Brachii',
+          recovery: '96% Ready',
+          volume: '190 kg / 110 kg',
+          last: '4 days ago • Dec 15',
+          exercises: 'Incline DB Curl (Tick 3), EZ-Bar Preacher Curl'
+        },
+        triceps: {
+          name: 'Triceps Brachii',
+          recovery: '55% Recovered',
+          volume: '160 kg / 290 kg',
+          last: 'Today • Dec 19',
+          exercises: 'Overhead DB Extension, Rope Pushdown'
+        },
+        forearms: {
+          name: 'Forearms & Brachioradialis',
+          recovery: '92% Ready',
+          volume: '140 kg / 220 kg',
+          last: '2 days ago • Dec 17',
+          exercises: 'Hammer Curl, Wrist Curl, Dead Hang'
+        },
+        abs: {
+          name: 'Rectus Abdominis (Abs)',
+          recovery: '88% Ready',
+          volume: '180 kg / 95 kg',
+          last: '2 days ago • Dec 17',
+          exercises: 'Weighted Decline Crunch, Hanging Leg Raise'
+        },
+        obliques: {
+          name: 'External & Internal Obliques',
+          recovery: '91% Ready',
+          volume: '150 kg / 110 kg',
+          last: '2 days ago • Dec 17',
+          exercises: 'Cable Woodchopper, Side Plank Weighted'
+        },
+        quads: {
+          name: 'Quadriceps (Quads)',
+          recovery: '94% Ready',
+          volume: '1,420 kg / 360 kg',
+          last: '3 days ago • Dec 16',
+          exercises: 'Hack Squat, Bulgarian Split Squat, Leg Extension'
+        },
+        hamstrings: {
+          name: 'Hamstrings',
+          recovery: '90% Ready',
+          volume: '860 kg / 240 kg',
+          last: '3 days ago • Dec 16',
+          exercises: 'Seated Leg Curl, Romanian Deadlift'
+        },
+        glutes: {
+          name: 'Gluteus Maximus (Glutes)',
+          recovery: '93% Ready',
+          volume: '980 kg / 410 kg',
+          last: '3 days ago • Dec 16',
+          exercises: 'Barbell Hip Thrust, Walking DB Lunge'
+        },
+        calves: {
+          name: 'Gastrocnemius & Soleus (Calves)',
+          recovery: '95% Ready',
+          volume: '620 kg / 90 kg',
+          last: '3 days ago • Dec 16',
+          exercises: 'Standing Calf Raise, Seated Calf Raise'
+        }
+      };
+
+      let currentMuscleKey = 'chest';
+      const groups = document.querySelectorAll('.muscle-group');
+
+      function formatMuscleVol(str) {
+        if (localStorage.getItem('cb_unit_system') !== 'imperial') return str;
+        return str.replace(/([\d,.]+)\s*kg/g, (_, n) => {
+          const num = parseFloat(n.replace(/,/g, ''));
+          if (Number.isNaN(num)) return _;
+          return `${Math.round(num * 2.20462).toLocaleString()} lbs`;
+        });
+      }
+
+      function selectMuscle(key) {
+        const info = muscleData[key];
+        if (!info) return;
+        currentMuscleKey = key;
+
+        document.querySelectorAll('.muscle-shape').forEach((s) => {
+          s.classList.remove('stroke-on-surface');
+          s.setAttribute('stroke-width', '1.2');
+          s.style.filter = '';
+        });
+        document.querySelectorAll(`.muscle-group[data-muscle="${key}"] .muscle-shape`).forEach((s) => {
+          s.classList.add('stroke-on-surface');
+          s.setAttribute('stroke-width', '2.5');
+          s.style.filter = 'drop-shadow(0 0 6px rgba(241, 245, 249, 0.7))';
+        });
+
+        document.getElementById('selected-muscle-name').textContent = info.name;
+        document.getElementById('selected-muscle-recovery').textContent = info.recovery;
+        document.getElementById('selected-muscle-volume').textContent = formatMuscleVol(info.volume);
+        document.getElementById('selected-muscle-last').textContent = info.last;
+        document.getElementById('selected-muscle-exercises').textContent = info.exercises;
+      }
+
+      groups.forEach((group) => {
+        group.addEventListener('click', () => selectMuscle(group.dataset.muscle));
+        group.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectMuscle(group.dataset.muscle);
+          }
+        });
+      });
+
+      const themes = {
+        'seafoam-copper': { p: '#25BFAD', pb: '#4FDBC8', op: '#00201C', pc: '#0B332E', opc: '#B4FFF1', s: '#C8754B', os: '#0B0F14', sc: '#3A2318', osc: '#F6D3C1' },
+        'indigo-teal': { p: '#7C87F3', pb: '#9BA4FF', op: '#000767', pc: '#1B214A', opc: '#E0E0FF', s: '#25BFAD', os: '#00201C', sc: '#0B332E', osc: '#B4FFF1' },
+        'emerald-amber': { p: '#26C289', pb: '#4EDEA3', op: '#002113', pc: '#0B2E22', opc: '#BEFFDB', s: '#EE9800', os: '#2A1700', sc: '#33220B', osc: '#FFEEDE' }
+      };
+      function hexRgba(hex, a) {
+        const h = hex.replace('#', '');
+        const n = parseInt(h, 16);
+        return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+      }
+      function applyTheme(id) {
+        const prev = document.getElementById('cb-theme-overrides');
+        if (prev) prev.remove();
+        const t = themes[id];
+        if (t) {
+          const st = document.createElement('style');
+          st.id = 'cb-theme-overrides';
+          st.textContent = `.bg-primary{background-color:${t.p}!important}.text-primary{color:${t.p}!important}.border-primary{border-color:${t.p}!important}.border-primary\\/30{border-color:${hexRgba(t.p,0.3)}!important}.border-primary\\/35{border-color:${hexRgba(t.p,0.35)}!important}.border-primary\\/40{border-color:${hexRgba(t.p,0.4)}!important}.from-primary{--tw-gradient-from:${t.p} var(--tw-gradient-from-position)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}.to-primary-bright{--tw-gradient-to:${t.pb} var(--tw-gradient-to-position)!important}.bg-primary-container{background-color:${t.pc}!important}.text-on-primary{color:${t.op}!important}.text-on-primary-container{color:${t.opc}!important}.bg-secondary{background-color:${t.s}!important}.text-secondary{color:${t.s}!important}.border-secondary{border-color:${t.s}!important}.bg-secondary-container{background-color:${t.sc}!important}.text-on-secondary{color:${t.os}!important}.text-on-secondary-container{color:${t.osc}!important}.fill-primary{fill:${t.p}!important}.fill-secondary{fill:${t.s}!important}`;
+          document.head.appendChild(st);
+        }
+      }
+      applyTheme(localStorage.getItem('cb_theme'));
+
+      function syncTargetsToMap() {
+        let prim = ['Chest', 'Lats'];
+        let sec = ['Front Delts', 'Upper Back'];
+        try {
+          const p = JSON.parse(localStorage.getItem('cb_primary_muscles'));
+          const s = JSON.parse(localStorage.getItem('cb_secondary_muscles'));
+          if (Array.isArray(p)) prim = p;
+          if (Array.isArray(s)) sec = s;
+        } catch (e) {}
+        const mapKey = {
+          chest: 'Chest',
+          lats: 'Lats',
+          upper_back: 'Upper Back',
+          traps: 'Traps',
+          lower_back: 'Lower Back',
+          front_delts: 'Front Delts',
+          side_delts: 'Side Delts',
+          rear_delts: 'Rear Delts',
+          biceps: 'Biceps',
+          triceps: 'Triceps',
+          forearms: 'Forearms',
+          abs: 'Abs',
+          obliques: 'Obliques',
+          quads: 'Quads',
+          hamstrings: 'Hamstrings',
+          glutes: 'Glutes',
+          calves: 'Calves'
+        };
+        groups.forEach((g) => {
+          const label = mapKey[g.dataset.muscle];
+          if (!label) return;
+          const isPrim = prim.includes(label);
+          const isSec = sec.includes(label);
+          g.querySelectorAll('.muscle-shape').forEach((sh) => {
+            sh.classList.remove('fill-primary', 'fill-secondary', 'fill-surface-container-high');
+            if (isPrim) sh.classList.add('fill-primary');
+            else if (isSec) sh.classList.add('fill-secondary');
+            else sh.classList.add('fill-surface-container-high');
+          });
+        });
+        selectMuscle(currentMuscleKey);
+      }
+      syncTargetsToMap();
+
+      function applyAnatomyModel(model) {
+        const isFemale = model === 'female';
+        const maleEl = document.getElementById('anatomy-male');
+        const femaleEl = document.getElementById('anatomy-female');
+        const badge = document.getElementById('anatomy-model-badge');
+        if (maleEl) maleEl.hidden = isFemale;
+        if (femaleEl) femaleEl.hidden = !isFemale;
+        if (badge) badge.textContent = isFemale ? 'Female Model' : 'Male Model';
+      }
+      applyAnatomyModel(localStorage.getItem('cb_anatomy_model'));
+
+      function applyNavPosition(pos) {
+        const nav = document.getElementById('main-nav');
+        if (!nav) return;
+        if (pos === 'top') {
+          nav.classList.remove('bottom-4');
+          nav.classList.add('top-4');
+        } else {
+          nav.classList.remove('top-4');
+          nav.classList.add('bottom-4');
+        }
+      }
+      applyNavPosition(localStorage.getItem('cb_nav_pos'));
+
+      function applyTabOrder() {
+        const navInner = document.querySelector('#main-nav > div');
+        if (!navInner) return;
+        const map = { 'Home': 'Home', 'Log': 'Log Workout', 'Muscle': 'Muscle Tracking', 'History': 'History & Stats', 'Profile': 'Profile & Settings' };
+        try {
+          const order = JSON.parse(localStorage.getItem('cb_tab_order'));
+          if (Array.isArray(order) && order.length === 5) {
+            order.forEach((key) => {
+              const link = navInner.querySelector(`a[aria-label="${map[key] || key}"]`);
+              if (link) navInner.appendChild(link);
+            });
+          }
+        } catch (e) {}
+      }
+      applyTabOrder();
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'cb_theme') applyTheme(e.newValue);
+        if (e.key === 'cb_primary_muscles' || e.key === 'cb_secondary_muscles') syncTargetsToMap();
+        if (e.key === 'cb_anatomy_model') applyAnatomyModel(e.newValue);
+        if (e.key === 'cb_nav_pos') applyNavPosition(e.newValue);
+        if (e.key === 'cb_unit_system') selectMuscle(currentMuscleKey);
+        if (e.key === 'cb_tab_order') applyTabOrder();
+      });
+      window.addEventListener('pageshow', () => {
+        applyTheme(localStorage.getItem('cb_theme'));
+        applyNavPosition(localStorage.getItem('cb_nav_pos'));
+        applyTabOrder();
+        applyAnatomyModel(localStorage.getItem('cb_anatomy_model'));
+        syncTargetsToMap();
+      });
+    })();
+  </script>
+
+
+</body></html>

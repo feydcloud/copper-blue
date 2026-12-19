@@ -1,0 +1,1914 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0F14">
+  <meta name="description" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:title" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:description" content="Offline-only dark-mode dumbbell workout tracker with Ghost Sets, PR detection, and anatomical muscle tracking.">
+  <meta property="og:type" content="website">
+  <title>Copper Blue — Profile &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#3B82F6',
+        'on-electric-blue': '#061224',
+        'warm-copper': '#C8754B',
+        'on-warm-copper': '#0B0F14',
+        'primary': '#3B82F6',
+        'primary-bright': '#60A5FA',
+        'on-primary': '#061224',
+        'primary-container': '#162C52',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#C8754B',
+        'on-secondary': '#0B0F14',
+        'secondary-container': '#3A2318',
+        'on-secondary-container': '#F6D3C1',
+        'tertiary': '#25BFAD',
+        'on-tertiary': '#00201C',
+        'tertiary-container': '#0B332E',
+        'on-tertiary-container': '#B4FFF1',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#0B2E22',
+        'on-success-container': '#BEFFDB',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#33220B',
+        'on-warning-container': '#FFEEDE',
+        'accent-indigo': '#7C87F3',
+        'on-accent-indigo': '#000767',
+        'accent-indigo-container': '#1B214A',
+        'on-accent-indigo-container': '#E0E0FF',
+        'surface': '#0B0F14',
+        'on-surface': '#F1F5F9',
+        'surface-container-low': '#131922',
+        'surface-container': '#171F2B',
+        'surface-container-high': '#1E2736',
+        'surface-container-highest': '#2A3548',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#78859B',
+        'outline-variant': '#1E293B',
+        'error': '#EF4444',
+        'on-error': '#0B0F14',
+        'error-container': '#451A1A',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'sans': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'display': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'headline': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'title': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'body': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'label': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'mono': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        'editorial': ['"New York"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; } .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .slashed-zero { font-variant-numeric: tabular-nums slashed-zero; } .hanging-quote { hanging-punctuation: first last; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div id="page-shell" class="min-h-[884px] max-w-md mx-auto flex flex-col px-page-margin pt-gutter-xl pb-28 gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-[100svh]">
+
+    <!-- Header (switches to Back button when drilled into a setting) -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="settings-back-btn" type="button" hidden aria-label="Back to settings" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="flex flex-col gap-0.5">
+          <span id="settings-eyebrow" data-design-text-token="label-md" class="font-label text-label-md text-primary">Copper Blue • Customization</span>
+          <h1 id="settings-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Profile &amp; Settings</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Settings Menu (Clickable Setting Bars) -->
+    <main id="settings-menu" class="flex flex-col gap-gutter-lg">
+      <!-- Profile Summary & Days Worked Out Hero Card -->
+      <section aria-labelledby="profile-summary-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h2 id="profile-summary-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface truncate">Alex Rivera</h2>
+            <span id="profile-summary-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero">Started 2026-12-19 • 178 cm • 78.5 kg</span>
+          </div>
+          <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container text-on-secondary-container shadow-sm shadow-secondary/25 px-2.5 py-1 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm font-semibold tabular-nums slashed-zero">12d Streak</span>
+          </span>
+        </div>
+
+        <!-- Prominent Days Worked Out This Year Hero Stat -->
+        <div class="rounded-md bg-gradient-to-br from-primary-container/55 to-surface-container border border-primary/30 p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span id="profile-year-eyebrow" data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-on-primary-container">Days Worked Out in 2026</span>
+              <div class="flex items-baseline gap-1.5">
+                <span id="profile-year-count" class="font-mono text-headline-lg font-bold text-on-surface tabular-nums slashed-zero">142</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero">/ 365 days</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-0.5">
+              <span id="profile-year-pct" class="font-mono text-title-md font-semibold text-secondary tabular-nums slashed-zero">38.9%</span>
+              <span class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero">Best: 28d</span>
+            </div>
+          </div>
+          <div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden">
+            <div id="profile-year-bar" class="h-full rounded-full bg-gradient-to-r from-primary to-secondary transition-all duration-300" style="width: 38.9%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Statistics Collapsible Dropdown -->
+      <section aria-labelledby="detailed-stats-heading" class="flex flex-col gap-gutter-sm">
+        <button type="button" id="detailed-stats-toggle" aria-expanded="false" aria-controls="detailed-stats-dropdown" class="w-full text-left rounded-lg bg-gradient-to-br from-surface-container to-surface-container-low border border-primary/35 hover:border-primary/60 p-gutter-lg flex flex-col gap-gutter-sm shadow-sm transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-primary">2026 Season</span>
+              <h2 id="detailed-stats-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Detailed Statistics</h2>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span id="detailed-stats-chevron" class="material-symbols-outlined text-[20px] transition-transform duration-150" aria-hidden="true">expand_more</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+            <span class="inline-flex items-center rounded-full bg-surface-container-high px-2.5 py-1 font-mono text-mono-sm text-on-surface tabular-nums slashed-zero">3.8 / wk</span>
+            <span class="inline-flex items-center rounded-full bg-surface-container-high px-2.5 py-1 font-mono text-mono-sm text-on-surface tabular-nums slashed-zero">1,840 sets</span>
+            <span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-1 font-mono text-mono-sm font-semibold tabular-nums slashed-zero">4 PRs</span>
+          </div>
+        </button>
+
+        <div id="detailed-stats-dropdown" hidden class="flex flex-col gap-gutter-md">
+          <!-- Volume & Frequency Breakdown -->
+          <div class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Volume &amp; Frequency</h3>
+              <span class="font-mono text-mono-sm font-semibold text-primary tabular-nums slashed-zero whitespace-nowrap">3.8 / wk avg</span>
+            </div>
+
+            <!-- Monthly Workouts Completed Bar Chart -->
+            <div class="flex flex-col gap-1.5" aria-label="Monthly workouts completed bar chart">
+              <div class="grid grid-cols-12 items-end gap-1 h-20 pt-2">
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-primary/70" style="height: 64%;"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-primary/75" style="height: 70%;"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-primary/85" style="height: 85%;"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-primary/80" style="height: 78%;"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-primary" style="height: 94%;"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-primary/75" style="height: 72%;"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-primary/80" style="height: 78%;"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-primary/85" style="height: 86%;"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-primary/75" style="height: 72%;"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-primary/80" style="height: 78%;"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-primary/90" style="height: 88%;"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full rounded-t bg-secondary shadow-sm shadow-secondary/40" style="height: 68%;"></div></div>
+              </div>
+              <div class="grid grid-cols-12 text-center gap-1 font-mono text-label-sm text-on-surface-variant tabular-nums">
+                <span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span class="text-secondary font-semibold">D</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="rounded-md bg-surface-container p-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm font-medium text-on-surface-variant">Total Sets Logged</span>
+                <span class="font-mono text-title-md text-on-surface tabular-nums slashed-zero">1,840 sets</span>
+              </div>
+              <div class="rounded-md bg-surface-container p-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm font-medium text-on-surface-variant">Total Reps Logged</span>
+                <span class="font-mono text-title-md text-on-surface tabular-nums slashed-zero">16,420 reps</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary vs. Secondary Muscle Split -->
+          <div class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Primary vs. Secondary Split</h3>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero whitespace-nowrap">62% / 38%</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full bg-surface-container-high overflow-hidden flex">
+              <div class="h-full bg-primary" style="width: 62%;"></div>
+              <div class="h-full bg-secondary" style="width: 38%;"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 font-label text-label-sm font-medium">
+              <span class="inline-flex items-center gap-1.5 text-primary"><span class="w-2 h-2 rounded-full bg-primary"></span>Primary Movers (62%)</span>
+              <span class="inline-flex items-center gap-1.5 text-secondary"><span class="w-2 h-2 rounded-full bg-secondary"></span>Secondary (38%)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-x-gutter-md gap-y-1.5 pt-1">
+              <div class="flex items-center justify-between text-label-sm font-label">
+                <span class="text-on-surface-variant">Chest</span>
+                <span class="font-mono text-on-surface tabular-nums slashed-zero">24%</span>
+              </div>
+              <div class="flex items-center justify-between text-label-sm font-label">
+                <span class="text-on-surface-variant">Lats</span>
+                <span class="font-mono text-on-surface tabular-nums slashed-zero">21%</span>
+              </div>
+              <div class="flex items-center justify-between text-label-sm font-label">
+                <span class="text-on-surface-variant">Quads</span>
+                <span class="font-mono text-on-surface tabular-nums slashed-zero">18%</span>
+              </div>
+              <div class="flex items-center justify-between text-label-sm font-label">
+                <span class="text-on-surface-variant">Front Delts</span>
+                <span class="font-mono text-on-surface tabular-nums slashed-zero">15%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Strength Analytics & Full PR Trophy Shelf -->
+          <div class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Strength Analytics</h3>
+              <span class="inline-flex items-center gap-1 rounded-full bg-tertiary-container text-on-tertiary-container px-2.5 py-0.5 font-mono text-mono-sm font-semibold tabular-nums slashed-zero whitespace-nowrap">+2.4% 7d</span>
+            </div>
+            <div class="rounded-md bg-surface-container p-2.5 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm font-medium text-on-surface-variant">Compound-Median Ratio</span>
+              <span class="font-mono text-title-md font-semibold text-primary tabular-nums slashed-zero whitespace-nowrap">1.42× BW</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-label text-label-sm font-semibold text-secondary">PR Trophy Shelf</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero">4 Best Lifts</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="rounded-md bg-gradient-to-br from-secondary-container/45 to-surface-container p-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm font-semibold text-secondary truncate">Incline DB Press</span>
+                <span data-kg="25" data-reps="10" class="pr-trophy-val font-mono text-mono-sm text-on-surface tabular-nums slashed-zero">25 kg × 10</span>
+                <span class="font-mono text-label-sm text-on-surface-variant tabular-nums slashed-zero">Tick 3 • 30°</span>
+              </div>
+              <div class="rounded-md bg-gradient-to-br from-secondary-container/45 to-surface-container p-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm font-semibold text-secondary truncate">Chest-Supp. Row</span>
+                <span data-kg="25" data-reps="12" class="pr-trophy-val font-mono text-mono-sm text-on-surface tabular-nums slashed-zero">25 kg × 12</span>
+                <span class="font-mono text-label-sm text-on-surface-variant tabular-nums slashed-zero">Tick 2 • 15°</span>
+              </div>
+              <div class="rounded-md bg-gradient-to-br from-secondary-container/45 to-surface-container p-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm font-semibold text-secondary truncate">Split Squat</span>
+                <span data-kg="22.5" data-reps="9" class="pr-trophy-val font-mono text-mono-sm text-on-surface tabular-nums slashed-zero">22.5 kg × 9</span>
+                <span class="font-mono text-label-sm text-on-surface-variant tabular-nums slashed-zero">Tick 0 • 0°</span>
+              </div>
+              <div class="rounded-md bg-gradient-to-br from-secondary-container/45 to-surface-container p-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm font-semibold text-secondary truncate">Overhead DB</span>
+                <span data-kg="17.5" data-reps="10" class="pr-trophy-val font-mono text-mono-sm text-on-surface tabular-nums slashed-zero">17.5 kg × 10</span>
+                <span class="font-mono text-label-sm text-on-surface-variant tabular-nums slashed-zero">Tick 4 • 75°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clickable Settings Bars -->
+      <section aria-label="Settings categories" class="flex flex-col gap-gutter-md">
+        <!-- Settings Search Bar -->
+        <div class="relative flex items-center rounded-full bg-surface-container-low border border-outline-variant/60 px-3.5 py-2.5 gap-2.5 transition-colors duration-150 focus-within:border-primary/70 focus-within:ring-2 focus-within:ring-primary/25">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">search</span>
+          <input id="settings-search-input" type="text" inputmode="search" autocomplete="off" placeholder="Search settings…" aria-label="Search settings" class="w-full border-0 p-0 bg-transparent text-body-md font-body text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <button id="settings-search-clear" type="button" hidden aria-label="Clear search" class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Group 1: Athlete & Progress (Primary) -->
+        <div class="settings-group flex flex-col gap-gutter-xs" data-group="athlete">
+          <span data-design-text-token="label-sm" class="px-1 font-label text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">Athlete &amp; Progress</span>
+
+          <button type="button" data-section="panel-profile" data-title="Profile &amp; Bio" data-keywords="name height weight metric imperial kg lbs cm ft in bio athlete units" class="setting-bar w-full text-left rounded-lg bg-surface-container-low hover:bg-surface-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Profile &amp; Bio</span>
+                <span id="bar-profile-sub" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero truncate">Alex Rivera • 178 cm • 78.5 kg</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" data-section="panel-yearly" data-title="Yearly Tracking &amp; Stats" data-keywords="year 2026 days logged streak start date tracking calendar stats" class="setting-bar w-full text-left rounded-lg bg-surface-container-low hover:bg-surface-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Yearly Tracking &amp; Stats</span>
+                <span id="bar-yearly-sub" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero truncate">142 days logged in 2026 • Started 2026-12-19</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Group 2: Training, Splits & Equipment (Secondary) -->
+        <div class="settings-group flex flex-col gap-gutter-xs" data-group="training">
+          <span data-design-text-token="label-sm" class="px-1 font-label text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">Training &amp; Equipment</span>
+
+          <button type="button" data-section="panel-split" data-title="Default Workout Split" data-keywords="split upper lower push pull legs full body custom schedule" class="setting-bar w-full text-left rounded-lg bg-surface-container-low hover:bg-surface-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-md bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_view_week</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Default Workout Split</span>
+                <span id="bar-split-sub" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant truncate">Upper Lower</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" data-section="panel-targets" data-title="Muscle Targets" data-keywords="primary secondary muscle targets chest back lats delts traps biceps triceps quads hamstrings glutes calves abs" class="setting-bar w-full text-left rounded-lg bg-surface-container-low hover:bg-surface-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-md bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">accessibility_new</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Primary &amp; Secondary Targets</span>
+                <span id="bar-targets-sub" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant truncate">Primary: Chest, Lats • Secondary: Front Delts</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" data-section="panel-library" data-title="Split &amp; Exercise Library" data-keywords="library custom exercise new split movements" class="setting-bar w-full text-left rounded-lg bg-surface-container-low hover:bg-surface-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-md bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_books</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Split &amp; Exercise Library</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant truncate">New Split • Add Custom Exercise</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" data-section="panel-dumbbells" data-title="My 2 Dumbbells" data-keywords="dumbbell weight rack pairs kg lbs custom equipment" class="setting-bar w-full text-left rounded-lg bg-surface-container-low hover:bg-surface-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-md bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fitness_center</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">My 2 Dumbbells</span>
+                <span id="bar-dumbbells-sub" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero truncate">6 pairs (5 – 22.5 kg)</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" data-section="panel-bench" data-title="Bench Angle Ticks" data-keywords="bench angle incline decline flat notch ticks degrees" class="setting-bar w-full text-left rounded-lg bg-surface-container-low hover:bg-surface-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-md bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chair</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Bench Angle Ticks</span>
+                <span id="bar-bench-sub" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero truncate">4 notch presets (0° – 45°)</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Group 3: App Settings (Tertiary, Last) -->
+        <div class="settings-group flex flex-col gap-gutter-xs" data-group="app">
+          <span data-design-text-token="label-sm" class="px-1 font-label text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">App Settings</span>
+
+          <div data-title="Measurement Units" data-keywords="units metric imperial kg lbs cm ft in measurement weight height system" class="setting-bar w-full rounded-lg bg-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-md bg-tertiary-container text-tertiary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">straighten</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Units</span>
+                <span id="bar-units-sub" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant truncate">Metric (kg / cm)</span>
+              </div>
+            </div>
+            <div role="group" aria-label="Global measurement units" class="inline-flex items-center rounded-full bg-surface-container p-0.5 border border-outline-variant/60 shrink-0">
+              <button id="settings-unit-metric-btn" type="button" aria-pressed="true" class="rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Metric</button>
+              <button id="settings-unit-imperial-btn" type="button" aria-pressed="false" class="rounded-full text-on-surface-variant hover:text-on-surface px-2.5 py-1 font-label text-label-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Imperial</button>
+            </div>
+          </div>
+
+          <button type="button" data-section="panel-appearance" data-title="Appearance &amp; Navigation" data-keywords="theme color copper blue navigation bottom top male female anatomy model" class="setting-bar w-full text-left rounded-lg bg-surface-container-low hover:bg-surface-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-md bg-tertiary-container text-tertiary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">palette</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Appearance &amp; Navigation</span>
+                <span id="bar-appearance-sub" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant truncate">Copper Blue • Bottom Nav</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" data-section="panel-layout" data-title="Layout &amp; Tab Order" data-keywords="layout tab order home cards reorder app" class="setting-bar w-full text-left rounded-lg bg-surface-container-low hover:bg-surface-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-md bg-tertiary-container text-tertiary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">drag_indicator</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Layout &amp; Tab Order</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant truncate">4 tabs • Home card order</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button id="settings-reset-btn" type="button" data-title="Reset App Data" data-keywords="reset clear delete wipe data localstorage factory default" class="setting-bar w-full text-left rounded-lg bg-surface-container-low hover:bg-error/10 border border-error/25 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-md bg-error/15 text-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restart_alt</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-error truncate">Reset App Data</span>
+                <span id="bar-reset-sub" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant truncate">Clear logs, custom splits &amp; settings</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-error shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <div id="reset-confirm-card" hidden class="rounded-lg bg-error/10 border border-error/40 p-gutter-md flex flex-col gap-gutter-sm">
+            <p class="font-body text-body-sm text-on-surface">Reset all saved workouts, custom dumbbells, splits, and preferences back to defaults?</p>
+            <div class="flex items-center justify-end gap-2">
+              <button id="reset-cancel-btn" type="button" class="rounded-full bg-surface-container-high hover:bg-surface-container-highest px-3.5 py-1.5 font-label text-label-sm font-medium text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Cancel</button>
+              <a id="reset-confirm-btn" href="../onboarding-profile-setup/OnboardingProfileSetup.html" class="rounded-full bg-error hover:brightness-110 px-4 py-1.5 font-label text-label-sm font-semibold text-surface transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">Confirm Reset</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="settings-search-empty" hidden class="rounded-lg bg-surface-container-low border border-outline-variant/50 p-gutter-lg text-center flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-[24px] text-on-surface-variant" aria-hidden="true">search_off</span>
+          <p class="font-body text-body-md text-on-surface-variant">No matching settings found.</p>
+          <button id="settings-search-reset" type="button" class="rounded-full bg-surface-container-high hover:bg-surface-container-highest px-3.5 py-1.5 font-label text-label-sm font-semibold text-primary transition-colors">Clear search</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Drill-Down Customization Views (shown when a setting bar is clicked) -->
+    <div id="settings-detail" hidden class="flex flex-col gap-gutter-lg">
+
+      <!-- 1. Profile & Bio Panel -->
+      <section id="panel-profile" hidden aria-label="Profile and Bio" class="detail-panel rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Athlete Details</span>
+          <div role="group" aria-label="Measurement units" class="inline-flex items-center rounded-full bg-surface-container p-0.5 border border-outline-variant/60 shrink-0">
+            <button id="edit-unit-metric-btn" type="button" aria-pressed="true" class="rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Metric</button>
+            <button id="edit-unit-imperial-btn" type="button" aria-pressed="false" class="rounded-full text-on-surface-variant hover:text-on-surface px-2.5 py-1 font-label text-label-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Imperial</button>
+          </div>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Name</span>
+          <input id="edit-name" type="text" value="Alex Rivera" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 px-3.5 py-2.5 font-body text-body-lg text-on-surface focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Start Date</span>
+          <input id="edit-date" type="date" value="2026-12-19" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 px-3.5 py-2.5 font-mono text-mono-md text-on-surface tabular-nums slashed-zero focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <span id="edit-height-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Height (cm)</span>
+            <div id="edit-height-metric-wrap" class="relative flex items-center">
+              <input id="edit-height" type="text" inputmode="numeric" aria-labelledby="edit-height-label" value="178" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 pl-3.5 pr-10 py-2.5 font-mono text-mono-md text-on-surface tabular-nums slashed-zero focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="absolute right-3 font-label text-label-sm text-on-surface-variant pointer-events-none">cm</span>
+            </div>
+            <div id="edit-height-imperial-wrap" hidden class="grid grid-cols-2 gap-1.5">
+              <div class="relative flex items-center">
+                <input id="edit-height-ft" type="text" inputmode="numeric" aria-label="Height feet" value="5" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 pl-3 pr-7 py-2.5 font-mono text-mono-md text-on-surface tabular-nums slashed-zero focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="absolute right-2.5 font-label text-label-sm text-on-surface-variant pointer-events-none">ft</span>
+              </div>
+              <div class="relative flex items-center">
+                <input id="edit-height-in" type="text" inputmode="numeric" aria-label="Height inches" value="10" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 pl-3 pr-7 py-2.5 font-mono text-mono-md text-on-surface tabular-nums slashed-zero focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="absolute right-2.5 font-label text-label-sm text-on-surface-variant pointer-events-none">in</span>
+              </div>
+            </div>
+          </div>
+          <label class="flex flex-col gap-1.5">
+            <span id="edit-weight-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Weight (kg)</span>
+            <div class="relative flex items-center">
+              <input id="edit-weight" type="text" inputmode="decimal" value="78.5" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 pl-3.5 pr-10 py-2.5 font-mono text-mono-md text-on-surface tabular-nums slashed-zero focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <span id="edit-weight-unit-suffix" class="absolute right-3 font-label text-label-sm text-on-surface-variant pointer-events-none">kg</span>
+            </div>
+          </label>
+        </div>
+        <button id="save-profile-btn" type="button" class="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-bright text-on-primary shadow-lg shadow-primary/30 px-6 py-3.5 font-label text-label-lg transition-all duration-150 hover:brightness-110 active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span>Save Profile</span>
+        </button>
+      </section>
+
+      <!-- 1b. Yearly Tracking & Stats Panel -->
+      <section id="panel-yearly" hidden aria-label="Yearly Tracking and Stats" class="detail-panel rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-tertiary">Days Worked Out in Year</span>
+            <span id="yearly-panel-readout" class="font-mono text-headline-md font-bold text-on-surface tabular-nums slashed-zero">142 days logged in 2026</span>
+          </div>
+          <span id="yearly-panel-pct" class="rounded-full bg-tertiary-container text-on-tertiary-container px-2.5 py-1 font-mono text-mono-sm font-semibold tabular-nums slashed-zero whitespace-nowrap">38.9%</span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Tracking Year</span>
+          <div class="grid grid-cols-3 gap-gutter-xs" role="radiogroup" aria-label="Tracking Year">
+            <button type="button" data-year="2025" aria-checked="false" class="year-select-btn whitespace-nowrap rounded-md bg-surface-container-high py-2 font-mono text-mono-md text-on-surface-variant transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">2025</button>
+            <button type="button" data-year="2026" aria-checked="true" class="year-select-btn whitespace-nowrap rounded-md bg-primary-container border-2 border-primary py-2 font-mono text-mono-md font-semibold text-on-primary-container transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">2026</button>
+            <button type="button" data-year="2027" aria-checked="false" class="year-select-btn whitespace-nowrap rounded-md bg-surface-container-high py-2 font-mono text-mono-md text-on-surface-variant transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">2027</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm rounded-md bg-surface-container p-gutter-md">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-md font-medium text-on-surface">Adjust Days Logged</span>
+            <span id="yearly-start-note" class="font-mono text-label-sm text-on-surface-variant tabular-nums slashed-zero">Start date: 2026-12-19</span>
+          </div>
+          <div class="inline-flex items-center gap-2 shrink-0">
+            <button id="yearly-dec-btn" type="button" aria-label="Decrease days" class="w-9 h-9 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface flex items-center justify-center transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span id="yearly-stepper-val" class="w-10 text-center font-mono text-title-md font-semibold text-on-surface tabular-nums slashed-zero">142</span>
+            <button id="yearly-inc-btn" type="button" aria-label="Increase days" class="w-9 h-9 rounded-full bg-primary-container hover:brightness-110 text-on-primary-container flex items-center justify-center transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-1">
+          <button id="yearly-reset-btn" type="button" class="whitespace-nowrap font-label text-label-sm font-medium text-error hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error rounded px-1">Reset Year Count (0)</button>
+          <button id="yearly-restore-btn" type="button" class="whitespace-nowrap font-label text-label-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1">Restore 142 Days</button>
+        </div>
+      </section>
+
+      <!-- 2. Default Workout Split Panel -->
+      <section id="panel-split" hidden aria-label="Default Workout Split" class="detail-panel flex flex-col gap-gutter-md">
+        <div id="split-radio-group" role="radiogroup" aria-label="Default Workout Split" class="grid grid-cols-1 gap-gutter-sm">
+          <button type="button" role="radio" aria-checked="true" data-split="Upper Lower" class="settings-split-card text-left rounded-md bg-gradient-to-r from-primary-container/60 to-surface-container-low border-2 border-primary shadow-md shadow-primary/20 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface">Upper Lower</span>
+              <span class="font-body text-body-md text-on-surface-variant">4 days/week • Balanced strength &amp; recovery</span>
+            </div>
+            <span class="settings-split-icon material-symbols-outlined text-primary text-[22px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-split="PPL × UL" class="settings-split-card text-left rounded-md bg-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface">PPL × UL</span>
+              <span class="font-body text-body-md text-on-surface-variant">5 days/week • Push, Pull, Legs + Upper/Lower</span>
+            </div>
+            <span class="settings-split-icon material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-split="A/P" class="settings-split-card text-left rounded-md bg-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface">A/P</span>
+              <span class="font-body text-body-md text-on-surface-variant">4 days/week • Anterior / Posterior focus</span>
+            </div>
+            <span class="settings-split-icon material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-split="Arnold Bro Split" class="settings-split-card text-left rounded-md bg-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface">Arnold Bro Split</span>
+              <span class="font-body text-body-md text-on-surface-variant">6 days/week • Chest/Back, Shoulders/Arms, Legs</span>
+            </div>
+            <span class="settings-split-icon material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-split="FB EOD" class="settings-split-card text-left rounded-md bg-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface">FB EOD</span>
+              <span class="font-body text-body-md text-on-surface-variant">3–4 days/week • Full Body Every Other Day</span>
+            </div>
+            <span class="settings-split-icon material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+        </div>
+
+        <button id="toggle-add-split-btn" type="button" class="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-primary-container text-on-primary-container border border-primary/40 px-6 py-3 font-label text-label-lg transition-all duration-150 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span>Add Workout Split</span>
+        </button>
+
+        <div id="add-split-form" hidden class="rounded-lg bg-surface-container-low border border-primary/35 p-gutter-lg flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">New Workout Split</span>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Split Name</span>
+            <input id="new-split-name" type="text" placeholder="e.g. Push / Pull / Legs" class="w-full h-11 rounded-md bg-surface-container-high border-0 px-3.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Schedule &amp; Focus</span>
+            <input id="new-split-desc" type="text" placeholder="e.g. 3 days/week • Custom rotation" class="w-full h-11 rounded-md bg-surface-container-high border-0 px-3.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary">
+          </label>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-1">
+            <button id="cancel-new-split-btn" type="button" class="whitespace-nowrap rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface py-2.5 font-label text-label-md font-medium transition-colors duration-150">Cancel</button>
+            <button id="save-new-split-btn" type="button" class="whitespace-nowrap rounded-full bg-gradient-to-r from-primary to-primary-bright text-on-primary shadow-md shadow-primary/25 py-2.5 font-label text-label-md font-semibold hover:brightness-110 transition-all duration-150">Save Split</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2b. Primary & Secondary Targets Panel -->
+      <section id="panel-targets" hidden aria-label="Primary and Secondary Muscle Targets" class="detail-panel flex flex-col gap-gutter-md">
+        <div class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Complementary Color Logic</h2>
+            <span class="rounded-full bg-surface-container-high px-2.5 py-0.5 font-label text-label-sm font-medium text-on-surface-variant whitespace-nowrap">180° Contrast</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-start gap-2.5 rounded-md bg-surface-container p-2.5">
+              <span class="mt-1 w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm font-semibold text-primary">Primary Movers — Electric Slate Blue</span>
+                <span class="font-body text-body-md text-on-surface-variant">Cool, high-salience focal anchor for muscles carrying the main mechanical load.</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 rounded-md bg-surface-container p-2.5">
+              <span class="mt-1 w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm font-semibold text-secondary">Secondary Synergists — Warm Copper</span>
+                <span class="font-body text-body-md text-on-surface-variant">180° warm-orange complement on the color wheel for instant visual separation from prime movers.</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 rounded-md bg-surface-container p-2.5">
+              <span class="mt-1 w-2.5 h-2.5 rounded-full bg-surface-container-highest shrink-0"></span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm font-semibold text-on-surface">Rested / Unselected — Neutral Slate</span>
+                <span class="font-body text-body-md text-on-surface-variant">Low-chroma slate neutral keeps visual focus locked on today&#39;s active targets.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Assign Muscle Targets</h3>
+            <button type="button" id="reset-targets-btn" class="whitespace-nowrap font-label text-label-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1">Reset Default</button>
+          </div>
+          <div id="muscle-target-rows" class="flex flex-col gap-2"></div>
+        </div>
+      </section>
+
+      <!-- 3. Appearance & Navigation Panel -->
+      <section id="panel-appearance" hidden aria-label="Appearance and Navigation" class="detail-panel rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Color / Theme Accent</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-theme="copper-blue" aria-pressed="true" class="accent-btn rounded-md bg-primary-container border-2 border-primary shadow-sm shadow-primary/20 p-2.5 flex items-center gap-2 whitespace-nowrap transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center -space-x-1 shrink-0">
+                <span class="w-3.5 h-3.5 rounded-full bg-electric-blue ring-1 ring-surface"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-warm-copper ring-1 ring-surface"></span>
+              </span>
+              <span data-design-text-token="label-sm" class="accent-label font-label text-label-sm font-semibold text-on-primary-container">Copper Blue</span>
+            </button>
+            <button type="button" data-theme="seafoam-copper" aria-pressed="false" class="accent-btn rounded-md bg-surface-container-high p-2.5 flex items-center gap-2 whitespace-nowrap transition-all duration-150 hover:bg-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center -space-x-1 shrink-0">
+                <span class="w-3.5 h-3.5 rounded-full bg-tertiary ring-1 ring-surface"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-warm-copper ring-1 ring-surface"></span>
+              </span>
+              <span data-design-text-token="label-sm" class="accent-label font-label text-label-sm font-medium text-on-surface-variant">Seafoam Copper</span>
+            </button>
+            <button type="button" data-theme="indigo-teal" aria-pressed="false" class="accent-btn rounded-md bg-surface-container-high p-2.5 flex items-center gap-2 whitespace-nowrap transition-all duration-150 hover:bg-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center -space-x-1 shrink-0">
+                <span class="w-3.5 h-3.5 rounded-full bg-accent-indigo ring-1 ring-surface"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-tertiary ring-1 ring-surface"></span>
+              </span>
+              <span data-design-text-token="label-sm" class="accent-label font-label text-label-sm font-medium text-on-surface-variant">Indigo Teal</span>
+            </button>
+            <button type="button" data-theme="emerald-amber" aria-pressed="false" class="accent-btn rounded-md bg-surface-container-high p-2.5 flex items-center gap-2 whitespace-nowrap transition-all duration-150 hover:bg-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center -space-x-1 shrink-0">
+                <span class="w-3.5 h-3.5 rounded-full bg-success ring-1 ring-surface"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-warning ring-1 ring-surface"></span>
+              </span>
+              <span data-design-text-token="label-sm" class="accent-label font-label text-label-sm font-medium text-on-surface-variant">Emerald Amber</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md pt-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Navigation Position</span>
+          <div role="radiogroup" aria-label="Navigation position" class="inline-flex items-center gap-1 rounded-full bg-surface-container-high p-1">
+            <button type="button" aria-checked="true" class="nav-pos-btn whitespace-nowrap rounded-full px-3 py-1 font-label text-label-sm font-semibold bg-gradient-to-r from-primary to-primary-bright text-on-primary shadow-sm shadow-primary/25 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Bottom</button>
+            <button type="button" aria-checked="false" class="nav-pos-btn whitespace-nowrap rounded-full px-3 py-1 font-label text-label-sm font-medium text-on-surface-variant transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Top</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md pt-1 border-t border-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Anatomy Model</span>
+          <div role="radiogroup" aria-label="Anatomy model" class="inline-flex items-center gap-1 rounded-full bg-surface-container-high p-1">
+            <button type="button" data-anatomy="male" aria-checked="true" class="anatomy-model-btn whitespace-nowrap rounded-full px-3 py-1 font-label text-label-sm font-semibold bg-gradient-to-r from-primary to-primary-bright text-on-primary shadow-sm shadow-primary/25 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Male</button>
+            <button type="button" data-anatomy="female" aria-checked="false" class="anatomy-model-btn whitespace-nowrap rounded-full px-3 py-1 font-label text-label-sm font-medium text-on-surface-variant transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Female</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Layout & Tab Order Panel -->
+      <section id="panel-layout" hidden aria-label="Layout and Tab Order" class="detail-panel rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Navigation Tabs</span>
+            <button id="reset-layout-btn" type="button" class="font-label text-label-sm font-semibold text-primary hover:underline rounded px-1">Reset Order</button>
+          </div>
+          <div id="tab-order-list" class="flex flex-col gap-gutter-xs"></div>
+        </div>
+
+        <div class="flex flex-col gap-1.5 pt-1 border-t border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Card Order (Home Tab)</span>
+          <div id="home-card-order-list" class="flex flex-col gap-gutter-xs"></div>
+        </div>
+      </section>
+
+      <!-- 5. My 2 Dumbbells Panel -->
+      <section id="panel-dumbbells" hidden aria-label="My 2 Dumbbells" class="detail-panel rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Available weights for quick steppers</span>
+          <span id="dumbbells-count-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero whitespace-nowrap">6 pairs</span>
+        </div>
+        <div id="weight-chips" class="flex flex-wrap items-center gap-gutter-sm"></div>
+        <div class="flex items-center gap-gutter-sm pt-1 border-t border-outline-variant">
+          <div class="relative flex-1 min-w-0">
+            <input id="custom-dumbbell-input" type="number" inputmode="decimal" step="0.5" min="0.5" max="250" placeholder="Custom weight" aria-label="Custom dumbbell weight" class="w-full h-10 rounded-full bg-surface-container-high border-0 pl-4 pr-11 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant tabular-nums slashed-zero focus:ring-2 focus:ring-primary">
+            <span id="dumbbell-unit-suffix" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-label-sm text-on-surface-variant">kg</span>
+          </div>
+          <button id="add-weight-btn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-4 py-2.5 font-label text-label-md font-semibold transition-all duration-150 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span>Add Weight</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. Bench Angle Ticks Panel -->
+      <section id="panel-bench" hidden aria-label="Bench Angle Ticks" class="detail-panel rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Custom notch presets</span>
+          <button id="add-bench-tick-btn" type="button" class="whitespace-nowrap inline-flex items-center gap-1 rounded-full bg-primary-container px-3 py-1 font-label text-label-sm font-semibold text-on-primary-container hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add</span>
+            <span>Add Tick</span>
+          </button>
+        </div>
+        <div id="bench-ticks-list" class="flex flex-col gap-gutter-xs"></div>
+        <div id="bench-tick-form" hidden class="rounded-md bg-surface-container border border-primary/35 p-gutter-md flex flex-col gap-gutter-sm">
+          <span id="bench-tick-form-title" class="font-title text-title-md text-on-surface">Add Bench Tick</span>
+          <div class="grid grid-cols-[1fr_92px] gap-gutter-sm">
+            <input id="bench-tick-label-input" type="text" placeholder="e.g. High Incline" aria-label="Tick label" class="w-full h-10 rounded-md bg-surface-container-high border-0 px-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary">
+            <input id="bench-tick-deg-input" type="number" min="-15" max="90" step="5" placeholder="60°" aria-label="Angle degrees" class="w-full h-10 rounded-md bg-surface-container-high border-0 px-3 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant tabular-nums focus:ring-2 focus:ring-primary">
+          </div>
+          <div class="flex items-center justify-end gap-2">
+            <button id="bench-tick-cancel-btn" type="button" class="rounded-full bg-surface-container-high px-3.5 py-1.5 font-label text-label-sm font-medium text-on-surface">Cancel</button>
+            <button id="bench-tick-save-btn" type="button" class="rounded-full bg-primary text-on-primary px-4 py-1.5 font-label text-label-sm font-semibold">Save Tick</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Split & Exercise Library Panel -->
+      <section id="panel-library" hidden aria-label="Split and Exercise Library" class="detail-panel flex flex-col gap-gutter-sm">
+        <button id="library-new-split-btn" type="button" class="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-bright text-on-primary shadow-lg shadow-primary/30 px-6 py-3.5 font-label text-label-lg transition-all duration-150 hover:brightness-110 active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span>New Split</span>
+        </button>
+        <button id="library-add-ex-toggle" type="button" class="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/40 shadow-md shadow-secondary/20 px-6 py-3.5 font-label text-label-lg transition-all duration-150 hover:brightness-110 active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span>Add Custom Exercise</span>
+        </button>
+        <div id="library-custom-ex-form" hidden class="rounded-lg bg-surface-container-low border border-secondary/35 p-gutter-lg flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">New Custom Exercise</span>
+          <input id="custom-ex-name" type="text" placeholder="Exercise name (e.g. Bulgarian Split Squat)" aria-label="Exercise name" class="w-full h-11 rounded-md bg-surface-container-high border-0 px-3.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <input id="custom-ex-muscles" type="text" placeholder="Target (e.g. Quads)" aria-label="Target muscle" class="w-full h-11 rounded-md bg-surface-container-high border-0 px-3.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary">
+            <input id="custom-ex-weight" type="number" step="0.5" min="1" placeholder="Default kg (15)" aria-label="Default weight" class="w-full h-11 rounded-md bg-surface-container-high border-0 px-3.5 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant tabular-nums focus:ring-2 focus:ring-primary">
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-1">
+            <button id="custom-ex-cancel" type="button" class="rounded-full bg-surface-container-high py-2.5 font-label text-label-md font-medium text-on-surface">Cancel</button>
+            <button id="custom-ex-save" type="button" class="rounded-full bg-secondary text-on-secondary py-2.5 font-label text-label-md font-semibold">Save Exercise</button>
+          </div>
+        </div>
+        <div id="library-custom-ex-list" class="flex flex-col gap-gutter-xs pt-1"></div>
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- Consistent 5-Tab Floating Pill Navigation Bar -->
+  <nav id="main-nav" aria-label="Main navigation" class="fixed bottom-4 inset-x-0 z-30 px-4 pointer-events-none">
+    <div class="pointer-events-auto max-w-xs mx-auto grid grid-cols-5 items-center gap-1 rounded-full bg-surface-container-low border border-outline-variant shadow-lg p-1.5">
+      <a href="../home-workout-logger/HomeWorkoutLogger.html" aria-label="Home" title="Home" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+      </a>
+      <a href="../log-workout/LogWorkout.html" aria-label="Log Workout" title="Log Workout" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+      </a>
+      <a href="../muscle-tracking/MuscleTracking.html" aria-label="Muscle Tracking" title="Muscle Tracking" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">accessibility_new</span>
+      </a>
+      <a href="../history-stats/HistoryStats.html" aria-label="History &amp; Stats" title="History &amp; Stats" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+      </a>
+      <a href="../equipment-split-editor/EquipmentSplitEditor.html" aria-current="page" aria-label="Profile &amp; Settings" title="Profile &amp; Settings" class="flex items-center justify-center h-11 rounded-full bg-primary text-on-primary shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const menu = document.getElementById('settings-menu');
+      const detail = document.getElementById('settings-detail');
+      const backBtn = document.getElementById('settings-back-btn');
+      const titleEl = document.getElementById('settings-title');
+      const eyebrowEl = document.getElementById('settings-eyebrow');
+      const detailPanels = document.querySelectorAll('.detail-panel');
+
+      function openSection(sectionId, titleText) {
+        if (!sectionId) return;
+        menu.hidden = true;
+        detail.hidden = false;
+        backBtn.hidden = false;
+        titleEl.textContent = titleText;
+        eyebrowEl.textContent = 'Settings • Customize';
+        detailPanels.forEach((p) => { p.hidden = p.id !== sectionId; });
+      }
+      function closeSection() {
+        detail.hidden = true;
+        backBtn.hidden = true;
+        menu.hidden = false;
+        titleEl.textContent = 'Profile & Settings';
+        eyebrowEl.textContent = 'Copper Blue • Customization';
+      }
+      document.querySelectorAll('.setting-bar').forEach((bar) => {
+        if (bar.dataset.section) {
+          bar.addEventListener('click', () => openSection(bar.dataset.section, bar.dataset.title));
+        }
+      });
+      backBtn.addEventListener('click', closeSection);
+
+      if (window.location.hash) {
+        const targetId = window.location.hash.slice(1);
+        const matchingBar = document.querySelector(`.setting-bar[data-section="${targetId}"]`);
+        if (matchingBar) openSection(matchingBar.dataset.section, matchingBar.dataset.title);
+      }
+
+      const editName = document.getElementById('edit-name');
+      const editDate = document.getElementById('edit-date');
+      const editHeight = document.getElementById('edit-height');
+      const editHeightFt = document.getElementById('edit-height-ft');
+      const editHeightIn = document.getElementById('edit-height-in');
+      const editWeight = document.getElementById('edit-weight');
+      const editUnitMetricBtn = document.getElementById('edit-unit-metric-btn');
+      const editUnitImperialBtn = document.getElementById('edit-unit-imperial-btn');
+      const editHeightLabel = document.getElementById('edit-height-label');
+      const editHeightMetricWrap = document.getElementById('edit-height-metric-wrap');
+      const editHeightImperialWrap = document.getElementById('edit-height-imperial-wrap');
+      const editWeightLabel = document.getElementById('edit-weight-label');
+      const editWeightUnitSuffix = document.getElementById('edit-weight-unit-suffix');
+      const summaryHeading = document.getElementById('profile-summary-heading');
+      const summaryMeta = document.getElementById('profile-summary-meta');
+      const barProfileSub = document.getElementById('bar-profile-sub');
+
+      let editUnit = localStorage.getItem('cb_unit_system') === 'imperial' ? 'imperial' : 'metric';
+
+      function setEditUnitSystem(unit, convertValues) {
+        const prevUnit = editUnit;
+        editUnit = unit;
+        const isImp = unit === 'imperial';
+
+        if (editUnitMetricBtn && editUnitImperialBtn) {
+          editUnitMetricBtn.setAttribute('aria-pressed', String(!isImp));
+          editUnitImperialBtn.setAttribute('aria-pressed', String(isImp));
+          if (isImp) {
+            editUnitMetricBtn.className = 'rounded-full text-on-surface-variant hover:text-on-surface px-2.5 py-1 font-label text-label-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            editUnitImperialBtn.className = 'rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          } else {
+            editUnitMetricBtn.className = 'rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            editUnitImperialBtn.className = 'rounded-full text-on-surface-variant hover:text-on-surface px-2.5 py-1 font-label text-label-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          }
+        }
+
+        if (editHeightMetricWrap) editHeightMetricWrap.hidden = isImp;
+        if (editHeightImperialWrap) editHeightImperialWrap.hidden = !isImp;
+        if (editHeightLabel) editHeightLabel.textContent = isImp ? 'Height (ft / in)' : 'Height (cm)';
+        if (editWeightLabel) editWeightLabel.textContent = isImp ? 'Weight (lbs)' : 'Weight (kg)';
+        if (editWeightUnitSuffix) editWeightUnitSuffix.textContent = isImp ? 'lbs' : 'kg';
+
+        if (convertValues && prevUnit !== unit) {
+          if (isImp) {
+            const cm = parseFloat(editHeight?.value || '178');
+            if (!Number.isNaN(cm) && editHeightFt && editHeightIn) {
+              const totalIn = Math.round(cm / 2.54);
+              editHeightFt.value = String(Math.floor(totalIn / 12));
+              editHeightIn.value = String(totalIn % 12);
+            }
+            const kg = parseFloat(editWeight?.value || '78.5');
+            if (!Number.isNaN(kg) && editWeight) {
+              editWeight.value = String(Math.round(kg * 2.20462 * 10) / 10);
+            }
+          } else {
+            const ft = parseFloat(editHeightFt?.value || '5') || 0;
+            const inc = parseFloat(editHeightIn?.value || '10') || 0;
+            if (editHeight) editHeight.value = String(Math.round((ft * 12 + inc) * 2.54));
+            const lbs = parseFloat(editWeight?.value || '173');
+            if (!Number.isNaN(lbs) && editWeight) {
+              editWeight.value = String(Math.round((lbs / 2.20462) * 10) / 10);
+            }
+          }
+        }
+      }
+
+      function updatePRShelfUnits(unit) {
+        const isImp = unit === 'imperial';
+        document.querySelectorAll('.pr-trophy-val').forEach((el) => {
+          const kgVal = parseFloat(el.dataset.kg || '0') || 0;
+          const reps = el.dataset.reps || '10';
+          if (isImp) {
+            const lbsVal = Math.round(kgVal * 2.20462 * 2) / 2;
+            el.textContent = `${lbsVal} lbs × ${reps}`;
+          } else {
+            el.textContent = `${kgVal} kg × ${reps}`;
+          }
+        });
+      }
+
+      if (editUnitMetricBtn) editUnitMetricBtn.addEventListener('click', () => {
+        setEditUnitSystem('metric', true);
+        localStorage.setItem('cb_unit_system', 'metric');
+        if (typeof syncUnitsSettingToggle === 'function') syncUnitsSettingToggle();
+        if (typeof renderDumbbells === 'function') renderDumbbells();
+        updatePRShelfUnits('metric');
+      });
+      if (editUnitImperialBtn) editUnitImperialBtn.addEventListener('click', () => {
+        setEditUnitSystem('imperial', true);
+        localStorage.setItem('cb_unit_system', 'imperial');
+        if (typeof syncUnitsSettingToggle === 'function') syncUnitsSettingToggle();
+        if (typeof renderDumbbells === 'function') renderDumbbells();
+        updatePRShelfUnits('imperial');
+      });
+
+      function syncProfileUI() {
+        const n = localStorage.getItem('cb_name') || 'Alex Rivera';
+        const d = localStorage.getItem('cb_start_date') || '2026-12-19';
+        const h = localStorage.getItem('cb_height') || '178';
+        const w = localStorage.getItem('cb_weight') || '78.5';
+        const unit = localStorage.getItem('cb_unit_system') === 'imperial' ? 'imperial' : 'metric';
+        if (editName) editName.value = n;
+        if (editDate) editDate.value = d;
+        if (editHeight) editHeight.value = h;
+        if (editWeight) editWeight.value = w;
+        setEditUnitSystem(unit, false);
+        if (unit === 'imperial') {
+          const totalIn = Math.round((parseFloat(h) || 178) / 2.54);
+          const ft = Math.floor(totalIn / 12);
+          const inc = totalIn % 12;
+          const lbs = Math.round((parseFloat(w) || 78.5) * 2.20462 * 10) / 10;
+          if (editHeightFt) editHeightFt.value = String(ft);
+          if (editHeightIn) editHeightIn.value = String(inc);
+          if (editWeight) editWeight.value = String(lbs);
+          if (summaryMeta) summaryMeta.textContent = `Started ${d} • ${ft}'${inc}" • ${lbs} lbs`;
+          if (barProfileSub) barProfileSub.textContent = `${n} • ${ft}'${inc}" • ${lbs} lbs`;
+        } else {
+          if (summaryMeta) summaryMeta.textContent = `Started ${d} • ${h} cm • ${w} kg`;
+          if (barProfileSub) barProfileSub.textContent = `${n} • ${h} cm • ${w} kg`;
+        }
+        if (summaryHeading) summaryHeading.textContent = n;
+        document.querySelectorAll('.pr-trophy-val').forEach((el) => {
+          const kgVal = parseFloat(el.dataset.kg || '0') || 0;
+          const reps = el.dataset.reps || '10';
+          if (unit === 'imperial') {
+            const lbsVal = Math.round(kgVal * 2.20462 * 2) / 2;
+            el.textContent = `${lbsVal} lbs × ${reps}`;
+          } else {
+            el.textContent = `${kgVal} kg × ${reps}`;
+          }
+        });
+      }
+      syncProfileUI();
+
+      document.getElementById('save-profile-btn').addEventListener('click', () => {
+        localStorage.setItem('cb_onboarded', 'true');
+        localStorage.setItem('cb_unit_system', editUnit);
+        localStorage.setItem('cb_name', editName.value.trim() || 'Alex Rivera');
+        localStorage.setItem('cb_start_date', editDate.value || '2026-12-19');
+        if (editUnit === 'imperial') {
+          const ft = parseFloat(editHeightFt?.value || '5') || 0;
+          const inc = parseFloat(editHeightIn?.value || '10') || 0;
+          const cm = Math.round((ft * 12 + inc) * 2.54);
+          localStorage.setItem('cb_height', String(cm || 178));
+          const lbs = parseFloat(editWeight?.value || '173');
+          const kg = !Number.isNaN(lbs) ? Math.round((lbs / 2.20462) * 10) / 10 : 78.5;
+          localStorage.setItem('cb_weight', String(kg));
+        } else {
+          localStorage.setItem('cb_height', editHeight.value.trim() || '178');
+          localStorage.setItem('cb_weight', editWeight.value.trim() || '78.5');
+        }
+        syncProfileUI();
+        renderDumbbells();
+        closeSection();
+      });
+
+      const splitGroup = document.getElementById('split-radio-group');
+      const barSplitSub = document.getElementById('bar-split-sub');
+      function selectSplit(splitName) {
+        const normalized = splitName === 'UL (Upper/Lower)' ? 'Upper Lower' : splitName;
+        document.querySelectorAll('.settings-split-card').forEach((c) => {
+          const active = c.dataset.split === normalized;
+          c.setAttribute('aria-checked', String(active));
+          const icon = c.querySelector('.settings-split-icon');
+          if (active) {
+            c.classList.add('bg-gradient-to-r', 'from-primary-container/60', 'to-surface-container-low', 'border-2', 'border-primary', 'shadow-md', 'shadow-primary/20');
+            if (icon) { icon.textContent = 'check_circle'; icon.classList.replace('text-on-surface-variant', 'text-primary'); icon.style.fontVariationSettings = "'FILL' 1"; }
+          } else {
+            c.classList.remove('bg-gradient-to-r', 'from-primary-container/60', 'to-surface-container-low', 'border-2', 'border-primary', 'shadow-md', 'shadow-primary/20');
+            if (icon) { icon.textContent = 'radio_button_unchecked'; icon.classList.replace('text-primary', 'text-on-surface-variant'); icon.style.fontVariationSettings = "'FILL' 0"; }
+          }
+        });
+        if (barSplitSub) barSplitSub.textContent = normalized;
+      }
+      function bindSplitCard(card) {
+        card.addEventListener('click', () => {
+          localStorage.setItem('cb_split', card.dataset.split);
+          selectSplit(card.dataset.split);
+        });
+      }
+      function createSplitCard(name, desc) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', 'false');
+        btn.dataset.split = name;
+        btn.className = 'settings-split-card text-left rounded-md bg-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150';
+        btn.innerHTML = `<div class="flex flex-col gap-0.5"><span class="font-title text-title-md text-on-surface"></span><span class="font-body text-body-md text-on-surface-variant"></span></div><span class="settings-split-icon material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">radio_button_unchecked</span>`;
+        btn.querySelector('.font-title').textContent = name;
+        btn.querySelector('.font-body').textContent = desc || 'Custom workout split';
+        bindSplitCard(btn);
+        return btn;
+      }
+      document.querySelectorAll('.settings-split-card').forEach(bindSplitCard);
+      try {
+        const customSplits = JSON.parse(localStorage.getItem('cb_custom_splits') || '[]');
+        if (Array.isArray(customSplits) && splitGroup) {
+          customSplits.forEach((sp) => {
+            if (sp && sp.name) splitGroup.appendChild(createSplitCard(sp.name, sp.desc));
+          });
+        }
+      } catch (e) {}
+      if (localStorage.getItem('cb_split')) selectSplit(localStorage.getItem('cb_split'));
+
+      const toggleAddSplitBtn = document.getElementById('toggle-add-split-btn');
+      const addSplitForm = document.getElementById('add-split-form');
+      const cancelNewSplitBtn = document.getElementById('cancel-new-split-btn');
+      const saveNewSplitBtn = document.getElementById('save-new-split-btn');
+      const newSplitNameInput = document.getElementById('new-split-name');
+      const newSplitDescInput = document.getElementById('new-split-desc');
+      if (toggleAddSplitBtn && addSplitForm) {
+        toggleAddSplitBtn.addEventListener('click', () => {
+          addSplitForm.hidden = false;
+          toggleAddSplitBtn.hidden = true;
+          if (newSplitNameInput) newSplitNameInput.focus();
+        });
+      }
+      if (cancelNewSplitBtn && addSplitForm && toggleAddSplitBtn) {
+        cancelNewSplitBtn.addEventListener('click', () => {
+          addSplitForm.hidden = true;
+          toggleAddSplitBtn.hidden = false;
+        });
+      }
+      if (saveNewSplitBtn && splitGroup) {
+        saveNewSplitBtn.addEventListener('click', () => {
+          const name = (newSplitNameInput && newSplitNameInput.value.trim()) || '';
+          if (!name) { if (newSplitNameInput) newSplitNameInput.focus(); return; }
+          const desc = (newSplitDescInput && newSplitDescInput.value.trim()) || 'Custom workout split';
+          const card = createSplitCard(name, desc);
+          splitGroup.appendChild(card);
+          try {
+            const list = JSON.parse(localStorage.getItem('cb_custom_splits') || '[]');
+            const next = Array.isArray(list) ? list : [];
+            next.push({ name, desc });
+            localStorage.setItem('cb_custom_splits', JSON.stringify(next));
+          } catch (e) {}
+          localStorage.setItem('cb_split', name);
+          selectSplit(name);
+          if (newSplitNameInput) newSplitNameInput.value = '';
+          if (newSplitDescInput) newSplitDescInput.value = '';
+          if (addSplitForm) addSplitForm.hidden = true;
+          if (toggleAddSplitBtn) toggleAddSplitBtn.hidden = false;
+        });
+      }
+
+      const themeLabels = {
+        'copper-blue': 'Copper Blue',
+        'seafoam-copper': 'Seafoam Copper',
+        'indigo-teal': 'Indigo Teal',
+        'emerald-amber': 'Emerald Amber'
+      };
+      function updateAppearanceSub() {
+        const barAppSub = document.getElementById('bar-appearance-sub');
+        if (!barAppSub) return;
+        const themeId = localStorage.getItem('cb_theme') || 'copper-blue';
+        const themeName = themeLabels[themeId] || 'Copper Blue';
+        const navLabel = (localStorage.getItem('cb_nav_pos') || 'bottom') === 'top' ? 'Top Nav' : 'Bottom Nav';
+        const modelLabel = (localStorage.getItem('cb_anatomy_model') || 'male') === 'female' ? 'Female Model' : 'Male Model';
+        barAppSub.textContent = `${themeName} • ${navLabel} • ${modelLabel}`;
+      }
+
+      function applyNavPosition(pos) {
+        const activePos = pos === 'top' ? 'top' : 'bottom';
+        const nav = document.getElementById('main-nav');
+        const shell = document.getElementById('page-shell');
+        if (nav) {
+          if (activePos === 'top') {
+            nav.classList.remove('bottom-4');
+            nav.classList.add('top-4');
+          } else {
+            nav.classList.remove('top-4');
+            nav.classList.add('bottom-4');
+          }
+        }
+        if (shell) {
+          if (activePos === 'top') {
+            shell.classList.remove('pt-gutter-xl', 'pb-28');
+            shell.classList.add('pt-24', 'pb-gutter-xl');
+          } else {
+            shell.classList.remove('pt-24', 'pb-gutter-xl');
+            shell.classList.add('pt-gutter-xl', 'pb-28');
+          }
+        }
+        document.querySelectorAll('.nav-pos-btn').forEach((b) => {
+          const isMatch = b.textContent.trim().toLowerCase() === activePos;
+          b.setAttribute('aria-checked', String(isMatch));
+          if (isMatch) {
+            b.classList.remove('text-on-surface-variant', 'font-medium');
+            b.classList.add('bg-gradient-to-r', 'from-primary', 'to-primary-bright', 'text-on-primary', 'shadow-sm', 'shadow-primary/25', 'font-semibold');
+          } else {
+            b.classList.remove('bg-gradient-to-r', 'from-primary', 'to-primary-bright', 'text-on-primary', 'shadow-sm', 'shadow-primary/25', 'font-semibold');
+            b.classList.add('text-on-surface-variant', 'font-medium');
+          }
+        });
+        updateAppearanceSub();
+      }
+      applyNavPosition(localStorage.getItem('cb_nav_pos'));
+
+      document.querySelectorAll('.nav-pos-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pos = btn.textContent.trim().toLowerCase();
+          localStorage.setItem('cb_nav_pos', pos);
+          applyNavPosition(pos);
+        });
+      });
+
+      function applyAnatomyModel(model) {
+        const activeModel = model === 'female' ? 'female' : 'male';
+        document.querySelectorAll('.anatomy-model-btn').forEach((btn) => {
+          const isMatch = btn.dataset.anatomy === activeModel;
+          btn.setAttribute('aria-checked', String(isMatch));
+          if (isMatch) {
+            btn.classList.remove('text-on-surface-variant', 'font-medium');
+            btn.classList.add('bg-gradient-to-r', 'from-primary', 'to-primary-bright', 'text-on-primary', 'shadow-sm', 'shadow-primary/25', 'font-semibold');
+          } else {
+            btn.classList.remove('bg-gradient-to-r', 'from-primary', 'to-primary-bright', 'text-on-primary', 'shadow-sm', 'shadow-primary/25', 'font-semibold');
+            btn.classList.add('text-on-surface-variant', 'font-medium');
+          }
+        });
+        updateAppearanceSub();
+      }
+      applyAnatomyModel(localStorage.getItem('cb_anatomy_model'));
+
+      document.querySelectorAll('.anatomy-model-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const model = btn.dataset.anatomy === 'female' ? 'female' : 'male';
+          localStorage.setItem('cb_anatomy_model', model);
+          applyAnatomyModel(model);
+        });
+      });
+
+      const container = document.getElementById('weight-chips');
+      const customDbInput = document.getElementById('custom-dumbbell-input');
+      const addWeightBtn = document.getElementById('add-weight-btn');
+      const dbCountLabel = document.getElementById('dumbbells-count-label');
+      const dbUnitSuffix = document.getElementById('dumbbell-unit-suffix');
+      const barDumbbellsSub = document.getElementById('bar-dumbbells-sub');
+      const defaultDumbbellsKg = [5, 7.5, 10, 15, 20, 22.5];
+
+      function getDumbbellsKg() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem('cb_dumbbells'));
+          if (Array.isArray(parsed)) return parsed.map(Number).filter((n) => !Number.isNaN(n) && n > 0).sort((a, b) => a - b);
+        } catch (e) {}
+        return [...defaultDumbbellsKg];
+      }
+
+      function saveDumbbellsKg(list) {
+        const clean = Array.from(new Set(list.map((n) => Math.round(n * 10) / 10))).filter((n) => n > 0).sort((a, b) => a - b);
+        localStorage.setItem('cb_dumbbells', JSON.stringify(clean));
+        renderDumbbells();
+      }
+
+      function renderDumbbells() {
+        if (!container) return;
+        const isImp = localStorage.getItem('cb_unit_system') === 'imperial';
+        const suf = isImp ? 'lbs' : 'kg';
+        const listKg = getDumbbellsKg();
+        const displayVals = listKg.map((kg) => isImp ? Math.round(kg * 2.20462 * 2) / 2 : kg);
+
+        if (dbUnitSuffix) dbUnitSuffix.textContent = suf;
+        if (dbCountLabel) dbCountLabel.textContent = `${listKg.length} ${listKg.length === 1 ? 'pair' : 'pairs'}`;
+        if (barDumbbellsSub) {
+          if (!displayVals.length) {
+            barDumbbellsSub.textContent = 'No pairs configured';
+          } else {
+            const minV = displayVals[0];
+            const maxV = displayVals[displayVals.length - 1];
+            barDumbbellsSub.textContent = `${listKg.length} ${listKg.length === 1 ? 'pair' : 'pairs'} (${minV} – ${maxV} ${suf})`;
+          }
+        }
+
+        container.innerHTML = listKg.map((kg, idx) => {
+          const disp = displayVals[idx];
+          const label = `${disp}${suf}`;
+          return `<span class="weight-chip inline-flex items-center gap-1.5 rounded-full bg-surface-container-high pl-3.5 pr-2 py-1.5 font-mono text-mono-md text-on-surface tabular-nums slashed-zero">
+            <span>${label}</span>
+            <button type="button" data-kg="${kg}" aria-label="Remove ${label}" class="remove-chip inline-flex items-center justify-center w-5 h-5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span></button>
+          </span>`;
+        }).join('');
+      }
+
+      if (container) {
+        container.addEventListener('click', (e) => {
+          const btn = e.target.closest('.remove-chip');
+          if (!btn) return;
+          const kgVal = parseFloat(btn.dataset.kg || '');
+          const list = getDumbbellsKg().filter((x) => Math.abs(x - kgVal) > 0.05);
+          saveDumbbellsKg(list);
+        });
+      }
+
+      function addCustomDumbbell() {
+        if (!customDbInput) return;
+        const raw = parseFloat(customDbInput.value);
+        if (Number.isNaN(raw) || raw <= 0) {
+          customDbInput.focus();
+          return;
+        }
+        const isImp = localStorage.getItem('cb_unit_system') === 'imperial';
+        const kgVal = isImp ? Math.round((raw / 2.20462) * 10) / 10 : Math.round(raw * 10) / 10;
+        const list = getDumbbellsKg();
+        if (!list.some((x) => Math.abs(x - kgVal) <= 0.05)) {
+          list.push(kgVal);
+        }
+        saveDumbbellsKg(list);
+        customDbInput.value = '';
+      }
+
+      if (addWeightBtn) addWeightBtn.addEventListener('click', addCustomDumbbell);
+      if (customDbInput) {
+        customDbInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addCustomDumbbell();
+          }
+        });
+      }
+      renderDumbbells();
+
+      const themes = {
+        'seafoam-copper': { p: '#25BFAD', pb: '#4FDBC8', op: '#00201C', pc: '#0B332E', opc: '#B4FFF1', s: '#C8754B', os: '#0B0F14', sc: '#3A2318', osc: '#F6D3C1' },
+        'indigo-teal': { p: '#7C87F3', pb: '#9BA4FF', op: '#000767', pc: '#1B214A', opc: '#E0E0FF', s: '#25BFAD', os: '#00201C', sc: '#0B332E', osc: '#B4FFF1' },
+        'emerald-amber': { p: '#26C289', pb: '#4EDEA3', op: '#002113', pc: '#0B2E22', opc: '#BEFFDB', s: '#EE9800', os: '#2A1700', sc: '#33220B', osc: '#FFEEDE' }
+      };
+      function hexRgba(hex, a) {
+        const h = hex.replace('#', '');
+        const n = parseInt(h, 16);
+        return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+      }
+      function applyTheme(id) {
+        const existing = document.getElementById('cb-theme-overrides');
+        if (existing) existing.remove();
+        const t = themes[id];
+        if (t) {
+          const st = document.createElement('style');
+          st.id = 'cb-theme-overrides';
+          st.textContent = `.bg-primary{background-color:${t.p}!important}.text-primary{color:${t.p}!important}.border-primary{border-color:${t.p}!important}.border-primary\\/30{border-color:${hexRgba(t.p,0.3)}!important}.border-primary\\/35{border-color:${hexRgba(t.p,0.35)}!important}.border-primary\\/40{border-color:${hexRgba(t.p,0.4)}!important}.hover\\:border-primary\\/60:hover{border-color:${hexRgba(t.p,0.6)}!important}.from-primary{--tw-gradient-from:${t.p} var(--tw-gradient-from-position)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}.to-primary-bright{--tw-gradient-to:${t.pb} var(--tw-gradient-to-position)!important}.bg-primary-container{background-color:${t.pc}!important}.from-primary-container\\/55{--tw-gradient-from:${hexRgba(t.pc,0.55)} var(--tw-gradient-from-position)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}.from-primary-container\\/60{--tw-gradient-from:${hexRgba(t.pc,0.6)} var(--tw-gradient-from-position)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}.text-on-primary{color:${t.op}!important}.text-on-primary-container{color:${t.opc}!important}.bg-secondary{background-color:${t.s}!important}.text-secondary{color:${t.s}!important}.border-secondary{border-color:${t.s}!important}.border-secondary\\/40{border-color:${hexRgba(t.s,0.4)}!important}.bg-secondary-container{background-color:${t.sc}!important}.from-secondary-container\\/45{--tw-gradient-from:${hexRgba(t.sc,0.45)} var(--tw-gradient-from-position)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}.text-on-secondary{color:${t.os}!important}.text-on-secondary-container{color:${t.osc}!important}.to-secondary{--tw-gradient-to:${t.s} var(--tw-gradient-to-position)!important}.fill-primary{fill:${t.p}!important}.fill-secondary{fill:${t.s}!important}`;
+          document.head.appendChild(st);
+        }
+        document.querySelectorAll('.accent-btn').forEach((btn) => {
+          const active = btn.dataset.theme === (id || 'copper-blue');
+          btn.setAttribute('aria-pressed', String(active));
+          const lbl = btn.querySelector('.accent-label');
+          if (active) {
+            btn.classList.remove('bg-surface-container-high', 'hover:bg-surface-container-highest');
+            btn.classList.add('bg-primary-container', 'border-2', 'border-primary', 'shadow-sm', 'shadow-primary/20');
+            if (lbl) { lbl.classList.remove('font-medium', 'text-on-surface-variant'); lbl.classList.add('font-semibold', 'text-on-primary-container'); }
+          } else {
+            btn.classList.remove('bg-primary-container', 'border-2', 'border-primary', 'shadow-sm', 'shadow-primary/20');
+            btn.classList.add('bg-surface-container-high', 'hover:bg-surface-container-highest');
+            if (lbl) { lbl.classList.remove('font-semibold', 'text-on-primary-container'); lbl.classList.add('font-medium', 'text-on-surface-variant'); }
+          }
+        });
+        updateAppearanceSub();
+      }
+      document.querySelectorAll('.accent-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.theme || 'copper-blue';
+          localStorage.setItem('cb_theme', id);
+          applyTheme(id);
+        });
+      });
+      applyTheme(localStorage.getItem('cb_theme') || 'copper-blue');
+      window.addEventListener('storage', (e) => { if (e.key === 'cb_theme') applyTheme(e.newValue); });
+
+      const allMuscles = [
+        'Chest', 'Lats', 'Upper Back', 'Traps', 'Lower Back',
+        'Front Delts', 'Side Delts', 'Rear Delts',
+        'Biceps', 'Triceps', 'Forearms',
+        'Abs', 'Obliques',
+        'Quads', 'Hamstrings', 'Glutes', 'Calves'
+      ];
+      const defaultPrim = ['Chest', 'Lats'];
+      const defaultSec = ['Front Delts', 'Upper Back'];
+      const targetRowsEl = document.getElementById('muscle-target-rows');
+      const barTargetsSub = document.getElementById('bar-targets-sub');
+      const resetTargetsBtn = document.getElementById('reset-targets-btn');
+
+      function getTargetLists() {
+        let prim = [...defaultPrim];
+        let sec = [...defaultSec];
+        try {
+          const p = JSON.parse(localStorage.getItem('cb_primary_muscles'));
+          const s = JSON.parse(localStorage.getItem('cb_secondary_muscles'));
+          if (Array.isArray(p)) prim = p;
+          if (Array.isArray(s)) sec = s;
+        } catch (e) {}
+        return { prim, sec };
+      }
+
+      function saveTargetLists(prim, sec) {
+        localStorage.setItem('cb_primary_muscles', JSON.stringify(prim));
+        localStorage.setItem('cb_secondary_muscles', JSON.stringify(sec));
+        renderTargetRows();
+      }
+
+      function renderTargetRows() {
+        const { prim, sec } = getTargetLists();
+        if (barTargetsSub) {
+          const pText = prim.length ? prim.slice(0, 2).join(', ') + (prim.length > 2 ? ' +' + (prim.length - 2) : '') : 'None';
+          const sText = sec.length ? sec.slice(0, 2).join(', ') + (sec.length > 2 ? ' +' + (sec.length - 2) : '') : 'None';
+          barTargetsSub.textContent = `Primary: ${pText} • Secondary: ${sText}`;
+        }
+        if (!targetRowsEl) return;
+        targetRowsEl.innerHTML = allMuscles.map((m) => {
+          const role = prim.includes(m) ? 'primary' : sec.includes(m) ? 'secondary' : 'off';
+          const btnClass = (targetRole) => {
+            const active = role === targetRole;
+            if (targetRole === 'primary' && active) return 'bg-primary text-on-primary font-semibold shadow-sm shadow-primary/25';
+            if (targetRole === 'secondary' && active) return 'bg-secondary text-on-secondary font-semibold shadow-sm shadow-secondary/25';
+            if (targetRole === 'off' && active) return 'bg-surface-container-highest text-on-surface font-semibold';
+            return 'text-on-surface-variant hover:text-on-surface font-medium';
+          };
+          return `<div class="flex items-center justify-between gap-2 rounded-md bg-surface-container px-3 py-2">
+            <span class="font-label text-label-md font-medium text-on-surface truncate">${m}</span>
+            <div class="inline-flex items-center rounded-full bg-surface-container-low p-0.5 gap-0.5 shrink-0">
+              <button type="button" data-muscle="${m}" data-role="primary" aria-pressed="${role === 'primary'}" class="target-role-btn whitespace-nowrap rounded-full px-2.5 py-1 font-label text-label-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${btnClass('primary')}">Primary</button>
+              <button type="button" data-muscle="${m}" data-role="secondary" aria-pressed="${role === 'secondary'}" class="target-role-btn whitespace-nowrap rounded-full px-2.5 py-1 font-label text-label-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${btnClass('secondary')}">Secondary</button>
+              <button type="button" data-muscle="${m}" data-role="off" aria-pressed="${role === 'off'}" class="target-role-btn whitespace-nowrap rounded-full px-2.5 py-1 font-label text-label-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${btnClass('off')}">Off</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      if (targetRowsEl) {
+        targetRowsEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.target-role-btn');
+          if (!btn) return;
+          const m = btn.dataset.muscle;
+          const role = btn.dataset.role;
+          let { prim, sec } = getTargetLists();
+          prim = prim.filter((x) => x !== m);
+          sec = sec.filter((x) => x !== m);
+          if (role === 'primary') prim.push(m);
+          else if (role === 'secondary') sec.push(m);
+          saveTargetLists(prim, sec);
+        });
+      }
+      if (resetTargetsBtn) {
+        resetTargetsBtn.addEventListener('click', () => {
+          saveTargetLists([...defaultPrim], [...defaultSec]);
+        });
+      }
+      renderTargetRows();
+
+      function syncYearlyUI() {
+        const year = localStorage.getItem('cb_tracking_year') || '2026';
+        const rawDays = localStorage.getItem('cb_yearly_days');
+        const days = Math.max(0, Math.min(365, parseInt(rawDays !== null ? rawDays : '142', 10) || 0));
+        const startDate = localStorage.getItem('cb_start_date') || '2026-12-19';
+        const pct = ((days / 365) * 100).toFixed(1);
+
+        const pEyebrow = document.getElementById('profile-year-eyebrow');
+        const pCount = document.getElementById('profile-year-count');
+        const pPct = document.getElementById('profile-year-pct');
+        const pBar = document.getElementById('profile-year-bar');
+        const barSub = document.getElementById('bar-yearly-sub');
+        const readout = document.getElementById('yearly-panel-readout');
+        const panelPct = document.getElementById('yearly-panel-pct');
+        const startNote = document.getElementById('yearly-start-note');
+        const stepVal = document.getElementById('yearly-stepper-val');
+
+        if (pEyebrow) pEyebrow.textContent = `Days Worked Out in ${year}`;
+        if (pCount) pCount.textContent = String(days);
+        if (pPct) pPct.textContent = `${pct}%`;
+        if (pBar) pBar.style.width = `${pct}%`;
+        if (barSub) barSub.textContent = `${days} days logged in ${year} • Started ${startDate}`;
+        if (readout) readout.textContent = `${days} days logged in ${year}`;
+        if (panelPct) panelPct.textContent = `${pct}%`;
+        if (startNote) startNote.textContent = `Start date: ${startDate}`;
+        if (stepVal) stepVal.textContent = String(days);
+
+        document.querySelectorAll('.year-select-btn').forEach((btn) => {
+          const active = btn.dataset.year === year;
+          btn.setAttribute('aria-checked', String(active));
+          if (active) {
+            btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+            btn.classList.add('bg-primary-container', 'border-2', 'border-primary', 'font-semibold', 'text-on-primary-container');
+          } else {
+            btn.classList.remove('bg-primary-container', 'border-2', 'border-primary', 'font-semibold', 'text-on-primary-container');
+            btn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          }
+        });
+      }
+
+      document.querySelectorAll('.year-select-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          localStorage.setItem('cb_tracking_year', btn.dataset.year);
+          syncYearlyUI();
+        });
+      });
+      const decBtn = document.getElementById('yearly-dec-btn');
+      const incBtn = document.getElementById('yearly-inc-btn');
+      const resetYrBtn = document.getElementById('yearly-reset-btn');
+      const restoreYrBtn = document.getElementById('yearly-restore-btn');
+      if (decBtn) decBtn.addEventListener('click', () => {
+        const cur = parseInt(localStorage.getItem('cb_yearly_days') || '142', 10) || 0;
+        localStorage.setItem('cb_yearly_days', String(Math.max(0, cur - 1)));
+        syncYearlyUI();
+      });
+      if (incBtn) incBtn.addEventListener('click', () => {
+        const cur = parseInt(localStorage.getItem('cb_yearly_days') || '142', 10) || 0;
+        localStorage.setItem('cb_yearly_days', String(Math.min(365, cur + 1)));
+        syncYearlyUI();
+      });
+      if (resetYrBtn) resetYrBtn.addEventListener('click', () => {
+        localStorage.setItem('cb_yearly_days', '0');
+        syncYearlyUI();
+      });
+      if (restoreYrBtn) restoreYrBtn.addEventListener('click', () => {
+        localStorage.setItem('cb_yearly_days', '142');
+        syncYearlyUI();
+      });
+      syncYearlyUI();
+
+      const statsToggle = document.getElementById('detailed-stats-toggle');
+      const statsDropdown = document.getElementById('detailed-stats-dropdown');
+      const statsChevron = document.getElementById('detailed-stats-chevron');
+      if (statsToggle && statsDropdown) {
+        statsToggle.addEventListener('click', () => {
+          const isOpen = !statsDropdown.hidden;
+          statsDropdown.hidden = isOpen;
+          statsToggle.setAttribute('aria-expanded', String(!isOpen));
+          if (statsChevron) statsChevron.classList.toggle('rotate-180', !isOpen);
+        });
+      }
+
+      const searchInput = document.getElementById('settings-search-input');
+      const searchClear = document.getElementById('settings-search-clear');
+      const searchEmpty = document.getElementById('settings-search-empty');
+      const searchReset = document.getElementById('settings-search-reset');
+      const settingsGroups = document.querySelectorAll('.settings-group');
+      function filterSettings(rawQuery) {
+        const q = (rawQuery || '').trim().toLowerCase();
+        if (searchClear) searchClear.hidden = !q;
+        let totalVisible = 0;
+        settingsGroups.forEach((group) => {
+          let groupVisible = 0;
+          group.querySelectorAll('.setting-bar').forEach((bar) => {
+            const haystack = [
+              bar.dataset.title || '',
+              bar.dataset.keywords || '',
+              bar.textContent || ''
+            ].join(' ').toLowerCase();
+            const match = !q || haystack.includes(q);
+            bar.hidden = !match;
+            if (match) {
+              groupVisible += 1;
+              totalVisible += 1;
+            }
+          });
+          group.hidden = groupVisible === 0;
+        });
+        if (searchEmpty) searchEmpty.hidden = totalVisible > 0;
+      }
+      if (searchInput) {
+        searchInput.addEventListener('input', () => filterSettings(searchInput.value));
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          const q = (searchInput.value || '').trim();
+          if (!q) return;
+          const firstMatch = Array.from(document.querySelectorAll('.setting-bar')).find((bar) => !bar.hidden && bar.dataset.section);
+          if (firstMatch) {
+            e.preventDefault();
+            openSection(firstMatch.dataset.section, firstMatch.dataset.title);
+          }
+        });
+      }
+      if (searchClear && searchInput) {
+        searchClear.addEventListener('click', () => {
+          searchInput.value = '';
+          filterSettings('');
+          searchInput.focus();
+        });
+      }
+      if (searchReset && searchInput) {
+        searchReset.addEventListener('click', () => {
+          searchInput.value = '';
+          filterSettings('');
+          searchInput.focus();
+        });
+      }
+
+      const settingsUnitMetricBtn = document.getElementById('settings-unit-metric-btn');
+      const settingsUnitImperialBtn = document.getElementById('settings-unit-imperial-btn');
+      const barUnitsSub = document.getElementById('bar-units-sub');
+      function syncUnitsSettingToggle() {
+        const unit = localStorage.getItem('cb_unit_system') === 'imperial' ? 'imperial' : 'metric';
+        const isImp = unit === 'imperial';
+        if (barUnitsSub) barUnitsSub.textContent = isImp ? 'Imperial (lbs / ft)' : 'Metric (kg / cm)';
+        if (settingsUnitMetricBtn && settingsUnitImperialBtn) {
+          settingsUnitMetricBtn.setAttribute('aria-pressed', String(!isImp));
+          settingsUnitImperialBtn.setAttribute('aria-pressed', String(isImp));
+          if (isImp) {
+            settingsUnitMetricBtn.className = 'rounded-full text-on-surface-variant hover:text-on-surface px-2.5 py-1 font-label text-label-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            settingsUnitImperialBtn.className = 'rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          } else {
+            settingsUnitMetricBtn.className = 'rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            settingsUnitImperialBtn.className = 'rounded-full text-on-surface-variant hover:text-on-surface px-2.5 py-1 font-label text-label-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          }
+        }
+      }
+      function applyGlobalUnitSystem(unit) {
+        const normalized = unit === 'imperial' ? 'imperial' : 'metric';
+        localStorage.setItem('cb_unit_system', normalized);
+        syncUnitsSettingToggle();
+        syncProfileUI();
+        if (typeof renderDumbbells === 'function') renderDumbbells();
+      }
+      if (settingsUnitMetricBtn) settingsUnitMetricBtn.addEventListener('click', (e) => { e.stopPropagation(); applyGlobalUnitSystem('metric'); });
+      if (settingsUnitImperialBtn) settingsUnitImperialBtn.addEventListener('click', (e) => { e.stopPropagation(); applyGlobalUnitSystem('imperial'); });
+      syncUnitsSettingToggle();
+
+      // Layout & Tab Order Panel
+      const defaultTabOrder = ['Home', 'Log', 'Muscle', 'History', 'Profile'];
+      const defaultCardOrder = ['Workout Days Calendar', 'Exercise Set Cards'];
+      const tabOrderListEl = document.getElementById('tab-order-list');
+      const cardOrderListEl = document.getElementById('home-card-order-list');
+      const resetLayoutBtn = document.getElementById('reset-layout-btn');
+
+      function getLayoutOrder(key, fallback) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key));
+          if (Array.isArray(parsed) && parsed.length === fallback.length) return parsed;
+        } catch (e) {}
+        return [...fallback];
+      }
+      function renderLayoutLists() {
+        const tabs = getLayoutOrder('cb_tab_order', defaultTabOrder);
+        const cards = getLayoutOrder('cb_home_card_order', defaultCardOrder);
+        if (tabOrderListEl) {
+          tabOrderListEl.innerHTML = tabs.map((name, i) => `
+            <div class="rounded-md bg-surface-container-high px-3 py-2 flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface tabular-nums slashed-zero">${i + 1}. ${name}</span>
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-move="up" data-idx="${i}" data-kind="tab" aria-label="Move ${name} up" ${i === 0 ? 'disabled' : ''} class="layout-move-btn w-7 h-7 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface disabled:opacity-30 flex items-center justify-center"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span></button>
+                <button type="button" data-move="down" data-idx="${i}" data-kind="tab" aria-label="Move ${name} down" ${i === tabs.length - 1 ? 'disabled' : ''} class="layout-move-btn w-7 h-7 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface disabled:opacity-30 flex items-center justify-center"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span></button>
+              </div>
+            </div>`).join('');
+        }
+        if (cardOrderListEl) {
+          cardOrderListEl.innerHTML = cards.map((name, i) => `
+            <div class="rounded-md bg-surface-container px-3 py-2 flex items-center justify-between gap-2">
+              <span class="font-body text-body-md text-on-surface">${name}</span>
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-move="up" data-idx="${i}" data-kind="card" aria-label="Move ${name} up" ${i === 0 ? 'disabled' : ''} class="layout-move-btn w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface disabled:opacity-30 flex items-center justify-center"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span></button>
+                <button type="button" data-move="down" data-idx="${i}" data-kind="card" aria-label="Move ${name} down" ${i === cards.length - 1 ? 'disabled' : ''} class="layout-move-btn w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface disabled:opacity-30 flex items-center justify-center"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span></button>
+              </div>
+            </div>`).join('');
+        }
+      }
+      function applyTabOrder() {
+        const navInner = document.querySelector('#main-nav > div');
+        if (!navInner) return;
+        const map = { 'Home': 'Home', 'Log': 'Log Workout', 'Muscle': 'Muscle Tracking', 'History': 'History & Stats', 'Profile': 'Profile & Settings' };
+        try {
+          const order = JSON.parse(localStorage.getItem('cb_tab_order'));
+          if (Array.isArray(order) && order.length === 5) {
+            order.forEach((key) => {
+              const link = navInner.querySelector(`a[aria-label="${map[key] || key}"]`);
+              if (link) navInner.appendChild(link);
+            });
+          }
+        } catch (e) {}
+      }
+      document.getElementById('panel-layout')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.layout-move-btn');
+        if (!btn || btn.disabled) return;
+        const idx = parseInt(btn.dataset.idx, 10);
+        const dir = btn.dataset.move === 'up' ? -1 : 1;
+        const isTab = btn.dataset.kind === 'tab';
+        const key = isTab ? 'cb_tab_order' : 'cb_home_card_order';
+        const arr = getLayoutOrder(key, isTab ? defaultTabOrder : defaultCardOrder);
+        const swap = idx + dir;
+        if (swap < 0 || swap >= arr.length) return;
+        [arr[idx], arr[swap]] = [arr[swap], arr[idx]];
+        localStorage.setItem(key, JSON.stringify(arr));
+        renderLayoutLists();
+        if (isTab) applyTabOrder();
+      });
+      if (resetLayoutBtn) {
+        resetLayoutBtn.addEventListener('click', () => {
+          localStorage.setItem('cb_tab_order', JSON.stringify(defaultTabOrder));
+          localStorage.setItem('cb_home_card_order', JSON.stringify(defaultCardOrder));
+          renderLayoutLists();
+          applyTabOrder();
+        });
+      }
+      renderLayoutLists();
+      applyTabOrder();
+
+      // Bench Angle Ticks Panel
+      const defaultBenchTicks = [
+        { label: 'Flat', deg: 0 },
+        { label: 'Low Incline', deg: 15 },
+        { label: '30° Incline', deg: 30 },
+        { label: '45° Incline', deg: 45 }
+      ];
+      const benchTicksListEl = document.getElementById('bench-ticks-list');
+      const addBenchTickBtn = document.getElementById('add-bench-tick-btn');
+      const benchTickForm = document.getElementById('bench-tick-form');
+      const benchTickFormTitle = document.getElementById('bench-tick-form-title');
+      const benchTickLabelInput = document.getElementById('bench-tick-label-input');
+      const benchTickDegInput = document.getElementById('bench-tick-deg-input');
+      const benchTickCancelBtn = document.getElementById('bench-tick-cancel-btn');
+      const benchTickSaveBtn = document.getElementById('bench-tick-save-btn');
+      const barBenchSub = document.getElementById('bar-bench-sub');
+      let editingTickIdx = -1;
+
+      function getBenchTicks() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem('cb_bench_ticks'));
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        } catch (e) {}
+        return defaultBenchTicks.map((t) => ({ ...t }));
+      }
+      function renderBenchTicks() {
+        const ticks = getBenchTicks();
+        if (barBenchSub && ticks.length) {
+          const degs = ticks.map((t) => t.deg);
+          barBenchSub.textContent = `${ticks.length} notch presets (${Math.min(...degs)}° – ${Math.max(...degs)}°)`;
+        }
+        if (!benchTicksListEl) return;
+        benchTicksListEl.innerHTML = ticks.map((t, i) => `
+          <div class="rounded-md bg-surface-container px-gutter-md py-gutter-sm flex items-center justify-between gap-2">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="font-mono text-mono-sm text-on-primary-container bg-primary-container px-2.5 py-0.5 rounded-full tabular-nums slashed-zero shrink-0">Tick ${i}</span>
+              <span class="font-body text-body-md text-on-surface tabular-nums slashed-zero truncate">${t.label} (${t.deg}°)</span>
+            </div>
+            <button type="button" data-idx="${i}" aria-label="Edit Tick ${i}" class="edit-bench-tick-btn w-8 h-8 rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            </button>
+          </div>`).join('');
+      }
+      if (addBenchTickBtn && benchTickForm) {
+        addBenchTickBtn.addEventListener('click', () => {
+          editingTickIdx = -1;
+          if (benchTickFormTitle) benchTickFormTitle.textContent = 'Add Bench Tick';
+          if (benchTickLabelInput) benchTickLabelInput.value = '';
+          if (benchTickDegInput) benchTickDegInput.value = '60';
+          benchTickForm.hidden = false;
+          benchTickLabelInput?.focus();
+        });
+      }
+      if (benchTicksListEl && benchTickForm) {
+        benchTicksListEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.edit-bench-tick-btn');
+          if (!btn) return;
+          const idx = parseInt(btn.dataset.idx, 10);
+          const ticks = getBenchTicks();
+          if (!ticks[idx]) return;
+          editingTickIdx = idx;
+          if (benchTickFormTitle) benchTickFormTitle.textContent = `Edit Tick ${idx}`;
+          if (benchTickLabelInput) benchTickLabelInput.value = ticks[idx].label;
+          if (benchTickDegInput) benchTickDegInput.value = String(ticks[idx].deg);
+          benchTickForm.hidden = false;
+          benchTickLabelInput?.focus();
+        });
+      }
+      if (benchTickCancelBtn && benchTickForm) {
+        benchTickCancelBtn.addEventListener('click', () => { benchTickForm.hidden = true; });
+      }
+      if (benchTickSaveBtn && benchTickForm) {
+        benchTickSaveBtn.addEventListener('click', () => {
+          const label = benchTickLabelInput?.value.trim() || 'Incline';
+          const deg = Math.max(-15, Math.min(90, parseInt(benchTickDegInput?.value || '30', 10) || 0));
+          const ticks = getBenchTicks();
+          if (editingTickIdx >= 0 && ticks[editingTickIdx]) ticks[editingTickIdx] = { label, deg };
+          else ticks.push({ label, deg });
+          localStorage.setItem('cb_bench_ticks', JSON.stringify(ticks));
+          benchTickForm.hidden = true;
+          renderBenchTicks();
+        });
+      }
+      renderBenchTicks();
+
+      // Split & Exercise Library Panel
+      const libraryNewSplitBtn = document.getElementById('library-new-split-btn');
+      const libraryAddExToggle = document.getElementById('library-add-ex-toggle');
+      const libraryExForm = document.getElementById('library-custom-ex-form');
+      const libraryExList = document.getElementById('library-custom-ex-list');
+      const customExName = document.getElementById('custom-ex-name');
+      const customExMuscles = document.getElementById('custom-ex-muscles');
+      const customExWeight = document.getElementById('custom-ex-weight');
+      const customExCancel = document.getElementById('custom-ex-cancel');
+      const customExSave = document.getElementById('custom-ex-save');
+
+      if (libraryNewSplitBtn) {
+        libraryNewSplitBtn.addEventListener('click', () => {
+          openSection('panel-split', 'Default Workout Split');
+          if (addSplitForm && toggleAddSplitBtn) {
+            addSplitForm.hidden = false;
+            toggleAddSplitBtn.hidden = true;
+            newSplitNameInput?.focus();
+          }
+        });
+      }
+      function getCustomExercises() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem('cb_custom_exercises'));
+          if (Array.isArray(parsed)) return parsed;
+        } catch (e) {}
+        return [];
+      }
+      function renderCustomExercises() {
+        if (!libraryExList) return;
+        const list = getCustomExercises();
+        if (!list.length) { libraryExList.innerHTML = ''; return; }
+        const isImp = localStorage.getItem('cb_unit_system') === 'imperial';
+        const suf = isImp ? 'lbs' : 'kg';
+        libraryExList.innerHTML = list.map((ex, i) => {
+          const w = isImp ? Math.round((ex.weight || 15) * 2.20462 * 2) / 2 : (ex.weight || 15);
+          return `<div class="rounded-md bg-surface-container-low px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-surface truncate">${ex.name}</span>
+              <span class="font-label text-label-sm text-on-surface-variant truncate">${ex.muscles || 'Full Body'} • ${w} ${suf}</span>
+            </div>
+            <button type="button" data-idx="${i}" aria-label="Remove ${ex.name}" class="remove-custom-ex-btn w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant hover:text-error flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>`;
+        }).join('');
+      }
+      if (libraryAddExToggle && libraryExForm) {
+        libraryAddExToggle.addEventListener('click', () => {
+          libraryExForm.hidden = !libraryExForm.hidden;
+          if (!libraryExForm.hidden) customExName?.focus();
+        });
+      }
+      if (customExCancel && libraryExForm) {
+        customExCancel.addEventListener('click', () => { libraryExForm.hidden = true; });
+      }
+      if (customExSave && libraryExForm) {
+        customExSave.addEventListener('click', () => {
+          const name = customExName?.value.trim();
+          if (!name) { customExName?.focus(); return; }
+          const muscles = customExMuscles?.value.trim() || 'Full Body';
+          const weight = parseFloat(customExWeight?.value || '15') || 15;
+          const list = getCustomExercises();
+          list.push({ name, muscles, weight });
+          localStorage.setItem('cb_custom_exercises', JSON.stringify(list));
+          if (customExName) customExName.value = '';
+          if (customExMuscles) customExMuscles.value = '';
+          if (customExWeight) customExWeight.value = '';
+          libraryExForm.hidden = true;
+          renderCustomExercises();
+        });
+      }
+      if (libraryExList) {
+        libraryExList.addEventListener('click', (e) => {
+          const btn = e.target.closest('.remove-custom-ex-btn');
+          if (!btn) return;
+          const idx = parseInt(btn.dataset.idx, 10);
+          const list = getCustomExercises();
+          list.splice(idx, 1);
+          localStorage.setItem('cb_custom_exercises', JSON.stringify(list));
+          renderCustomExercises();
+        });
+      }
+      renderCustomExercises();
+
+      const resetSettingsBtn = document.getElementById('settings-reset-btn');
+      const resetConfirmCard = document.getElementById('reset-confirm-card');
+      const resetCancelBtn = document.getElementById('reset-cancel-btn');
+      const resetConfirmBtn = document.getElementById('reset-confirm-btn');
+      const barResetSub = document.getElementById('bar-reset-sub');
+      if (resetSettingsBtn && resetConfirmCard) {
+        resetSettingsBtn.addEventListener('click', () => {
+          resetConfirmCard.hidden = !resetConfirmCard.hidden;
+        });
+      }
+      if (resetCancelBtn && resetConfirmCard) {
+        resetCancelBtn.addEventListener('click', () => {
+          resetConfirmCard.hidden = true;
+        });
+      }
+      if (resetConfirmBtn && resetConfirmCard) {
+        resetConfirmBtn.addEventListener('click', () => {
+          Object.keys(localStorage).forEach((k) => {
+            if (k.startsWith('cb_')) localStorage.removeItem(k);
+          });
+          resetConfirmCard.hidden = true;
+          syncUnitsSettingToggle();
+          syncProfileUI();
+          if (typeof renderDumbbells === 'function') renderDumbbells();
+          if (typeof renderTargetRows === 'function') renderTargetRows();
+          if (typeof syncYearlyUI === 'function') syncYearlyUI();
+          if (barResetSub) barResetSub.textContent = 'App data reset to defaults';
+        });
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'cb_unit_system') {
+          syncUnitsSettingToggle();
+          syncProfileUI();
+          if (typeof renderDumbbells === 'function') renderDumbbells();
+          renderCustomExercises();
+        }
+        if (e.key === 'cb_nav_pos') applyNavPosition(e.newValue);
+        if (e.key === 'cb_anatomy_model') applyAnatomyModel(e.newValue);
+      });
+      window.addEventListener('pageshow', () => {
+        applyTheme(localStorage.getItem('cb_theme') || 'copper-blue');
+        applyNavPosition(localStorage.getItem('cb_nav_pos'));
+        applyAnatomyModel(localStorage.getItem('cb_anatomy_model'));
+        syncUnitsSettingToggle();
+        syncProfileUI();
+        if (typeof renderDumbbells === 'function') renderDumbbells();
+        renderCustomExercises();
+      });
+    })();
+  </script>
+
+
+</body></html>

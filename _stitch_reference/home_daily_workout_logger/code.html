@@ -1,0 +1,481 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0F14">
+  <meta name="description" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:title" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:description" content="Offline-only dark-mode dumbbell workout tracker with Ghost Sets, PR detection, and anatomical muscle tracking.">
+  <meta property="og:type" content="website">
+  <title>Copper Blue — Home Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#3B82F6',
+        'on-electric-blue': '#061224',
+        'warm-copper': '#C8754B',
+        'on-warm-copper': '#0B0F14',
+        'primary': '#3B82F6',
+        'primary-bright': '#60A5FA',
+        'on-primary': '#061224',
+        'primary-container': '#162C52',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#C8754B',
+        'on-secondary': '#0B0F14',
+        'secondary-container': '#3A2318',
+        'on-secondary-container': '#F6D3C1',
+        'tertiary': '#25BFAD',
+        'on-tertiary': '#00201C',
+        'tertiary-container': '#0B332E',
+        'on-tertiary-container': '#B4FFF1',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#0B2E22',
+        'on-success-container': '#BEFFDB',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#33220B',
+        'on-warning-container': '#FFEEDE',
+        'accent-indigo': '#7C87F3',
+        'on-accent-indigo': '#000767',
+        'accent-indigo-container': '#1B214A',
+        'on-accent-indigo-container': '#E0E0FF',
+        'surface': '#0B0F14',
+        'on-surface': '#F1F5F9',
+        'surface-container-low': '#131922',
+        'surface-container': '#171F2B',
+        'surface-container-high': '#1E2736',
+        'surface-container-highest': '#2A3548',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#78859B',
+        'outline-variant': '#1E293B',
+        'error': '#EF4444',
+        'on-error': '#0B0F14',
+        'error-container': '#451A1A',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'sans': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'display': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'headline': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'title': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'body': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'label': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'mono': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        'editorial': ['"New York"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; } .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .slashed-zero { font-variant-numeric: tabular-nums slashed-zero; } .hanging-quote { hanging-punctuation: first last; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div id="page-shell" class="min-h-[884px] max-w-md mx-auto flex flex-col px-page-margin pt-gutter-xl pb-28 gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-[100svh]">
+
+    <!-- Welcome Header: User Name, Date Today & Current Streak -->
+    <header class="flex items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums slashed-zero">Saturday, Dec 19</span>
+        <h1 id="home-athlete-name" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Alex Rivera</h1>
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/40 shadow-sm shadow-secondary/20 px-3 py-1.5 whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm font-semibold tabular-nums slashed-zero">12d Streak</span>
+      </span>
+    </header>
+
+    <!-- Compact Days Worked Out (2026) Progress Card -->
+    <a href="../history-stats/HistoryStats.html" class="rounded-lg bg-surface-container-low hover:bg-surface-container px-gutter-lg py-gutter-sm flex flex-col gap-1.5 transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span id="home-year-label" data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-on-surface">Days Worked Out (2026)</span>
+        <span class="font-mono text-mono-sm font-semibold text-primary tabular-nums slashed-zero whitespace-nowrap"><span id="home-year-days">142</span> / 365 days</span>
+      </div>
+      <div class="h-1.5 w-full rounded-full bg-surface-container-high overflow-hidden">
+        <div id="home-year-bar" class="h-full rounded-full bg-gradient-to-r from-primary to-secondary transition-all duration-300" style="width: 38.9%;"></div>
+      </div>
+    </a>
+
+    <main id="home-main" class="flex flex-col gap-gutter-lg">
+
+      <!-- Today's Scheduled Split Day Card + Adjust Workout CTA -->
+      <section id="home-section-split" aria-labelledby="today-split-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low border border-primary/40 p-gutter-lg flex flex-col gap-gutter-md shadow-md shadow-primary/15">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-primary">Today’s Scheduled Split</span>
+            <h2 id="today-split-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Upper Body A</h2>
+          </div>
+          <span id="home-split-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-surface-container-high text-on-surface-variant px-2.5 py-1 rounded-full whitespace-nowrap">UL (Upper/Lower)</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="../equipment-split-editor/EquipmentSplitEditor.html#panel-targets" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-full bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest px-2.5 py-0.5 font-label text-label-sm font-semibold text-primary-bright transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit</a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Target Muscles (Blue: Primary • Copper: Secondary)</span>
+        </div>
+
+        <div id="home-muscle-targets" class="flex flex-wrap gap-1.5">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-2.5 py-1 font-label text-label-sm font-medium whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Chest
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-2.5 py-1 font-label text-label-sm font-medium whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Lats
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-1 font-label text-label-sm font-medium whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Front Delts
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-1 font-label text-label-sm font-medium whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Upper Back
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../log-workout/LogWorkout.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-bright text-on-primary shadow-lg shadow-primary/30 px-6 py-3.5 font-label text-label-lg transition-all duration-150 ease-out hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Log Workout</span>
+          </a>
+          <a href="../equipment-split-editor/EquipmentSplitEditor.html#panel-split" aria-label="Adjust Workout" title="Adjust Workout" class="w-12 h-12 shrink-0 inline-flex items-center justify-center rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:bg-surface-container-highest active:scale-[0.96] transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Statistics Overview Grid: Total Workouts, Streaks, Weekly Volume, Recent PR -->
+      <section aria-labelledby="snapshots-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="snapshots-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Statistics Overview</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <a href="../history-stats/HistoryStats.html" class="rounded-lg bg-surface-container-low hover:bg-surface-container p-gutter-md flex flex-col justify-between gap-1.5 h-full transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Workouts This Year</span>
+            <span id="home-stat-workouts" data-design-text-token="title-lg" class="font-mono text-title-lg text-on-surface tabular-nums slashed-zero">142</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-success tabular-nums slashed-zero">+18 vs last yr</span>
+          </a>
+
+          <a href="../history-stats/HistoryStats.html" class="rounded-lg bg-surface-container-low hover:bg-surface-container p-gutter-md flex flex-col justify-between gap-1.5 h-full transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Current &amp; Best Streak</span>
+            <span data-design-text-token="title-lg" class="font-mono text-title-lg text-tertiary tabular-nums slashed-zero">12d</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero">Longest: 28d</span>
+          </a>
+
+          <a href="../history-stats/HistoryStats.html" class="rounded-lg bg-surface-container-low hover:bg-surface-container p-gutter-md flex flex-col justify-between gap-1.5 h-full transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Weekly Volume</span>
+            <span id="home-stat-volume" data-design-text-token="title-lg" class="font-mono text-title-lg text-primary tabular-nums slashed-zero">14.2t</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-success tabular-nums slashed-zero">+4.2%</span>
+          </a>
+
+          <a href="../history-stats/HistoryStats.html" class="rounded-lg bg-gradient-to-br from-secondary-container/50 to-surface-container-low border border-secondary/35 shadow-sm shadow-secondary/20 hover:brightness-110 p-gutter-md flex flex-col justify-between gap-1.5 h-full transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <div class="flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-secondary">Recent PR</span>
+              <span class="inline-flex items-center rounded-full bg-secondary text-on-secondary px-1.5 py-0.5 font-label text-label-sm font-bold leading-none shadow-sm shadow-secondary/40">PR</span>
+            </div>
+            <span id="home-stat-pr" data-design-text-token="title-lg" class="font-mono text-title-lg text-on-surface tabular-nums slashed-zero">25 kg</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant truncate">Incline DB × 10</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Calendar of Workout Days -->
+      <section id="home-section-calendar" aria-labelledby="week-calendar-heading" class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="week-calendar-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Workout Days</h2>
+          <a href="../history-stats/HistoryStats.html" class="whitespace-nowrap font-label text-label-sm font-semibold text-primary hover:underline tabular-nums slashed-zero">4 / 4 this week</a>
+        </div>
+        <div class="grid grid-cols-7 gap-1.5 text-center">
+          <a href="../history-stats/HistoryStats.html?day=21#heatmap-grid" aria-label="Monday Dec 14 workout" class="rounded-md bg-primary-container py-1.5 flex flex-col items-center gap-0.5 transition-all duration-150 hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-primary-container">M</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container tabular-nums slashed-zero">14</span>
+          </a>
+          <a href="../history-stats/HistoryStats.html?day=22#heatmap-grid" aria-label="Tuesday Dec 15 workout" class="rounded-md bg-primary-container py-1.5 flex flex-col items-center gap-0.5 transition-all duration-150 hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-primary-container">T</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container tabular-nums slashed-zero">15</span>
+          </a>
+          <a href="../history-stats/HistoryStats.html?day=23#heatmap-grid" aria-label="Wednesday Dec 16 workout" class="rounded-md bg-surface-container-high py-1.5 flex flex-col items-center gap-0.5 transition-all duration-150 hover:bg-surface-container-highest active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">W</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero">16</span>
+          </a>
+          <a href="../history-stats/HistoryStats.html?day=24#heatmap-grid" aria-label="Thursday Dec 17 workout" class="rounded-md bg-secondary-container py-1.5 flex flex-col items-center gap-0.5 transition-all duration-150 hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-secondary-container">T</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container tabular-nums slashed-zero">17</span>
+          </a>
+          <a href="../history-stats/HistoryStats.html?day=26#heatmap-grid" aria-label="Friday Dec 18 rest day" class="rounded-md bg-surface-container-high py-1.5 flex flex-col items-center gap-0.5 transition-all duration-150 hover:bg-surface-container-highest active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">F</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero">18</span>
+          </a>
+          <a href="../history-stats/HistoryStats.html?day=25#heatmap-grid" aria-label="Saturday Dec 19 workout" class="rounded-md bg-gradient-to-br from-primary to-primary-bright py-1.5 flex flex-col items-center gap-0.5 shadow-sm shadow-primary/30 transition-all duration-150 hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-on-primary">S</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary tabular-nums slashed-zero">19</span>
+          </a>
+          <a href="../history-stats/HistoryStats.html?day=26#heatmap-grid" aria-label="Sunday Dec 20 rest day" class="rounded-md bg-surface-container-high py-1.5 flex flex-col items-center gap-0.5 transition-all duration-150 hover:bg-surface-container-highest active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">S</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero">20</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Consistent 5-Tab Floating Pill Navigation Bar -->
+  <nav id="main-nav" aria-label="Main navigation" class="fixed bottom-4 inset-x-0 z-30 px-4 pointer-events-none">
+    <div class="pointer-events-auto max-w-xs mx-auto grid grid-cols-5 items-center gap-1 rounded-full bg-surface-container-low border border-outline-variant shadow-lg p-1.5">
+      <a href="../home-workout-logger/HomeWorkoutLogger.html" aria-current="page" aria-label="Home" title="Home" class="flex items-center justify-center h-11 rounded-full bg-primary text-on-primary shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+      </a>
+      <a href="../log-workout/LogWorkout.html" aria-label="Log Workout" title="Log Workout" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+      </a>
+      <a href="../muscle-tracking/MuscleTracking.html" aria-label="Muscle Tracking" title="Muscle Tracking" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">accessibility_new</span>
+      </a>
+      <a href="../history-stats/HistoryStats.html" aria-label="History &amp; Stats" title="History &amp; Stats" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+      </a>
+      <a href="../equipment-split-editor/EquipmentSplitEditor.html" aria-label="Profile &amp; Settings" title="Profile &amp; Settings" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const savedName = localStorage.getItem('cb_name');
+      const savedSplit = localStorage.getItem('cb_split');
+      const nameEl = document.getElementById('home-athlete-name');
+      const splitEl = document.getElementById('home-split-badge');
+      if (savedName && nameEl) nameEl.textContent = savedName;
+      if (savedSplit && splitEl) splitEl.textContent = savedSplit;
+
+      function renderMuscleTargets() {
+        const container = document.getElementById('home-muscle-targets');
+        if (!container) return;
+        let prim = ['Chest', 'Lats'];
+        let sec = ['Front Delts', 'Upper Back'];
+        try {
+          const p = JSON.parse(localStorage.getItem('cb_primary_muscles'));
+          const s = JSON.parse(localStorage.getItem('cb_secondary_muscles'));
+          if (Array.isArray(p)) prim = p;
+          if (Array.isArray(s)) sec = s;
+        } catch (e) {}
+        if (!prim.length && !sec.length) {
+          container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high text-on-surface-variant px-2.5 py-1 font-label text-label-sm font-medium whitespace-nowrap">No targets selected</span>';
+          return;
+        }
+        const primHtml = prim.map((m) => `<span class="inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-2.5 py-1 font-label text-label-sm font-medium whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>${m}</span>`).join('');
+        const secHtml = sec.map((m) => `<span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-1 font-label text-label-sm font-medium whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>${m}</span>`).join('');
+        container.innerHTML = primHtml + secHtml;
+      }
+      renderMuscleTargets();
+
+      function applyNavPosition(pos) {
+        const nav = document.getElementById('main-nav');
+        const shell = document.getElementById('page-shell');
+        if (!nav || !shell) return;
+        if (pos === 'top') {
+          nav.classList.remove('bottom-4');
+          nav.classList.add('top-4');
+          shell.classList.remove('pt-gutter-xl', 'pb-28');
+          shell.classList.add('pt-24', 'pb-gutter-xl');
+        } else {
+          nav.classList.remove('top-4');
+          nav.classList.add('bottom-4');
+          shell.classList.remove('pt-24', 'pb-gutter-xl');
+          shell.classList.add('pt-gutter-xl', 'pb-28');
+        }
+      }
+      applyNavPosition(localStorage.getItem('cb_nav_pos'));
+
+      const themes = {
+        'seafoam-copper': { p: '#25BFAD', pb: '#4FDBC8', op: '#00201C', pc: '#0B332E', opc: '#B4FFF1', s: '#C8754B', os: '#0B0F14', sc: '#3A2318', osc: '#F6D3C1' },
+        'indigo-teal': { p: '#7C87F3', pb: '#9BA4FF', op: '#000767', pc: '#1B214A', opc: '#E0E0FF', s: '#25BFAD', os: '#00201C', sc: '#0B332E', osc: '#B4FFF1' },
+        'emerald-amber': { p: '#26C289', pb: '#4EDEA3', op: '#002113', pc: '#0B2E22', opc: '#BEFFDB', s: '#EE9800', os: '#2A1700', sc: '#33220B', osc: '#FFEEDE' }
+      };
+      function hexRgba(hex, a) {
+        const h = hex.replace('#', '');
+        const n = parseInt(h, 16);
+        return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+      }
+      function applyTheme(id) {
+        const prev = document.getElementById('cb-theme-overrides');
+        if (prev) prev.remove();
+        const t = themes[id];
+        if (t) {
+          const st = document.createElement('style');
+          st.id = 'cb-theme-overrides';
+          st.textContent = `.bg-primary{background-color:${t.p}!important}.text-primary{color:${t.p}!important}.border-primary{border-color:${t.p}!important}.border-primary\\/30{border-color:${hexRgba(t.p,0.3)}!important}.border-primary\\/35{border-color:${hexRgba(t.p,0.35)}!important}.border-primary\\/40{border-color:${hexRgba(t.p,0.4)}!important}.from-primary{--tw-gradient-from:${t.p} var(--tw-gradient-from-position)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}.to-primary-bright{--tw-gradient-to:${t.pb} var(--tw-gradient-to-position)!important}.bg-primary-container{background-color:${t.pc}!important}.from-primary-container\\/55{--tw-gradient-from:${hexRgba(t.pc,0.55)} var(--tw-gradient-from-position)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}.from-primary-container\\/60{--tw-gradient-from:${hexRgba(t.pc,0.6)} var(--tw-gradient-from-position)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}.text-on-primary{color:${t.op}!important}.text-on-primary-container{color:${t.opc}!important}.bg-secondary{background-color:${t.s}!important}.text-secondary{color:${t.s}!important}.border-secondary{border-color:${t.s}!important}.border-secondary\\/40{border-color:${hexRgba(t.s,0.4)}!important}.bg-secondary-container{background-color:${t.sc}!important}.text-on-secondary{color:${t.os}!important}.text-on-secondary-container{color:${t.osc}!important}.to-secondary{--tw-gradient-to:${t.s} var(--tw-gradient-to-position)!important}.fill-primary{fill:${t.p}!important}.fill-secondary{fill:${t.s}!important}`;
+          document.head.appendChild(st);
+        }
+      }
+      applyTheme(localStorage.getItem('cb_theme'));
+
+      function syncYearlyStats() {
+        const year = localStorage.getItem('cb_tracking_year') || '2026';
+        const days = Math.max(0, Math.min(365, parseInt(localStorage.getItem('cb_yearly_days') || '142', 10) || 0));
+        const pct = ((days / 365) * 100).toFixed(1);
+        const yLabel = document.getElementById('home-year-label');
+        const yDays = document.getElementById('home-year-days');
+        const yBar = document.getElementById('home-year-bar');
+        const statWorkouts = document.getElementById('home-stat-workouts');
+        const todayHeading = document.getElementById('today-split-heading');
+        const savedSession = localStorage.getItem('cb_today_session');
+        if (savedSession && todayHeading) {
+          let cur = savedSession;
+          for (let i = 0; i < 5; i++) {
+            if (!cur || typeof cur !== 'string') break;
+            const trimmed = cur.trim();
+            if (!trimmed.startsWith('{')) break;
+            try {
+              const parsed = JSON.parse(trimmed);
+              if (parsed && typeof parsed === 'object' && parsed.title) {
+                cur = parsed.title;
+              } else {
+                cur = 'Upper Body A';
+                break;
+              }
+            } catch (e) {
+              cur = 'Upper Body A';
+              break;
+            }
+          }
+          todayHeading.textContent = (typeof cur === 'string' && !cur.trim().startsWith('{')) ? cur.trim() : 'Upper Body A';
+        }
+        if (yLabel) yLabel.textContent = `Days Worked Out (${year})`;
+        if (yDays) yDays.textContent = String(days);
+        if (yBar) yBar.style.width = `${pct}%`;
+        if (statWorkouts) statWorkouts.textContent = String(days);
+      }
+      syncYearlyStats();
+
+      function syncHomeUnits() {
+        const isImp = localStorage.getItem('cb_unit_system') === 'imperial';
+        const volEl = document.getElementById('home-stat-volume');
+        const prEl = document.getElementById('home-stat-pr');
+        if (volEl) volEl.textContent = isImp ? '31.3k lbs' : '14.2t';
+        if (prEl) prEl.textContent = isImp ? '55 lbs' : '25 kg';
+      }
+      syncHomeUnits();
+
+      function applyTabOrder() {
+        const navInner = document.querySelector('#main-nav > div');
+        if (!navInner) return;
+        const map = { 'Home': 'Home', 'Log': 'Log Workout', 'Muscle': 'Muscle Tracking', 'History': 'History & Stats', 'Profile': 'Profile & Settings' };
+        try {
+          const order = JSON.parse(localStorage.getItem('cb_tab_order'));
+          if (Array.isArray(order) && order.length === 5) {
+            order.forEach((key) => {
+              const link = navInner.querySelector(`a[aria-label="${map[key] || key}"]`);
+              if (link) navInner.appendChild(link);
+            });
+          }
+        } catch (e) {}
+      }
+      function applyHomeCardOrder() {
+        const main = document.getElementById('home-main');
+        const splitSec = document.getElementById('home-section-split');
+        const calSec = document.getElementById('home-section-calendar');
+        const statsSec = document.querySelector('#home-main > section[aria-labelledby="snapshots-heading"]');
+        if (!main || !splitSec || !calSec || !statsSec) return;
+        try {
+          const order = JSON.parse(localStorage.getItem('cb_home_card_order'));
+          if (Array.isArray(order) && order.length === 2) {
+            if (order[0] === 'Workout Days Calendar') {
+              main.appendChild(calSec);
+              main.appendChild(splitSec);
+              main.appendChild(statsSec);
+            } else {
+              main.appendChild(splitSec);
+              main.appendChild(statsSec);
+              main.appendChild(calSec);
+            }
+          }
+        } catch (e) {}
+      }
+      applyTabOrder();
+      applyHomeCardOrder();
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'cb_name' && nameEl) nameEl.textContent = e.newValue || 'Alex Rivera';
+        if (e.key === 'cb_split' && splitEl) splitEl.textContent = e.newValue || 'UL (Upper/Lower)';
+        if (e.key === 'cb_theme') applyTheme(e.newValue);
+        if (e.key === 'cb_nav_pos') applyNavPosition(e.newValue);
+        if (e.key === 'cb_primary_muscles' || e.key === 'cb_secondary_muscles') renderMuscleTargets();
+        if (e.key === 'cb_yearly_days' || e.key === 'cb_tracking_year' || e.key === 'cb_today_session') syncYearlyStats();
+        if (e.key === 'cb_unit_system') syncHomeUnits();
+        if (e.key === 'cb_tab_order') applyTabOrder();
+        if (e.key === 'cb_home_card_order') applyHomeCardOrder();
+      });
+      window.addEventListener('pageshow', () => {
+        const n = localStorage.getItem('cb_name');
+        const sp = localStorage.getItem('cb_split');
+        if (n && nameEl) nameEl.textContent = n;
+        if (sp && splitEl) splitEl.textContent = sp;
+        applyTheme(localStorage.getItem('cb_theme'));
+        applyNavPosition(localStorage.getItem('cb_nav_pos'));
+        applyTabOrder();
+        applyHomeCardOrder();
+        renderMuscleTargets();
+        syncYearlyStats();
+        syncHomeUnits();
+      });
+    })();
+  </script>
+
+
+</body></html>

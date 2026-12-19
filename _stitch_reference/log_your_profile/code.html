@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0F14">
+  <meta name="description" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:title" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:description" content="Offline-only dark-mode dumbbell workout tracker with Ghost Sets, PR detection, and anatomical muscle tracking.">
+  <meta property="og:type" content="website">
+  <title>Copper Blue — Log Your Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#3B82F6',
+        'on-electric-blue': '#061224',
+        'warm-copper': '#C8754B',
+        'on-warm-copper': '#0B0F14',
+        'primary': '#3B82F6',
+        'primary-bright': '#60A5FA',
+        'on-primary': '#061224',
+        'primary-container': '#162C52',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#C8754B',
+        'on-secondary': '#0B0F14',
+        'secondary-container': '#3A2318',
+        'on-secondary-container': '#F6D3C1',
+        'tertiary': '#25BFAD',
+        'on-tertiary': '#00201C',
+        'tertiary-container': '#0B332E',
+        'on-tertiary-container': '#B4FFF1',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#0B2E22',
+        'on-success-container': '#BEFFDB',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#33220B',
+        'on-warning-container': '#FFEEDE',
+        'accent-indigo': '#7C87F3',
+        'on-accent-indigo': '#000767',
+        'accent-indigo-container': '#1B214A',
+        'on-accent-indigo-container': '#E0E0FF',
+        'surface': '#0B0F14',
+        'on-surface': '#F1F5F9',
+        'surface-container-low': '#131922',
+        'surface-container': '#171F2B',
+        'surface-container-high': '#1E2736',
+        'surface-container-highest': '#2A3548',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#78859B',
+        'outline-variant': '#1E293B',
+        'error': '#EF4444',
+        'on-error': '#0B0F14',
+        'error-container': '#451A1A',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'sans': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'display': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'headline': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'title': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'body': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'label': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'mono': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        'editorial': ['"New York"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; } .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .slashed-zero { font-variant-numeric: tabular-nums slashed-zero; } .hanging-quote { hanging-punctuation: first last; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between px-page-margin pt-gutter-xl pb-gutter-xl gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-[100svh]">
+
+    <main class="flex flex-col gap-gutter-xl">
+      <!-- Brand Header -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-primary-container border border-primary/40 shadow-md shadow-primary/20 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fitness_center</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">Copper Blue • First App Use</span>
+            <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-on-surface">Log Your Profile</h1>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1 rounded-full bg-surface-container-low border border-outline-variant px-2.5 py-1 text-on-surface-variant shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">cloud_off</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Offline</span>
+        </span>
+      </header>
+
+      <!-- Returning User Notice (shown after first setup) -->
+      <div id="onboarded-banner" hidden class="rounded-md bg-tertiary-container text-on-tertiary-container px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Profile saved. Edit anytime in Settings.</span>
+        <a href="../home-workout-logger/HomeWorkoutLogger.html" class="whitespace-nowrap font-label text-label-sm font-semibold underline">Go Home</a>
+      </div>
+
+      <!-- Profile Inputs Card -->
+      <section aria-labelledby="profile-heading" class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="profile-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Athlete Details</h2>
+          <div role="group" aria-label="Measurement units" class="inline-flex items-center rounded-full bg-surface-container p-0.5 border border-outline-variant/60 shrink-0">
+            <button id="unit-metric-btn" type="button" aria-pressed="true" class="rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Metric</button>
+            <button id="unit-imperial-btn" type="button" aria-pressed="false" class="rounded-full text-on-surface-variant hover:text-on-surface px-2.5 py-1 font-label text-label-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Imperial</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <!-- Name -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Name</span>
+            <input id="athlete-name" type="text" value="Alex Rivera" placeholder="Enter your name" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 px-3.5 py-2.5 font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/60 transition-all duration-150 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+
+          <!-- Start Date -->
+          <div class="flex flex-col gap-1.5 relative">
+            <span id="start-date-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Start Date</span>
+            <input id="start-date" type="hidden" value="2026-12-19">
+            <button id="start-date-trigger" type="button" aria-labelledby="start-date-label" aria-expanded="false" aria-controls="start-date-calendar" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 px-3.5 py-2.5 flex items-center justify-between gap-2 text-left transition-all duration-150 hover:bg-surface-container-highest focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">calendar_today</span>
+                <span id="start-date-display" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums slashed-zero">Dec 19, 2026</span>
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span id="start-date-today-pill" class="rounded-full bg-primary-container text-on-primary-container px-2 py-0.5 font-label text-label-sm font-medium">Today</span>
+                <span id="start-date-chevron" class="material-symbols-outlined text-on-surface-variant text-[18px] transition-transform duration-150" aria-hidden="true">expand_more</span>
+              </span>
+            </button>
+
+            <!-- Custom Copper Blue Calendar Picker -->
+            <div id="start-date-calendar" hidden role="dialog" aria-label="Choose start date" class="rounded-lg bg-surface-container border border-outline-variant shadow-xl p-gutter-md flex flex-col gap-3 mt-1">
+              <div class="flex items-center justify-between gap-2">
+                <button id="cal-prev" type="button" aria-label="Previous month" class="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                </button>
+                <span id="cal-month-label" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">December 2026</span>
+                <div class="flex items-center gap-1.5">
+                  <button id="cal-today-btn" type="button" class="rounded-full bg-primary-container hover:brightness-110 text-on-primary-container px-2.5 py-1 font-label text-label-sm font-medium transition-all">Today</button>
+                  <button id="cal-next" type="button" aria-label="Next month" class="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-7 gap-1 text-center">
+                <span class="font-label text-label-sm font-medium text-on-surface-variant py-1">M</span>
+                <span class="font-label text-label-sm font-medium text-on-surface-variant py-1">T</span>
+                <span class="font-label text-label-sm font-medium text-on-surface-variant py-1">W</span>
+                <span class="font-label text-label-sm font-medium text-on-surface-variant py-1">T</span>
+                <span class="font-label text-label-sm font-medium text-on-surface-variant py-1">F</span>
+                <span class="font-label text-label-sm font-medium text-on-surface-variant py-1">S</span>
+                <span class="font-label text-label-sm font-medium text-on-surface-variant py-1">S</span>
+              </div>
+              <div id="cal-days-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+            </div>
+          </div>
+
+          <!-- Height & Weight -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <!-- Height -->
+            <div class="flex flex-col gap-1.5">
+              <span id="height-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Height (cm)</span>
+              <div id="height-metric-wrap" class="relative flex items-center">
+                <input id="athlete-height" type="text" inputmode="numeric" aria-labelledby="height-label" value="178" placeholder="178" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 pl-3.5 pr-10 py-2.5 font-mono text-mono-md text-on-surface tabular-nums slashed-zero transition-all duration-150 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="absolute right-3 font-label text-label-sm text-on-surface-variant pointer-events-none">cm</span>
+              </div>
+              <div id="height-imperial-wrap" hidden class="grid grid-cols-2 gap-1.5">
+                <div class="relative flex items-center">
+                  <input id="athlete-height-ft" type="text" inputmode="numeric" aria-label="Height feet" value="5" placeholder="5" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 pl-3 pr-7 py-2.5 font-mono text-mono-md text-on-surface tabular-nums slashed-zero transition-all duration-150 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="absolute right-2.5 font-label text-label-sm text-on-surface-variant pointer-events-none">ft</span>
+                </div>
+                <div class="relative flex items-center">
+                  <input id="athlete-height-in" type="text" inputmode="numeric" aria-label="Height inches" value="10" placeholder="10" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 pl-3 pr-7 py-2.5 font-mono text-mono-md text-on-surface tabular-nums slashed-zero transition-all duration-150 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="absolute right-2.5 font-label text-label-sm text-on-surface-variant pointer-events-none">in</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weight -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span id="weight-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Weight (kg)</span>
+              <div class="relative flex items-center">
+                <input id="athlete-weight" type="text" inputmode="decimal" value="78.5" placeholder="78.5" class="w-full rounded-md bg-surface-container-high border border-outline-variant/60 pl-3.5 pr-10 py-2.5 font-mono text-mono-md text-on-surface tabular-nums slashed-zero transition-all duration-150 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <span id="weight-unit-suffix" class="absolute right-3 font-label text-label-sm text-on-surface-variant pointer-events-none">kg</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Default Workout Split Selector -->
+      <section aria-labelledby="split-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 id="split-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Default Workout Split</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Select 1</span>
+        </div>
+
+        <div id="split-selector" role="radiogroup" aria-label="Workout Split" class="grid grid-cols-1 gap-gutter-sm">
+          <!-- UL -->
+          <button type="button" role="radio" aria-checked="true" data-split="UL (Upper/Lower)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="split-card text-left rounded-md bg-gradient-to-r from-primary-container/60 to-surface-container-low border-2 border-primary shadow-md shadow-primary/20 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 ease-out hover:bg-surface-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">UL (Upper/Lower)</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">4 days/week • Balanced strength &amp; recovery</span>
+            </div>
+            <span class="split-icon material-symbols-outlined text-primary text-[22px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          </button>
+
+          <!-- PPL x UL -->
+          <button type="button" role="radio" aria-checked="false" data-split="PPL × UL" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="split-card text-left rounded-md bg-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 ease-out hover:bg-surface-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">PPL × UL</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">5 days/week • Push, Pull, Legs + Upper/Lower</span>
+            </div>
+            <span class="split-icon material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <!-- A/P -->
+          <button type="button" role="radio" aria-checked="false" data-split="A/P" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="split-card text-left rounded-md bg-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 ease-out hover:bg-surface-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">A/P</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">4 days/week • Anterior / Posterior focus</span>
+            </div>
+            <span class="split-icon material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <!-- Arnold Bro Split -->
+          <button type="button" role="radio" aria-checked="false" data-split="Arnold Bro Split" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="split-card text-left rounded-md bg-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 ease-out hover:bg-surface-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Arnold Bro Split</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">6 days/week • Chest/Back, Shoulders/Arms, Legs</span>
+            </div>
+            <span class="split-icon material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <!-- FB EOD -->
+          <button type="button" role="radio" aria-checked="false" data-split="FB EOD" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="split-card text-left rounded-md bg-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md transition-all duration-150 ease-out hover:bg-surface-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">FB EOD</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">3–4 days/week • Full Body Every Other Day</span>
+            </div>
+            <span class="split-icon material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom CTA -->
+    <footer class="pt-gutter-sm">
+      <a href="../home-workout-logger/HomeWorkoutLogger.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-bright text-on-primary shadow-lg shadow-primary/30 px-6 py-4 font-label text-label-lg transition-all duration-150 ease-out hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span data-design-text-token="label-lg">Start Copper Blue</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const cards = document.querySelectorAll('.split-card');
+      function selectSplitCard(target) {
+        cards.forEach((c) => {
+          c.setAttribute('aria-checked', 'false');
+          c.classList.remove('bg-gradient-to-r', 'from-primary-container/60', 'to-surface-container-low', 'border-2', 'border-primary', 'shadow-md', 'shadow-primary/20');
+          c.classList.add('bg-surface-container-low');
+          const icon = c.querySelector('.split-icon');
+          if (icon) {
+            icon.textContent = 'radio_button_unchecked';
+            icon.classList.remove('text-primary');
+            icon.classList.add('text-on-surface-variant');
+            icon.style.fontVariationSettings = "'FILL' 0";
+          }
+        });
+        target.setAttribute('aria-checked', 'true');
+        target.classList.add('bg-gradient-to-r', 'from-primary-container/60', 'to-surface-container-low', 'border-2', 'border-primary', 'shadow-md', 'shadow-primary/20');
+        const activeIcon = target.querySelector('.split-icon');
+        if (activeIcon) {
+          activeIcon.textContent = 'check_circle';
+          activeIcon.classList.remove('text-on-surface-variant');
+          activeIcon.classList.add('text-primary');
+          activeIcon.style.fontVariationSettings = "'FILL' 1";
+        }
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => selectSplitCard(card));
+      });
+
+      const nameInput = document.getElementById('athlete-name');
+      const dateInput = document.getElementById('start-date');
+      const dateDisplay = document.getElementById('start-date-display');
+      const dateTodayPill = document.getElementById('start-date-today-pill');
+      const dateTrigger = document.getElementById('start-date-trigger');
+      const dateChevron = document.getElementById('start-date-chevron');
+      const calEl = document.getElementById('start-date-calendar');
+      const calMonthLabel = document.getElementById('cal-month-label');
+      const calGrid = document.getElementById('cal-days-grid');
+      const calPrev = document.getElementById('cal-prev');
+      const calNext = document.getElementById('cal-next');
+      const calTodayBtn = document.getElementById('cal-today-btn');
+      const heightInput = document.getElementById('athlete-height');
+      const weightInput = document.getElementById('athlete-weight');
+      const banner = document.getElementById('onboarded-banner');
+
+      const TODAY_ISO = '2026-12-19';
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+      function parseISO(iso) {
+        const parts = (iso || TODAY_ISO).split('-').map(Number);
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return { y: 2026, m: 11, d: 19 };
+        return { y: parts[0], m: parts[1] - 1, d: parts[2] };
+      }
+      function toISO(y, m, d) {
+        return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      }
+      function updateDateDisplay(iso) {
+        const { y, m, d } = parseISO(iso);
+        if (dateDisplay) dateDisplay.textContent = `${MONTHS_SHORT[m]} ${d}, ${y}`;
+        if (dateTodayPill) dateTodayPill.hidden = iso !== TODAY_ISO;
+      }
+
+      let viewYear = 2026;
+      let viewMonth = 11;
+
+      function renderCalendar() {
+        if (!calGrid || !calMonthLabel) return;
+        calMonthLabel.textContent = `${MONTHS_LONG[viewMonth]} ${viewYear}`;
+        const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+        const offset = (firstDay + 6) % 7;
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const selectedISO = dateInput ? dateInput.value : TODAY_ISO;
+
+        let html = '';
+        for (let i = 0; i < offset; i++) {
+          html += '<span></span>';
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = toISO(viewYear, viewMonth, d);
+          const isSelected = iso === selectedISO;
+          const isToday = iso === TODAY_ISO;
+          let cls = 'h-8 rounded-md font-mono text-mono-sm tabular-nums slashed-zero flex items-center justify-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ';
+          if (isSelected) {
+            cls += 'bg-gradient-to-br from-primary to-primary-bright text-on-primary font-semibold shadow-sm shadow-primary/30';
+          } else if (isToday) {
+            cls += 'bg-primary-container/60 border border-primary/50 text-on-primary-container font-semibold hover:brightness-110';
+          } else {
+            cls += 'bg-surface-container-high/60 text-on-surface hover:bg-surface-container-highest';
+          }
+          html += `<button type="button" data-cal-iso="${iso}" class="${cls}">${d}</button>`;
+        }
+        calGrid.innerHTML = html;
+        calGrid.querySelectorAll('button[data-cal-iso]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const iso = btn.getAttribute('data-cal-iso');
+            if (dateInput && iso) {
+              dateInput.value = iso;
+              updateDateDisplay(iso);
+              renderCalendar();
+              if (calEl && dateTrigger) {
+                calEl.hidden = true;
+                dateTrigger.setAttribute('aria-expanded', 'false');
+                if (dateChevron) dateChevron.classList.remove('rotate-180');
+              }
+            }
+          });
+        });
+      }
+
+      if (dateTrigger && calEl) {
+        dateTrigger.addEventListener('click', () => {
+          const isOpen = !calEl.hidden;
+          calEl.hidden = isOpen;
+          dateTrigger.setAttribute('aria-expanded', String(!isOpen));
+          if (dateChevron) dateChevron.classList.toggle('rotate-180', !isOpen);
+          if (!isOpen) {
+            const p = parseISO(dateInput ? dateInput.value : TODAY_ISO);
+            viewYear = p.y;
+            viewMonth = p.m;
+            renderCalendar();
+          }
+        });
+      }
+      if (calPrev) {
+        calPrev.addEventListener('click', () => {
+          viewMonth--;
+          if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+          renderCalendar();
+        });
+      }
+      if (calNext) {
+        calNext.addEventListener('click', () => {
+          viewMonth++;
+          if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+          renderCalendar();
+        });
+      }
+      if (calTodayBtn) {
+        calTodayBtn.addEventListener('click', () => {
+          if (dateInput) dateInput.value = TODAY_ISO;
+          const p = parseISO(TODAY_ISO);
+          viewYear = p.y;
+          viewMonth = p.m;
+          updateDateDisplay(TODAY_ISO);
+          renderCalendar();
+        });
+      }
+
+      if (localStorage.getItem('cb_onboarded') === 'true' && banner) {
+        banner.hidden = false;
+      }
+      if (localStorage.getItem('cb_name') && nameInput) nameInput.value = localStorage.getItem('cb_name');
+      if (localStorage.getItem('cb_start_date') && dateInput) {
+        dateInput.value = localStorage.getItem('cb_start_date');
+      }
+      updateDateDisplay(dateInput ? dateInput.value : TODAY_ISO);
+      renderCalendar();
+      if (localStorage.getItem('cb_height') && heightInput) heightInput.value = localStorage.getItem('cb_height');
+      if (localStorage.getItem('cb_weight') && weightInput) weightInput.value = localStorage.getItem('cb_weight');
+
+      const unitMetricBtn = document.getElementById('unit-metric-btn');
+      const unitImperialBtn = document.getElementById('unit-imperial-btn');
+      const heightLabel = document.getElementById('height-label');
+      const heightMetricWrap = document.getElementById('height-metric-wrap');
+      const heightImperialWrap = document.getElementById('height-imperial-wrap');
+      const heightFtInput = document.getElementById('athlete-height-ft');
+      const heightInInput = document.getElementById('athlete-height-in');
+      const weightLabel = document.getElementById('weight-label');
+      const weightUnitSuffix = document.getElementById('weight-unit-suffix');
+
+      let currentUnit = 'metric';
+
+      function setUnitSystem(unit, convertValues) {
+        if (unit === currentUnit && convertValues) return;
+        const prevUnit = currentUnit;
+        currentUnit = unit;
+        const isImp = unit === 'imperial';
+
+        if (unitMetricBtn && unitImperialBtn) {
+          unitMetricBtn.setAttribute('aria-pressed', String(!isImp));
+          unitImperialBtn.setAttribute('aria-pressed', String(isImp));
+          if (isImp) {
+            unitMetricBtn.className = 'rounded-full text-on-surface-variant hover:text-on-surface px-2.5 py-1 font-label text-label-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            unitImperialBtn.className = 'rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          } else {
+            unitMetricBtn.className = 'rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            unitImperialBtn.className = 'rounded-full text-on-surface-variant hover:text-on-surface px-2.5 py-1 font-label text-label-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          }
+        }
+
+        if (heightMetricWrap) heightMetricWrap.hidden = isImp;
+        if (heightImperialWrap) heightImperialWrap.hidden = !isImp;
+        if (heightLabel) heightLabel.textContent = isImp ? 'Height (ft / in)' : 'Height (cm)';
+        if (weightLabel) weightLabel.textContent = isImp ? 'Weight (lbs)' : 'Weight (kg)';
+        if (weightUnitSuffix) weightUnitSuffix.textContent = isImp ? 'lbs' : 'kg';
+
+        if (convertValues && prevUnit !== unit) {
+          if (isImp) {
+            const cm = parseFloat(heightInput?.value || '178');
+            if (!Number.isNaN(cm) && heightFtInput && heightInInput) {
+              const totalIn = Math.round(cm / 2.54);
+              heightFtInput.value = String(Math.floor(totalIn / 12));
+              heightInInput.value = String(totalIn % 12);
+            }
+            const kg = parseFloat(weightInput?.value || '78.5');
+            if (!Number.isNaN(kg) && weightInput) {
+              weightInput.value = String(Math.round(kg * 2.20462 * 10) / 10);
+              weightInput.placeholder = '173';
+            }
+          } else {
+            const ft = parseFloat(heightFtInput?.value || '5') || 0;
+            const inc = parseFloat(heightInInput?.value || '10') || 0;
+            if (heightInput) {
+              heightInput.value = String(Math.round((ft * 12 + inc) * 2.54));
+            }
+            const lbs = parseFloat(weightInput?.value || '173');
+            if (!Number.isNaN(lbs) && weightInput) {
+              weightInput.value = String(Math.round((lbs / 2.20462) * 10) / 10);
+              weightInput.placeholder = '78.5';
+            }
+          }
+        } else if (isImp) {
+          const cm = parseFloat(heightInput?.value || '178');
+          if (!Number.isNaN(cm) && heightFtInput && heightInInput) {
+            const totalIn = Math.round(cm / 2.54);
+            heightFtInput.value = String(Math.floor(totalIn / 12));
+            heightInInput.value = String(totalIn % 12);
+          }
+          const kg = parseFloat(weightInput?.value || '78.5');
+          if (!Number.isNaN(kg) && weightInput) {
+            weightInput.value = String(Math.round(kg * 2.20462 * 10) / 10);
+            weightInput.placeholder = '173';
+          }
+        }
+        localStorage.setItem('cb_unit_system', unit);
+      }
+
+      if (unitMetricBtn) unitMetricBtn.addEventListener('click', () => setUnitSystem('metric', true));
+      if (unitImperialBtn) unitImperialBtn.addEventListener('click', () => setUnitSystem('imperial', true));
+      if (localStorage.getItem('cb_unit_system') === 'imperial') {
+        setUnitSystem('imperial', false);
+      }
+
+      const savedSplit = localStorage.getItem('cb_split');
+      if (savedSplit) {
+        const match = Array.from(cards).find((c) => c.dataset.split === savedSplit);
+        if (match) selectSplitCard(match);
+      }
+
+      const startBtn = document.querySelector('a[data-component-id="button-primary"]');
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          localStorage.setItem('cb_onboarded', 'true');
+          localStorage.setItem('cb_unit_system', currentUnit);
+          if (nameInput) localStorage.setItem('cb_name', nameInput.value.trim() || 'Alex Rivera');
+          if (dateInput) localStorage.setItem('cb_start_date', dateInput.value || '2026-12-19');
+          if (currentUnit === 'imperial') {
+            const ft = parseFloat(heightFtInput?.value || '5') || 0;
+            const inc = parseFloat(heightInInput?.value || '10') || 0;
+            const cm = Math.round((ft * 12 + inc) * 2.54);
+            localStorage.setItem('cb_height', String(cm || 178));
+            const lbs = parseFloat(weightInput?.value || '173');
+            const kg = !Number.isNaN(lbs) ? Math.round((lbs / 2.20462) * 10) / 10 : 78.5;
+            localStorage.setItem('cb_weight', String(kg));
+          } else {
+            if (heightInput) localStorage.setItem('cb_height', heightInput.value.trim() || '178');
+            if (weightInput) localStorage.setItem('cb_weight', weightInput.value.trim() || '78.5');
+          }
+          const activeCard = Array.from(cards).find((c) => c.getAttribute('aria-checked') === 'true');
+          if (activeCard) localStorage.setItem('cb_split', activeCard.dataset.split);
+        });
+      }
+
+      const themes = {
+        'seafoam-copper': { p: '#25BFAD', pb: '#4FDBC8', op: '#00201C', pc: '#0B332E', opc: '#B4FFF1', s: '#C8754B', os: '#0B0F14', sc: '#3A2318', osc: '#F6D3C1' },
+        'indigo-teal': { p: '#7C87F3', pb: '#9BA4FF', op: '#000767', pc: '#1B214A', opc: '#E0E0FF', s: '#25BFAD', os: '#00201C', sc: '#0B332E', osc: '#B4FFF1' },
+        'emerald-amber': { p: '#26C289', pb: '#4EDEA3', op: '#002113', pc: '#0B2E22', opc: '#BEFFDB', s: '#EE9800', os: '#2A1700', sc: '#33220B', osc: '#FFEEDE' }
+      };
+      function hexRgba(hex, a) {
+        const h = hex.replace('#', '');
+        const n = parseInt(h, 16);
+        return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+      }
+      function applyTheme(id) {
+        const prev = document.getElementById('cb-theme-overrides');
+        if (prev) prev.remove();
+        const t = themes[id];
+        if (t) {
+          const st = document.createElement('style');
+          st.id = 'cb-theme-overrides';
+          st.textContent = `.bg-primary{background-color:${t.p}!important}.text-primary{color:${t.p}!important}.border-primary{border-color:${t.p}!important}.border-primary\\/30{border-color:${hexRgba(t.p,0.3)}!important}.border-primary\\/35{border-color:${hexRgba(t.p,0.35)}!important}.border-primary\\/40{border-color:${hexRgba(t.p,0.4)}!important}.from-primary{--tw-gradient-from:${t.p} var(--tw-gradient-from-position)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}.to-primary-bright{--tw-gradient-to:${t.pb} var(--tw-gradient-to-position)!important}.bg-primary-container{background-color:${t.pc}!important}.text-on-primary{color:${t.op}!important}.text-on-primary-container{color:${t.opc}!important}.bg-secondary{background-color:${t.s}!important}.text-secondary{color:${t.s}!important}.border-secondary{border-color:${t.s}!important}.bg-secondary-container{background-color:${t.sc}!important}.text-on-secondary{color:${t.os}!important}.text-on-secondary-container{color:${t.osc}!important}.fill-primary{fill:${t.p}!important}.fill-secondary{fill:${t.s}!important}`;
+          document.head.appendChild(st);
+        }
+      }
+      applyTheme(localStorage.getItem('cb_theme'));
+      window.addEventListener('storage', (e) => { if (e.key === 'cb_theme') applyTheme(e.newValue); });
+      window.addEventListener('pageshow', () => { applyTheme(localStorage.getItem('cb_theme')); });
+    })();
+  </script>
+
+
+</body></html>

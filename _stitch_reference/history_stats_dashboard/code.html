@@ -1,0 +1,899 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0F14">
+  <meta name="description" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:title" content="Copper Blue — Offline Workout Tracker">
+  <meta property="og:description" content="Offline-only dark-mode dumbbell workout tracker with Ghost Sets, PR detection, and anatomical muscle tracking.">
+  <meta property="og:type" content="website">
+  <title>Copper Blue — History &amp; Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#3B82F6',
+        'on-electric-blue': '#061224',
+        'warm-copper': '#C8754B',
+        'on-warm-copper': '#0B0F14',
+        'primary': '#3B82F6',
+        'primary-bright': '#60A5FA',
+        'on-primary': '#061224',
+        'primary-container': '#162C52',
+        'on-primary-container': '#DBEAFE',
+        'secondary': '#C8754B',
+        'on-secondary': '#0B0F14',
+        'secondary-container': '#3A2318',
+        'on-secondary-container': '#F6D3C1',
+        'tertiary': '#25BFAD',
+        'on-tertiary': '#00201C',
+        'tertiary-container': '#0B332E',
+        'on-tertiary-container': '#B4FFF1',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#0B2E22',
+        'on-success-container': '#BEFFDB',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#33220B',
+        'on-warning-container': '#FFEEDE',
+        'accent-indigo': '#7C87F3',
+        'on-accent-indigo': '#000767',
+        'accent-indigo-container': '#1B214A',
+        'on-accent-indigo-container': '#E0E0FF',
+        'surface': '#0B0F14',
+        'on-surface': '#F1F5F9',
+        'surface-container-low': '#131922',
+        'surface-container': '#171F2B',
+        'surface-container-high': '#1E2736',
+        'surface-container-highest': '#2A3548',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#78859B',
+        'outline-variant': '#1E293B',
+        'error': '#EF4444',
+        'on-error': '#0B0F14',
+        'error-container': '#451A1A',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'sans': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'display': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'headline': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'title': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'body': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'label': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'sans-serif'],
+        'mono': ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        'editorial': ['"New York"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; } .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .slashed-zero { font-variant-numeric: tabular-nums slashed-zero; } .hanging-quote { hanging-punctuation: first last; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col px-page-margin pt-gutter-xl pb-28 gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-[100svh]">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-0.5">
+        <span id="history-athlete-subtitle" data-design-text-token="label-md" class="font-label text-label-md text-primary">Copper Blue • Alex Rivera</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">History &amp; Stats</h1>
+      </div>
+      <div class="inline-flex items-center gap-0.5 rounded-full bg-surface-container-low border border-outline-variant p-1 shrink-0" role="group" aria-label="Tracking year">
+        <button id="history-year-prev" type="button" aria-label="Previous year" class="w-6 h-6 rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+        </button>
+        <span id="history-year-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm font-semibold text-primary-bright px-1.5 tabular-nums slashed-zero">2026</span>
+        <button id="history-year-next" type="button" aria-label="Next year" class="w-6 h-6 rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Calendar Heatmap (Copper Blue Dark Mode) -->
+    <section aria-labelledby="consistency-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="consistency-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Consistency</h2>
+        <span id="consistency-pct-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums slashed-zero">86% this month</span>
+      </div>
+
+      <!-- Day / Month / Year Toggle Tabs -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Heatmap timeframe" class="grid grid-cols-3 gap-1 rounded-full bg-surface-container-high p-1">
+          <button role="tab" id="tab-day" aria-selected="false" aria-controls="panel-day" tabindex="-1" class="timeframe-tab whitespace-nowrap rounded-full py-1.5 px-3 font-label text-label-md text-on-surface-variant transition-all duration-150 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Day</span>
+          </button>
+          <button role="tab" id="tab-month" aria-selected="true" aria-controls="panel-month" tabindex="0" class="timeframe-tab whitespace-nowrap rounded-full py-1.5 px-3 font-label text-label-md bg-gradient-to-r from-primary to-primary-bright text-on-primary shadow-sm shadow-primary/25 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Month</span>
+          </button>
+          <button role="tab" id="tab-year" aria-selected="false" aria-controls="panel-year" tabindex="-1" class="timeframe-tab whitespace-nowrap rounded-full py-1.5 px-3 font-label text-label-md text-on-surface-variant transition-all duration-150 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Year</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Month Heatmap -->
+      <div id="panel-month" role="tabpanel" aria-labelledby="tab-month" class="flex flex-col gap-gutter-sm transition-opacity duration-150">
+        <div class="grid grid-cols-7 gap-1.5 text-center text-on-surface-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">M</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">T</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">W</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">T</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">F</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">S</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">S</span>
+        </div>
+        <div id="heatmap-grid" class="grid grid-cols-7 gap-1.5" aria-label="Workout consistency heatmap">
+          <button type="button" data-day="0" aria-label="Nov 23 — Upper Body A" class="heatmap-cell aspect-square w-full rounded-sm bg-primary transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="1" aria-label="Nov 24 — Lower Body A" class="heatmap-cell aspect-square w-full rounded-sm bg-primary/65 transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="2" aria-label="Nov 25 — Rest Day" class="heatmap-cell aspect-square w-full rounded-sm bg-surface-container-high transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="3" aria-label="Nov 26 — Upper Body B" class="heatmap-cell aspect-square w-full rounded-sm bg-primary transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="4" aria-label="Nov 27 — Core &amp; Conditioning" class="heatmap-cell aspect-square w-full rounded-sm bg-primary-container transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="5" aria-label="Nov 28 — Rest Day" class="heatmap-cell aspect-square w-full rounded-sm bg-surface-container-high transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="6" aria-label="Nov 29 — Lower Body B (PR)" class="heatmap-cell aspect-square w-full rounded-sm bg-secondary shadow-sm shadow-secondary/30 transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"></button>
+
+          <button type="button" data-day="7" aria-label="Nov 30 — Upper Body A" class="heatmap-cell aspect-square w-full rounded-sm bg-primary transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="8" aria-label="Dec 1 — Rest Day" class="heatmap-cell aspect-square w-full rounded-sm bg-surface-container-high transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="9" aria-label="Dec 2 — Lower Body A" class="heatmap-cell aspect-square w-full rounded-sm bg-primary transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="10" aria-label="Dec 3 — Upper Body B" class="heatmap-cell aspect-square w-full rounded-sm bg-primary/65 transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="11" aria-label="Dec 4 — Rest Day" class="heatmap-cell aspect-square w-full rounded-sm bg-surface-container-high transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="12" aria-label="Dec 5 — Lower Body B" class="heatmap-cell aspect-square w-full rounded-sm bg-primary transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="13" aria-label="Dec 6 — Arms &amp; Delts" class="heatmap-cell aspect-square w-full rounded-sm bg-primary-container transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+
+          <button type="button" data-day="14" aria-label="Dec 7 — Upper Body A" class="heatmap-cell aspect-square w-full rounded-sm bg-primary transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="15" aria-label="Dec 8 — Lower Body A (PR)" class="heatmap-cell aspect-square w-full rounded-sm bg-secondary shadow-sm shadow-secondary/30 transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"></button>
+          <button type="button" data-day="16" aria-label="Dec 9 — Rest Day" class="heatmap-cell aspect-square w-full rounded-sm bg-surface-container-high transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="17" aria-label="Dec 10 — Upper Body B" class="heatmap-cell aspect-square w-full rounded-sm bg-primary/75 transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="18" aria-label="Dec 11 — Lower Body B" class="heatmap-cell aspect-square w-full rounded-sm bg-primary transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="19" aria-label="Dec 12 — Rest Day" class="heatmap-cell aspect-square w-full rounded-sm bg-surface-container-high transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="20" aria-label="Dec 13 — Upper Body A" class="heatmap-cell aspect-square w-full rounded-sm bg-primary transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+
+          <button type="button" data-day="21" aria-label="Dec 14 — Upper Body A" class="heatmap-cell aspect-square w-full rounded-sm bg-primary transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="22" aria-label="Dec 15 — Lower Body A" class="heatmap-cell aspect-square w-full rounded-sm bg-primary-container transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="23" aria-label="Dec 16 — Upper Body B" class="heatmap-cell aspect-square w-full rounded-sm bg-primary transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="24" aria-label="Dec 17 — Lower Body B" class="heatmap-cell aspect-square w-full rounded-sm bg-primary transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="25" aria-label="Dec 19 — Upper Body A (PR)" aria-pressed="true" class="heatmap-cell aspect-square w-full rounded-sm bg-secondary ring-2 ring-on-surface shadow-sm shadow-secondary/30 transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"></button>
+          <button type="button" data-day="26" aria-label="Dec 20 — Rest Day" class="heatmap-cell aspect-square w-full rounded-sm bg-surface-container-high transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+          <button type="button" data-day="27" aria-label="Dec 21 — Lower Body A (Next)" class="heatmap-cell aspect-square w-full rounded-sm bg-tertiary-container border border-tertiary/60 transition-transform duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary"></button>
+        </div>
+
+        <!-- Selected Day Workout Detail Card -->
+        <div id="day-workout-detail" class="rounded-md bg-surface-container p-gutter-md flex flex-col gap-2.5 border border-outline-variant/50">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span id="detail-date" class="font-mono text-label-sm font-medium text-primary tabular-nums slashed-zero">Sat, Dec 19 • 42 min</span>
+              <h3 id="detail-title" class="font-title text-title-md text-on-surface">Upper Body A</h3>
+            </div>
+            <span id="detail-badge" class="inline-flex items-center gap-1 rounded-full bg-secondary text-on-secondary px-2.5 py-0.5 font-label text-label-sm font-bold shadow-sm shadow-secondary/30 whitespace-nowrap">1 PR Hit</span>
+          </div>
+
+          <div id="detail-muscles" class="flex flex-wrap gap-1.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm font-medium whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Chest</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm font-medium whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Lats</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm font-medium whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Front Delts</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm font-medium whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Upper Back</span>
+          </div>
+
+          <div id="detail-exercises" class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2 rounded bg-surface-container-low px-2.5 py-1.5">
+              <span class="font-body text-body-md text-on-surface truncate">Incline DB Press • Tick 3</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums slashed-zero whitespace-nowrap">4×10 @ 25kg</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 rounded bg-surface-container-low px-2.5 py-1.5">
+              <span class="font-body text-body-md text-on-surface truncate">Chest-Supported Row</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero whitespace-nowrap">4×12 @ 25kg</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 rounded bg-surface-container-low px-2.5 py-1.5">
+              <span class="font-body text-body-md text-on-surface truncate">DB Lateral Raises</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero whitespace-nowrap">3×15 @ 10kg</span>
+            </div>
+          </div>
+
+          <div id="detail-totals" class="flex items-center justify-between gap-2 pt-0.5 font-mono text-label-sm text-on-surface-variant tabular-nums slashed-zero">
+            <span>11 sets • 133 reps</span>
+            <span class="text-on-surface font-semibold">2,650 kg vol</span>
+          </div>
+          <a id="repeat-workout-btn" href="../log-workout/LogWorkout.html" class="w-full whitespace-nowrap inline-flex items-center justify-center gap-1.5 rounded-full bg-primary-container hover:brightness-110 text-on-primary-container px-4 py-2 font-label text-label-sm font-semibold transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">replay</span>
+            <span>Repeat This Workout</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="panel-day" role="tabpanel" aria-labelledby="tab-day" hidden class="flex flex-col gap-gutter-sm transition-opacity duration-150">
+        <div class="rounded-md bg-surface-container-high p-gutter-md flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Upper Body A</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums slashed-zero">Dec 19 • 42 min • 1 PR hit</span>
+          </div>
+          <span class="w-4 h-4 rounded-sm bg-secondary shadow-sm shadow-secondary/30"></span>
+        </div>
+      </div>
+
+      <div id="panel-year" role="tabpanel" aria-labelledby="tab-year" hidden class="flex flex-col gap-gutter-sm transition-opacity duration-150">
+        <div class="grid grid-cols-12 gap-1">
+          <div class="h-4 rounded-sm bg-primary-container"></div>
+          <div class="h-4 rounded-sm bg-primary/65"></div>
+          <div class="h-4 rounded-sm bg-primary"></div>
+          <div class="h-4 rounded-sm bg-secondary"></div>
+          <div class="h-4 rounded-sm bg-primary-container"></div>
+          <div class="h-4 rounded-sm bg-primary/75"></div>
+          <div class="h-4 rounded-sm bg-primary"></div>
+          <div class="h-4 rounded-sm bg-primary"></div>
+          <div class="h-4 rounded-sm bg-primary/65"></div>
+          <div class="h-4 rounded-sm bg-primary"></div>
+          <div class="h-4 rounded-sm bg-secondary"></div>
+          <div class="h-4 rounded-sm bg-primary"></div>
+        </div>
+        <span id="panel-year-label" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero">Jan – Dec 2026 • 192 sessions</span>
+      </div>
+
+      <div class="flex items-center justify-end gap-1.5 pt-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Rest</span>
+        <span class="w-3 h-3 rounded-sm bg-surface-container-high"></span>
+        <span class="w-3 h-3 rounded-sm bg-primary-container"></span>
+        <span class="w-3 h-3 rounded-sm bg-primary"></span>
+        <span class="w-3 h-3 rounded-sm bg-secondary"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">PR</span>
+        <span class="w-3 h-3 rounded-sm bg-tertiary-container border border-tertiary/60 ml-1"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Next</span>
+      </div>
+    </section>
+
+    <!-- Core Stat Cards -->
+    <section aria-labelledby="stats-heading" class="grid grid-cols-3 gap-gutter-sm items-stretch">
+      <h2 id="stats-heading" class="sr-only">Summary Stats</h2>
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-md flex flex-col justify-between gap-1 h-full">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Workouts</span>
+        <span id="stat-workouts-value" data-design-text-token="headline-md" class="font-mono text-headline-md text-on-surface tabular-nums slashed-zero">48</span>
+      </article>
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-md flex flex-col justify-between gap-1 h-full">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Streak</span>
+        <span id="stat-streak-value" data-design-text-token="headline-md" class="font-mono text-headline-md text-secondary tabular-nums slashed-zero">12d</span>
+      </article>
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-md flex flex-col justify-between gap-1 h-full">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Volume</span>
+        <span id="stat-volume-value" data-design-text-token="headline-md" class="font-mono text-headline-md text-primary tabular-nums slashed-zero">142t</span>
+      </article>
+    </section>
+
+    <!-- Upcoming Schedule: When Workouts Hit -->
+    <section aria-labelledby="upcoming-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <h2 id="upcoming-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">When Workouts Hit</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Upcoming schedule</span>
+        </div>
+        <span id="history-split-pill" data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-primary-container text-on-primary-container px-2.5 py-0.5 rounded-full whitespace-nowrap">UL (Upper/Lower)</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="rounded-md bg-gradient-to-r from-primary-container/60 to-surface-container border border-primary/40 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Upper Body A</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero">Sat Dec 19 • Chest, Lats, Front Delts</span>
+          </div>
+          <span class="rounded-full bg-primary text-on-primary px-2.5 py-0.5 font-label text-label-sm font-semibold whitespace-nowrap">Today</span>
+        </div>
+
+        <div class="rounded-md bg-surface-container px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lower Body A</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero">Mon Dec 21 • Quads, Hamstrings, Calves</span>
+          </div>
+          <span class="rounded-full bg-tertiary-container text-on-tertiary-container px-2.5 py-0.5 font-mono text-mono-sm tabular-nums slashed-zero whitespace-nowrap">In 2d</span>
+        </div>
+
+        <div class="rounded-md bg-surface-container px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Upper Body B</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero">Wed Dec 23 • Shoulders, Arms, Upper Back</span>
+          </div>
+          <span class="rounded-full bg-surface-container-high text-on-surface-variant px-2.5 py-0.5 font-mono text-mono-sm tabular-nums slashed-zero whitespace-nowrap">In 4d</span>
+        </div>
+
+        <div class="rounded-md bg-surface-container px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lower Body B</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant tabular-nums slashed-zero">Fri Dec 25 • Glutes, Hamstrings, Core</span>
+          </div>
+          <span class="rounded-full bg-surface-container-high text-on-surface-variant px-2.5 py-0.5 font-mono text-mono-sm tabular-nums slashed-zero whitespace-nowrap">In 6d</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Analytics Dropdown -->
+    <section aria-labelledby="analytics-heading" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col">
+      <button id="real-analytics-toggle" type="button" aria-expanded="false" aria-controls="real-analytics-dropdown" class="w-full flex items-center justify-between gap-gutter-sm text-left rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <div class="flex flex-col gap-1.5 min-w-0">
+          <h2 id="analytics-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Real Analytics</h2>
+          <div class="flex items-center flex-wrap gap-1.5">
+            <span data-design-text-token="label-sm" class="rounded-full bg-surface-container-high px-2.5 py-0.5 font-label text-label-sm font-medium text-on-surface tabular-nums slashed-zero">68% / 32%</span>
+            <span data-design-text-token="label-sm" class="rounded-full bg-primary-container px-2.5 py-0.5 font-label text-label-sm font-medium text-on-primary-container tabular-nums slashed-zero">1.42× BW</span>
+            <span data-design-text-token="label-sm" class="rounded-full bg-tertiary-container px-2.5 py-0.5 font-label text-label-sm font-medium text-on-tertiary-container tabular-nums slashed-zero">+4.2% trend</span>
+          </div>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+          <span id="real-analytics-chevron" class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-150" aria-hidden="true">keyboard_arrow_down</span>
+        </span>
+      </button>
+
+      <div id="real-analytics-dropdown" hidden class="flex flex-col gap-gutter-sm mt-gutter-md pt-gutter-md border-t border-outline-variant">
+        <!-- Primary vs Secondary Muscle Volume Split -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Primary vs. Secondary</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums slashed-zero">68% / 32%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden flex">
+            <div class="h-full bg-gradient-to-r from-primary to-primary/80" style="width: 68%;"></div>
+            <div class="h-full bg-gradient-to-r from-secondary/85 to-secondary" style="width: 32%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-on-surface-variant">
+            <span id="real-analytics-primary-vol" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-primary tabular-nums slashed-zero">Primary: 97.1t</span>
+            <span id="real-analytics-secondary-vol" data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-secondary tabular-nums slashed-zero">Secondary: 45.7t</span>
+          </div>
+        </article>
+
+        <!-- Compound-Median Strength/BW Ratio & 7-Day Trend -->
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container p-gutter-md flex flex-col justify-between gap-1.5 h-full">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Strength / BW Ratio</span>
+            <div class="flex items-center gap-1.5">
+              <span data-design-text-token="headline-md" class="font-mono text-headline-md text-on-surface tabular-nums slashed-zero">1.42×</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-primary tabular-nums slashed-zero">+0.08×</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">Compound median</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container p-gutter-md flex flex-col justify-between gap-1.5 h-full">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-on-surface-variant">7-Day Trend</span>
+            <span data-design-text-token="headline-md" class="font-mono text-headline-md text-success tabular-nums slashed-zero">+4.2%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-tertiary tabular-nums slashed-zero">94% High Confidence</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Export Dropdown & Library Actions -->
+    <section aria-labelledby="ai-export-heading" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col">
+      <button id="ai-export-toggle" type="button" aria-expanded="false" aria-controls="ai-export-dropdown" class="w-full flex items-center justify-between gap-gutter-sm text-left rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <div class="flex flex-col gap-1.5 min-w-0">
+          <h2 id="ai-export-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">AI Coaching Export</h2>
+          <div class="flex items-center flex-wrap gap-1.5">
+            <span data-design-text-token="label-sm" class="rounded-full bg-accent-indigo-container text-on-accent-indigo-container px-2.5 py-0.5 font-label text-label-sm font-medium tabular-nums slashed-zero whitespace-nowrap">JSON + Prompt</span>
+            <span data-design-text-token="label-sm" class="rounded-full bg-surface-container-high text-on-surface-variant px-2.5 py-0.5 font-label text-label-sm font-medium tabular-nums slashed-zero whitespace-nowrap">48 sessions</span>
+          </div>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+          <span id="ai-export-chevron" class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-150" aria-hidden="true">keyboard_arrow_down</span>
+        </span>
+      </button>
+
+      <div id="ai-export-dropdown" hidden class="flex flex-col gap-gutter-md mt-gutter-md pt-gutter-md border-t border-outline-variant">
+        <blockquote id="ai-export-quote" class="hanging-quote rounded-md bg-surface-container p-gutter-md font-editorial text-body-md text-on-surface-variant tabular-nums slashed-zero">
+          “Analyze 48 Copper Blue sessions (142t total, 1.42× BW median). Recommend next progression for Upper Body A.”
+        </blockquote>
+        <button id="ai-export-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-bright text-on-primary shadow-lg shadow-primary/30 px-6 py-3.5 font-label text-label-lg hover:brightness-110 active:scale-[0.98] transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+          <span id="ai-export-label" data-design-text-token="label-lg">Export AI Coaching Prompt</span>
+        </button>
+
+        <a href="../equipment-split-editor/EquipmentSplitEditor.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/40 shadow-md shadow-secondary/20 px-6 py-3.5 font-label text-label-lg transition-all duration-150 ease-out hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_books</span>
+          <span data-design-text-token="label-lg">Split &amp; Exercise Library</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Consistent 5-Tab Floating Pill Navigation Bar -->
+  <nav id="main-nav" aria-label="Main navigation" class="fixed bottom-4 inset-x-0 z-30 px-4 pointer-events-none">
+    <div class="pointer-events-auto max-w-xs mx-auto grid grid-cols-5 items-center gap-1 rounded-full bg-surface-container-low border border-outline-variant shadow-lg p-1.5">
+      <a href="../home-workout-logger/HomeWorkoutLogger.html" aria-label="Home" title="Home" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+      </a>
+      <a href="../log-workout/LogWorkout.html" aria-label="Log Workout" title="Log Workout" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+      </a>
+      <a href="../muscle-tracking/MuscleTracking.html" aria-label="Muscle Tracking" title="Muscle Tracking" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">accessibility_new</span>
+      </a>
+      <a href="../history-stats/HistoryStats.html" aria-current="page" aria-label="History &amp; Stats" title="History &amp; Stats" class="flex items-center justify-center h-11 rounded-full bg-primary text-on-primary shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+      </a>
+      <a href="../equipment-split-editor/EquipmentSplitEditor.html" aria-label="Profile &amp; Settings" title="Profile &amp; Settings" class="flex items-center justify-center h-11 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const savedName = localStorage.getItem('cb_name');
+      const savedSplit = localStorage.getItem('cb_split');
+      const subEl = document.getElementById('history-athlete-subtitle');
+      const splitPill = document.getElementById('history-split-pill');
+      if (savedName && subEl) subEl.textContent = 'Copper Blue • ' + savedName;
+      if (savedSplit && splitPill) splitPill.textContent = savedSplit;
+
+      let activeUnit = localStorage.getItem('cb_unit_system') === 'imperial' ? 'imperial' : 'metric';
+      function unitSuffix() { return activeUnit === 'imperial' ? 'lbs' : 'kg'; }
+      function toDisplayWeight(kgVal) {
+        const n = parseFloat(kgVal) || 0;
+        return activeUnit === 'imperial' ? Math.round(n * 2.20462 * 2) / 2 : n;
+      }
+      function formatBigVol(tonnesMetric) {
+        if (activeUnit === 'imperial') {
+          const kLbs = Math.round(tonnesMetric * 2.20462);
+          return `${kLbs.toLocaleString()}k lbs`;
+        }
+        return `${tonnesMetric}t`;
+      }
+      function syncUnitDisplays() {
+        const primVolEl = document.getElementById('real-analytics-primary-vol');
+        const secVolEl = document.getElementById('real-analytics-secondary-vol');
+        const aiQuoteEl = document.getElementById('ai-export-quote');
+        if (activeUnit === 'imperial') {
+          if (primVolEl) primVolEl.textContent = 'Primary: 214.1k lbs';
+          if (secVolEl) secVolEl.textContent = 'Secondary: 100.8k lbs';
+          if (aiQuoteEl) aiQuoteEl.textContent = '“Analyze 48 Copper Blue sessions (313k lbs total, 1.42× BW median). Recommend next progression for Upper Body A.”';
+        } else {
+          if (primVolEl) primVolEl.textContent = 'Primary: 97.1t';
+          if (secVolEl) secVolEl.textContent = 'Secondary: 45.7t';
+          if (aiQuoteEl) aiQuoteEl.textContent = '“Analyze 48 Copper Blue sessions (142t total, 1.42× BW median). Recommend next progression for Upper Body A.”';
+        }
+      }
+
+      const tabs = document.querySelectorAll('.timeframe-tab');
+      const pctLabel = document.getElementById('consistency-pct-label');
+      const statWorkouts = document.getElementById('stat-workouts-value');
+      const statStreak = document.getElementById('stat-streak-value');
+      const statVolume = document.getElementById('stat-volume-value');
+
+      function updateTimeframeSummary(tabId) {
+        let dayVol = activeUnit === 'imperial' ? '5,842 lbs' : '2.65t';
+        try {
+          const raw = localStorage.getItem('cb_today_session');
+          if (raw) {
+            const s = JSON.parse(raw);
+            if (s && typeof s.totalVol === 'number' && s.totalVol > 0) {
+              const sUnit = s.unit === 'imperial' ? 'imperial' : 'metric';
+              let vol = s.totalVol;
+              if (sUnit === 'metric' && activeUnit === 'imperial') vol = Math.round(vol * 2.20462);
+              else if (sUnit === 'imperial' && activeUnit === 'metric') vol = Math.round(vol / 2.20462);
+              if (activeUnit === 'imperial') {
+                dayVol = `${vol.toLocaleString()} lbs`;
+              } else {
+                dayVol = vol >= 1000 ? `${(vol / 1000).toFixed(2)}t` : `${vol.toLocaleString()} kg`;
+              }
+            }
+          }
+        } catch (e) {}
+
+        const yearlyDays = Math.max(0, Math.min(365, parseInt(localStorage.getItem('cb_yearly_days') || '142', 10) || 142));
+        const yearlyPct = Math.round((yearlyDays / 365) * 100);
+
+        const presets = {
+          'tab-day': { pct: '100% today', workouts: '1', streak: '12d', volume: dayVol },
+          'tab-month': { pct: '86% this month', workouts: '48', streak: '12d', volume: formatBigVol(142) },
+          'tab-year': { pct: `${yearlyPct}% this year`, workouts: String(yearlyDays), streak: '28d', volume: formatBigVol(486) }
+        };
+        const p = presets[tabId] || presets['tab-month'];
+        if (pctLabel) pctLabel.textContent = p.pct;
+        if (statWorkouts) statWorkouts.textContent = p.workouts;
+        if (statStreak) statStreak.textContent = p.streak;
+        if (statVolume) statVolume.textContent = p.volume;
+      }
+      syncUnitDisplays();
+      updateTimeframeSummary('tab-month');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('bg-gradient-to-r', 'from-primary', 'to-primary-bright', 'bg-primary', 'text-on-primary', 'shadow-sm', 'shadow-primary/25');
+            t.classList.add('text-on-surface-variant');
+            const panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = true;
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.remove('text-on-surface-variant');
+          tab.classList.add('bg-gradient-to-r', 'from-primary', 'to-primary-bright', 'text-on-primary', 'shadow-sm', 'shadow-primary/25');
+          const activePanel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (activePanel) activePanel.hidden = false;
+          updateTimeframeSummary(tab.id);
+        });
+      });
+
+      const yearLabel = document.getElementById('history-year-label');
+      const yearPrev = document.getElementById('history-year-prev');
+      const yearNext = document.getElementById('history-year-next');
+      const panelYearLabel = document.getElementById('panel-year-label');
+      const availableYears = [2025, 2026, 2027];
+      let currentYear = parseInt(localStorage.getItem('cb_tracking_year') || '2026', 10);
+      if (!availableYears.includes(currentYear)) currentYear = 2026;
+
+      function syncHistoryYear() {
+        if (yearLabel) yearLabel.textContent = String(currentYear);
+        if (panelYearLabel) {
+          const sessionsByYear = { 2025: 174, 2026: 192, 2027: 14 };
+          panelYearLabel.textContent = `Jan – Dec ${currentYear} • ${sessionsByYear[currentYear] || 192} sessions`;
+        }
+        if (yearPrev) {
+          const atMin = currentYear <= availableYears[0];
+          yearPrev.disabled = atMin;
+          yearPrev.classList.toggle('opacity-40', atMin);
+        }
+        if (yearNext) {
+          const atMax = currentYear >= availableYears[availableYears.length - 1];
+          yearNext.disabled = atMax;
+          yearNext.classList.toggle('opacity-40', atMax);
+        }
+      }
+      if (yearPrev) {
+        yearPrev.addEventListener('click', () => {
+          const idx = availableYears.indexOf(currentYear);
+          if (idx > 0) {
+            currentYear = availableYears[idx - 1];
+            localStorage.setItem('cb_tracking_year', String(currentYear));
+            syncHistoryYear();
+          }
+        });
+      }
+      if (yearNext) {
+        yearNext.addEventListener('click', () => {
+          const idx = availableYears.indexOf(currentYear);
+          if (idx < availableYears.length - 1) {
+            currentYear = availableYears[idx + 1];
+            localStorage.setItem('cb_tracking_year', String(currentYear));
+            syncHistoryYear();
+          }
+        });
+      }
+      syncHistoryYear();
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'cb_tracking_year') {
+          const nextY = parseInt(e.newValue || '2026', 10);
+          if (availableYears.includes(nextY)) {
+            currentYear = nextY;
+            syncHistoryYear();
+          }
+        }
+      });
+
+      const exportBtn = document.getElementById('ai-export-btn');
+      const exportLabel = document.getElementById('ai-export-label');
+      exportBtn.addEventListener('click', () => {
+        exportLabel.textContent = 'Copied AI Coaching Prompt';
+        setTimeout(() => {
+          exportLabel.textContent = 'Export AI Coaching Prompt';
+        }, 2000);
+      });
+
+      const themes = {
+        'seafoam-copper': { p: '#25BFAD', pb: '#4FDBC8', op: '#00201C', pc: '#0B332E', opc: '#B4FFF1', s: '#C8754B', os: '#0B0F14', sc: '#3A2318', osc: '#F6D3C1' },
+        'indigo-teal': { p: '#7C87F3', pb: '#9BA4FF', op: '#000767', pc: '#1B214A', opc: '#E0E0FF', s: '#25BFAD', os: '#00201C', sc: '#0B332E', osc: '#B4FFF1' },
+        'emerald-amber': { p: '#26C289', pb: '#4EDEA3', op: '#002113', pc: '#0B2E22', opc: '#BEFFDB', s: '#EE9800', os: '#2A1700', sc: '#33220B', osc: '#FFEEDE' }
+      };
+      function hexRgba(hex, a) {
+        const h = hex.replace('#', '');
+        const n = parseInt(h, 16);
+        return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+      }
+      function applyTheme(id) {
+        const prev = document.getElementById('cb-theme-overrides');
+        if (prev) prev.remove();
+        const t = themes[id];
+        if (t) {
+          const st = document.createElement('style');
+          st.id = 'cb-theme-overrides';
+          st.textContent = `.bg-primary{background-color:${t.p}!important}.text-primary{color:${t.p}!important}.border-primary{border-color:${t.p}!important}.border-primary\\/30{border-color:${hexRgba(t.p,0.3)}!important}.border-primary\\/35{border-color:${hexRgba(t.p,0.35)}!important}.border-primary\\/40{border-color:${hexRgba(t.p,0.4)}!important}.from-primary{--tw-gradient-from:${t.p} var(--tw-gradient-from-position)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}.to-primary-bright{--tw-gradient-to:${t.pb} var(--tw-gradient-to-position)!important}.bg-primary-container{background-color:${t.pc}!important}.text-on-primary{color:${t.op}!important}.text-on-primary-container{color:${t.opc}!important}.bg-secondary{background-color:${t.s}!important}.text-secondary{color:${t.s}!important}.border-secondary{border-color:${t.s}!important}.bg-secondary-container{background-color:${t.sc}!important}.text-on-secondary{color:${t.os}!important}.text-on-secondary-container{color:${t.osc}!important}.fill-primary{fill:${t.p}!important}.fill-secondary{fill:${t.s}!important}`;
+          document.head.appendChild(st);
+        }
+      }
+      applyTheme(localStorage.getItem('cb_theme'));
+      window.addEventListener('storage', (e) => { if (e.key === 'cb_theme') applyTheme(e.newValue); });
+
+      const upperA = { title: 'Upper Body A', dur: '42 min', pr: '', prim: ['Chest', 'Lats'], sec: ['Front Delts', 'Upper Back'], ex: [['Incline DB Press • Tick 3', '4×10 @ 22.5kg'], ['Chest-Supported Row', '4×12 @ 22.5kg'], ['DB Lateral Raises', '3×15 @ 10kg']], totals: ['11 sets • 133 reps', '2,430 kg vol'] };
+      const upperB = { title: 'Upper Body B', dur: '45 min', pr: '', prim: ['Lats', 'Front Delts'], sec: ['Biceps', 'Triceps'], ex: [['Overhead DB Press • Tick 4', '4×10 @ 17.5kg'], ['Single-Arm DB Row', '4×10 @ 25kg'], ['Hammer Curls', '3×12 @ 12.5kg']], totals: ['11 sets • 116 reps', '2,150 kg vol'] };
+      const lowerA = { title: 'Lower Body A', dur: '46 min', pr: '', prim: ['Quads', 'Hamstrings'], sec: ['Abs'], ex: [['Bulgarian Split Squat', '4×9 @ 22.5kg'], ['DB Romanian Deadlift', '4×10 @ 25kg'], ['Weighted Plank', '3×45s @ 10kg']], totals: ['11 sets • 76 reps', '2,260 kg vol'] };
+      const lowerB = { title: 'Lower Body B', dur: '44 min', pr: '', prim: ['Hamstrings', 'Quads'], sec: ['Upper Back'], ex: [['Goblet Squat', '4×12 @ 25kg'], ['Stiff-Leg DB Deadlift', '4×10 @ 22.5kg'], ['Calf Raises', '3×15 @ 20kg']], totals: ['11 sets • 133 reps', '2,400 kg vol'] };
+      const coreDay = { title: 'Core & Conditioning', dur: '28 min', pr: '', prim: ['Abs'], sec: ['Front Delts'], ex: [['Hanging Knee Raises', '4×12 @ BW'], ['DB Russian Twists', '3×20 @ 10kg']], totals: ['7 sets • 108 reps', '600 kg vol'] };
+      const armsDay = { title: 'Arms & Delts', dur: '34 min', pr: '', prim: ['Biceps', 'Triceps'], sec: ['Front Delts'], ex: [['Incline DB Curl • Tick 2', '4×10 @ 12.5kg'], ['Overhead DB Extension', '4×12 @ 15kg'], ['Lateral Raises', '3×15 @ 10kg']], totals: ['11 sets • 133 reps', '1,670 kg vol'] };
+      const restDay = { title: 'Rest & Recovery', dur: '0 min', pr: 'Rest Day', prim: [], sec: [], ex: [['Active mobility & 8,500 steps', 'Recovery']], totals: ['0 sets • 0 reps', '0 kg vol'] };
+      const nextDay = { title: 'Lower Body A (Scheduled)', dur: 'Est. 45 min', pr: 'Upcoming', prim: ['Quads', 'Hamstrings'], sec: ['Abs'], ex: [['Bulgarian Split Squat', 'Target 4×9 @ 22.5kg'], ['DB Romanian Deadlift', 'Target 4×10 @ 25kg']], totals: ['8 sets planned', 'Next session'] };
+      const dec19 = { title: 'Upper Body A', dur: '42 min', pr: '1 PR Hit', prim: ['Chest', 'Lats'], sec: ['Front Delts', 'Upper Back'], ex: [['Incline DB Press • Tick 3', '4×10 @ 25kg'], ['Chest-Supported Row', '4×12 @ 25kg'], ['DB Lateral Raises', '3×15 @ 10kg']], totals: ['11 sets • 133 reps', '2,650 kg vol'] };
+
+      const dayLabels = ['Sun, Nov 23', 'Mon, Nov 24', 'Tue, Nov 25', 'Wed, Nov 26', 'Thu, Nov 27', 'Fri, Nov 28', 'Sat, Nov 29', 'Sun, Nov 30', 'Mon, Dec 1', 'Tue, Dec 2', 'Wed, Dec 3', 'Thu, Dec 4', 'Fri, Dec 5', 'Sat, Dec 6', 'Sun, Dec 7', 'Mon, Dec 8', 'Tue, Dec 9', 'Wed, Dec 10', 'Thu, Dec 11', 'Fri, Dec 12', 'Sat, Dec 13', 'Sun, Dec 14', 'Mon, Dec 15', 'Tue, Dec 16', 'Wed, Dec 17', 'Sat, Dec 19', 'Sun, Dec 20', 'Mon, Dec 21'];
+      const dayData = [
+        upperA, lowerA, restDay, upperB, coreDay, restDay, { ...lowerB, pr: '1 PR Hit' },
+        upperA, restDay, lowerA, upperB, restDay, lowerB, armsDay,
+        upperA, { ...lowerA, pr: '1 PR Hit' }, restDay, upperB, lowerB, restDay, upperA,
+        upperA, lowerA, upperB, lowerB, dec19, restDay, nextDay
+      ];
+
+      function renderDayDetail(idx) {
+        const d = dayData[idx] || dec19;
+        document.getElementById('detail-date').textContent = `${dayLabels[idx]} • ${d.dur}`;
+        document.getElementById('detail-title').textContent = d.title;
+
+        const badge = document.getElementById('detail-badge');
+        if (d.pr) {
+          badge.hidden = false;
+          badge.textContent = d.pr;
+          badge.className = d.pr === '1 PR Hit'
+            ? 'inline-flex items-center gap-1 rounded-full bg-secondary text-on-secondary px-2.5 py-0.5 font-label text-label-sm font-bold shadow-sm shadow-secondary/30 whitespace-nowrap'
+            : 'inline-flex items-center gap-1 rounded-full bg-surface-container-high text-on-surface-variant px-2.5 py-0.5 font-label text-label-sm font-medium whitespace-nowrap';
+        } else {
+          badge.hidden = true;
+        }
+
+        const musclesEl = document.getElementById('detail-muscles');
+        if (!d.prim.length && !d.sec.length) {
+          musclesEl.innerHTML = '<span class="inline-flex items-center rounded-full bg-surface-container-high text-on-surface-variant px-2.5 py-0.5 font-label text-label-sm font-medium whitespace-nowrap">No primary load</span>';
+        } else {
+          musclesEl.innerHTML =
+            d.prim.map((m) => `<span class="inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm font-medium whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>${m}</span>`).join('') +
+            d.sec.map((m) => `<span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm font-medium whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>${m}</span>`).join('');
+        }
+
+        const toImp = (v) => Math.round((parseFloat(v) || 0) * 2.20462 * 2) / 2;
+        const toMet = (v) => Math.round(((parseFloat(v) || 0) / 2.20462) * 2) / 2;
+        const formatInfo = (info) => {
+          if (activeUnit === 'imperial') {
+            return info.replace(/(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*kg\b/g, (_, a, b) =>
+              b ? `${toImp(a)}–${toImp(b)}lbs` : `${toImp(a)}lbs`
+            );
+          }
+          return info.replace(/(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*lbs\b/g, (_, a, b) =>
+            b ? `${toMet(a)}–${toMet(b)}kg` : `${toMet(a)}kg`
+          );
+        };
+        const formatTotalVol = (tot) => {
+          if (activeUnit === 'imperial') {
+            return tot.replace(/([\d,]+)\s*kg vol/g, (_, num) => {
+              const kg = parseFloat(num.replace(/,/g, '')) || 0;
+              return `${Math.round(kg * 2.20462).toLocaleString()} lbs vol`;
+            });
+          }
+          return tot.replace(/([\d,]+)\s*lbs vol/g, (_, num) => {
+            const lbs = parseFloat(num.replace(/,/g, '')) || 0;
+            return `${Math.round(lbs / 2.20462).toLocaleString()} kg vol`;
+          });
+        };
+
+        document.getElementById('detail-exercises').innerHTML = d.ex.map(([name, info]) =>
+          `<div class="flex items-center justify-between gap-2 rounded bg-surface-container-low px-2.5 py-1.5"><span class="font-body text-body-md text-on-surface truncate">${name}</span><span class="font-mono text-mono-sm text-primary tabular-nums slashed-zero whitespace-nowrap">${formatInfo(info)}</span></div>`
+        ).join('');
+
+        document.getElementById('detail-totals').innerHTML = `<span>${d.totals[0]}</span><span class="text-on-surface font-semibold">${formatTotalVol(d.totals[1])}</span>`;
+      }
+
+      function syncTodayFromLog() {
+        try {
+          const raw = localStorage.getItem('cb_today_session');
+          if (!raw) {
+            renderDayDetail(25);
+            return;
+          }
+          const s = JSON.parse(raw);
+          if (!s || !Array.isArray(s.ex) || !s.ex.length) {
+            renderDayDetail(25);
+            return;
+          }
+          let cleanTitle = s.title || dec19.title;
+          for (let i = 0; i < 5; i++) {
+            if (!cleanTitle || typeof cleanTitle !== 'string') break;
+            const trimmed = cleanTitle.trim();
+            if (!trimmed.startsWith('{')) break;
+            try {
+              const parsed = JSON.parse(trimmed);
+              if (parsed && typeof parsed === 'object' && parsed.title) {
+                cleanTitle = parsed.title;
+              } else {
+                cleanTitle = dec19.title;
+                break;
+              }
+            } catch (e) {
+              cleanTitle = dec19.title;
+              break;
+            }
+          }
+          if (typeof cleanTitle !== 'string' || cleanTitle.trim().startsWith('{')) cleanTitle = dec19.title;
+          const storedSuf = s.unit === 'imperial' ? 'lbs' : 'kg';
+          dayData[25] = {
+            title: cleanTitle,
+            dur: 'Live session',
+            pr: dec19.pr,
+            prim: s.prim?.length ? s.prim : dec19.prim,
+            sec: s.sec?.length ? s.sec : dec19.sec,
+            ex: s.ex,
+            totals: [`${s.totalSets || 0} sets • ${s.totalReps || 0} reps`, `${(s.totalVol || 0).toLocaleString()} ${storedSuf} vol`]
+          };
+          const activeCell = document.querySelector('.heatmap-cell[aria-pressed="true"]');
+          if (!activeCell || activeCell.dataset.day === '25') {
+            renderDayDetail(25);
+          }
+        } catch (e) {}
+      }
+      syncTodayFromLog();
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'cb_today_session') syncTodayFromLog();
+        if (e.key === 'cb_unit_system') {
+          activeUnit = e.newValue === 'imperial' ? 'imperial' : 'metric';
+          syncUnitDisplays();
+          const activeTab = document.querySelector('.timeframe-tab[aria-selected="true"]');
+          updateTimeframeSummary(activeTab ? activeTab.id : 'tab-month');
+          const activeCell = document.querySelector('.heatmap-cell[aria-pressed="true"]');
+          renderDayDetail(parseInt(activeCell?.dataset.day || '25', 10));
+        }
+      });
+
+      const cells = document.querySelectorAll('.heatmap-cell');
+      function selectHeatmapDay(idx) {
+        const target = document.querySelector(`.heatmap-cell[data-day="${idx}"]`);
+        if (!target) return;
+        cells.forEach((c) => {
+          c.setAttribute('aria-pressed', 'false');
+          c.classList.remove('ring-2', 'ring-on-surface');
+        });
+        target.setAttribute('aria-pressed', 'true');
+        target.classList.add('ring-2', 'ring-on-surface');
+        renderDayDetail(idx);
+      }
+      cells.forEach((cell) => {
+        cell.addEventListener('click', () => {
+          const idx = parseInt(cell.dataset.day || '25', 10);
+          selectHeatmapDay(idx);
+        });
+      });
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const dayParam = urlParams.get('day');
+      if (dayParam !== null) {
+        const parsedDay = parseInt(dayParam, 10);
+        if (!Number.isNaN(parsedDay)) {
+          selectHeatmapDay(parsedDay);
+        }
+      }
+
+      const repeatBtn = document.getElementById('repeat-workout-btn');
+      if (repeatBtn) {
+        repeatBtn.addEventListener('click', () => {
+          const title = document.getElementById('detail-title')?.textContent || 'Upper Body A';
+          localStorage.setItem('cb_repeat_workout', JSON.stringify({ title }));
+        });
+      }
+
+      function applyNavPosition(pos) {
+        const nav = document.getElementById('main-nav');
+        if (!nav) return;
+        if (pos === 'top') {
+          nav.classList.remove('bottom-4');
+          nav.classList.add('top-4');
+        } else {
+          nav.classList.remove('top-4');
+          nav.classList.add('bottom-4');
+        }
+      }
+      const realAnalyticsToggle = document.getElementById('real-analytics-toggle');
+      const realAnalyticsDropdown = document.getElementById('real-analytics-dropdown');
+      const realAnalyticsChevron = document.getElementById('real-analytics-chevron');
+      if (realAnalyticsToggle && realAnalyticsDropdown) {
+        realAnalyticsToggle.addEventListener('click', () => {
+          const isOpen = !realAnalyticsDropdown.hidden;
+          realAnalyticsDropdown.hidden = isOpen;
+          realAnalyticsToggle.setAttribute('aria-expanded', String(!isOpen));
+          if (realAnalyticsChevron) realAnalyticsChevron.classList.toggle('rotate-180', !isOpen);
+        });
+      }
+
+      const aiExportToggle = document.getElementById('ai-export-toggle');
+      const aiExportDropdown = document.getElementById('ai-export-dropdown');
+      const aiExportChevron = document.getElementById('ai-export-chevron');
+      if (aiExportToggle && aiExportDropdown) {
+        aiExportToggle.addEventListener('click', () => {
+          const isOpen = !aiExportDropdown.hidden;
+          aiExportDropdown.hidden = isOpen;
+          aiExportToggle.setAttribute('aria-expanded', String(!isOpen));
+          if (aiExportChevron) aiExportChevron.classList.toggle('rotate-180', !isOpen);
+        });
+      }
+
+      function applyTabOrder() {
+        const navInner = document.querySelector('#main-nav > div');
+        if (!navInner) return;
+        const map = { 'Home': 'Home', 'Log': 'Log Workout', 'Muscle': 'Muscle Tracking', 'History': 'History & Stats', 'Profile': 'Profile & Settings' };
+        try {
+          const order = JSON.parse(localStorage.getItem('cb_tab_order'));
+          if (Array.isArray(order) && order.length === 5) {
+            order.forEach((key) => {
+              const link = navInner.querySelector(`a[aria-label="${map[key] || key}"]`);
+              if (link) navInner.appendChild(link);
+            });
+          }
+        } catch (e) {}
+      }
+      applyTabOrder();
+      applyNavPosition(localStorage.getItem('cb_nav_pos'));
+      function resyncHistoryStats() {
+        activeUnit = localStorage.getItem('cb_unit_system') === 'imperial' ? 'imperial' : 'metric';
+        applyTheme(localStorage.getItem('cb_theme'));
+        applyNavPosition(localStorage.getItem('cb_nav_pos'));
+        applyTabOrder();
+        if (typeof syncUnitDisplays === 'function') syncUnitDisplays();
+        const activeTab = document.querySelector('.timeframe-tab[aria-selected="true"]');
+        if (typeof updateTimeframeSummary === 'function') updateTimeframeSummary(activeTab ? activeTab.id : 'tab-month');
+        const activeCell = document.querySelector('.heatmap-cell[aria-pressed="true"]');
+        if (typeof renderDayDetail === 'function') renderDayDetail(parseInt(activeCell?.dataset.day || '25', 10));
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'cb_nav_pos') applyNavPosition(e.newValue);
+        if (e.key === 'cb_tab_order') applyTabOrder();
+        if (e.key === 'cb_unit_system') resyncHistoryStats();
+      });
+      window.addEventListener('pageshow', resyncHistoryStats);
+    })();
+  </script>
+
+
+</body></html>

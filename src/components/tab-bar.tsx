@@ -1,0 +1,80 @@
+import { TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
+import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Icon, type IconName } from '@/components/icon';
+import { Tap } from '@/components/tap';
+import type { TabId } from '@/db/schema';
+import { useApp, useTheme } from '@/state/app-state';
+import { colors, radius, space } from '@/theme';
+
+export const NAV_HEIGHT = 58;
+export const NAV_MARGIN = 10;
+
+export const TABS: Record<TabId, { label: string; icon: IconName }> = {
+  home: { label: 'Home', icon: 'home' },
+  log: { label: 'Log Workout', icon: 'add' },
+  muscle: { label: 'Muscle Tracking', icon: 'accessibility-new' },
+  history: { label: 'History & Stats', icon: 'calendar-month' },
+  profile: { label: 'Profile & Settings', icon: 'person' },
+};
+
+/** The floating pill. Its position and order come from Appearance and Layout in Settings. */
+export function TabBar() {
+  const insets = useSafeAreaInsets();
+  const { navPosition, tabOrder } = useApp().profile;
+  const place =
+    navPosition === 'top' ? { top: insets.top + NAV_MARGIN } : { bottom: insets.bottom + NAV_MARGIN };
+  return (
+    <View style={[styles.wrapper, place]}>
+      <View accessibilityRole="tablist" style={styles.pill}>
+        {tabOrder.map((id) => (
+          <TabTrigger key={id} name={id} asChild>
+            <TabButton id={id} />
+          </TabTrigger>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/** `TabTrigger` passes the press handlers and `isFocused`. */
+function TabButton({ id, isFocused, onPress }: TabTriggerSlotProps & { id: TabId }) {
+  const { primary } = useTheme();
+  const { label, icon } = TABS[id];
+  return (
+    <Tap
+      accessibilityRole="tab"
+      accessibilityLabel={label}
+      accessibilityState={{ selected: isFocused }}
+      onPress={onPress}
+      style={[styles.tab, isFocused && { backgroundColor: primary.base }]}
+    >
+      <Icon name={icon} size={24} color={isFocused ? primary.on : colors.textMuted} />
+    </Tap>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrapper: {
+    position: 'absolute',
+    left: space.lg,
+    right: space.lg,
+    alignItems: 'center',
+    pointerEvents: 'box-none',
+  },
+  pill: {
+    flexDirection: 'row',
+    gap: 4,
+    width: '100%',
+    maxWidth: 340,
+    height: NAV_HEIGHT,
+    padding: 6,
+    borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: colors.outline,
+    backgroundColor: colors.card,
+    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)',
+  },
+  tab: { flex: 1, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
+});

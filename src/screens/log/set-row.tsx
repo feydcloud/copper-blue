@@ -1,0 +1,203 @@
+import { StyleSheet, View } from 'react-native';
+import Animated, { ZoomIn } from 'react-native-reanimated';
+
+import { IconButton } from '@/components/button';
+import { NumberInput } from '@/components/field';
+import { Icon } from '@/components/icon';
+import { Tap } from '@/components/tap';
+import { Txt } from '@/components/text';
+import { formatWeight, fromKg, MAX_WEIGHT, toKg, type GhostSet } from '@/db/helpers';
+import type { DraftSet, Exercise, PRRecord } from '@/db/schema';
+import { useApp } from '@/state/app-state';
+import { colors, radius, space } from '@/theme';
+import { formatPR } from '@/utils/format';
+
+interface Props {
+  number: number;
+  exercise: Exercise;
+  set: DraftSet;
+  /** The same set last time, shown dimmed. */
+  ghost: GhostSet | undefined;
+  pr: PRRecord | undefined;
+  /** Null when there is nothing to beat yet. */
+  onBeatLast: (() => void) | null;
+  onStep: (direction: 1 | -1) => void;
+  onChange: (patch: Partial<DraftSet>) => void;
+  onComplete: () => void;
+  onReopen: () => void;
+  onDelete: () => void;
+}
+
+export function SetRow({
+  number,
+  exercise,
+  set,
+  ghost,
+  pr,
+  onBeatLast,
+  onStep,
+  onChange,
+  onComplete,
+  onReopen,
+  onDelete,
+}: Props) {
+  const { theme, equipment } = useApp();
+  const { unit } = equipment;
+  const { primary, secondary } = theme;
+  const isTimed = exercise.tracking === 'seconds';
+  const label = `set ${number}`;
+  const numberColor = set.locked ? colors.text : colors.textMuted;
+
+  return (
+    <View
+      style={[
+        styles.row,
+        set.locked && { backgroundColor: `${primary.container}80` },
+        pr && { borderColor: secondary.base, boxShadow: `0 0 14px ${secondary.base}40` },
+      ]}
+    >
+      <View style={styles.top}>
+        <Txt variant="labelSm" color={numberColor}>
+          Set {number}
+        </Txt>
+        {ghost && (
+          <Txt variant="labelSm" color={colors.textFaint} style={styles.ghost} numberOfLines={1}>
+            Last: {ghost.weightKg > 0 ? `${formatWeight(ghost.weightKg, unit)} × ` : ''}
+            {ghost.reps}
+            {isTimed ? ' sec' : ''}
+          </Txt>
+        )}
+        <View style={styles.spacer} />
+        {pr && (
+          <Animated.View
+            entering={ZoomIn.duration(220)}
+            style={[
+              styles.pr,
+              { backgroundColor: secondary.base, boxShadow: `0 0 16px ${secondary.base}B3` },
+            ]}
+          >
+            <Icon name="emoji-events" size={14} color={secondary.on} />
+            <Txt variant="labelSm" color={secondary.on}>
+              {formatPR(pr, unit, isTimed)}
+            </Txt>
+          </Animated.View>
+        )}
+        {!set.locked && onBeatLast && (
+          <Tap accessibilityLabel={`Beat last set, ${label}`} hitSlop={10} onPress={onBeatLast}>
+            <Txt variant="labelSm" color={primary.bright}>
+              Beat Last Set
+            </Txt>
+          </Tap>
+        )}
+      </View>
+
+      <View style={styles.controls}>
+        <View style={[styles.stepper, set.locked && styles.locked]}>
+          <IconButton
+            icon="remove"
+            label={`Decrease weight, ${label}`}
+            size={36}
+            background={colors.card}
+            color={colors.text}
+            disabled={set.locked}
+            onPress={() => onStep(-1)}
+          />
+          <NumberInput
+            label={`Weight in ${unit}, ${label}`}
+            allowDecimals
+            editable={!set.locked}
+            value={fromKg(set.weightKg, unit)}
+            onChange={(weight) =>
+              onChange({ weightKg: toKg(Math.min(weight ?? 0, MAX_WEIGHT[unit]), unit) })
+            }
+            style={[styles.weight, { color: numberColor }]}
+          />
+          <IconButton
+            icon="add"
+            label={`Increase weight, ${label}`}
+            size={36}
+            background={colors.card}
+            color={primary.bright}
+            disabled={set.locked}
+            onPress={() => onStep(1)}
+          />
+        </View>
+        <NumberInput
+          label={`${isTimed ? 'Seconds' : 'Reps'}, ${label}`}
+          editable={!set.locked}
+          value={set.reps}
+          onChange={(reps) => onChange({ reps: Math.min(Math.round(reps ?? 0), 999) })}
+          style={[styles.reps, set.locked && styles.locked, { color: numberColor }]}
+        />
+        <View style={styles.actions}>
+          {set.locked ? (
+            <>
+              <View
+                accessible
+                accessibilityLabel={`Completed, ${label}`}
+                style={[styles.done, { backgroundColor: primary.base }]}
+              >
+                <Icon name="check" color={primary.on} />
+              </View>
+              <IconButton icon="edit" label={`Edit ${label}`} onPress={onReopen} />
+            </>
+          ) : (
+            <>
+              <IconButton icon="delete" label={`Delete ${label}`} onPress={onDelete} />
+              <IconButton
+                icon="check"
+                label={`Complete ${label}`}
+                haptic={false}
+                color={primary.bright}
+                background={primary.container}
+                onPress={onComplete}
+              />
+            </>
+          )}
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    gap: 6,
+    padding: 10,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: 'transparent',
+    backgroundColor: colors.panel,
+  },
+  top: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 22 },
+  ghost: { flexShrink: 1 },
+  spacer: { flex: 1 },
+  pr: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: radius.full,
+  },
+  controls: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  stepper: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 4,
+    borderRadius: radius.md,
+    backgroundColor: colors.input,
+  },
+  locked: { opacity: 0.7 },
+  weight: { flex: 1, height: 36 },
+  reps: { width: 56, height: 44, borderRadius: radius.md, backgroundColor: colors.input },
+  actions: { flexDirection: 'row', gap: 4 },
+  done: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

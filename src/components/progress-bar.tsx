@@ -19,7 +19,8 @@ export function ProgressBar({ percent, color }: { percent: number; color?: strin
         style={[
           styles.fill,
           {
-            width: `${clamped}%`,
+            // Slides a full bar into view. Changing the width would lay the page out every frame.
+            transform: [{ translateX: `${clamped - 100}%` }],
             backgroundColor: color ?? primary.base,
             transitionTimingFunction: cssEaseOut,
           },
@@ -42,13 +43,9 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   fill: {
-    // Out of the layout flow, so changing the width moves nothing else.
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
+    ...StyleSheet.absoluteFill,
     borderRadius: radius.full,
-    transitionProperty: 'width',
-    transitionDuration: duration.slow,
+    transitionProperty: 'transform',
+    transitionDuration: duration.gauge,
   },
 });

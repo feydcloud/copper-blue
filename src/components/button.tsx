@@ -35,7 +35,6 @@ export function Button({
       box: {
         backgroundColor: primary.base,
         backgroundImage: `linear-gradient(90deg, ${primary.bright}, ${primary.base})`,
-        boxShadow: `0 8px 24px ${primary.base}33`,
       },
     },
     secondary: {

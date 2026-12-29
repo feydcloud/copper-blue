@@ -1,5 +1,6 @@
 import { TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Keyboard, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from '@/components/icon';
@@ -19,15 +20,30 @@ export const TABS: Record<TabId, { label: string; icon: IconName }> = {
   profile: { label: 'Profile & Settings', icon: 'person' },
 };
 
+function useIsKeyboardOpen(): boolean {
+  const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    const show = Keyboard.addListener('keyboardDidShow', () => setIsOpen(true));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setIsOpen(false));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  return isOpen;
+}
+
 /** The floating pill. Its position and order come from Appearance and Layout in Settings. */
 export function TabBar() {
   const insets = useSafeAreaInsets();
   const { profile, theme } = useApp();
   const { navPosition, tabOrder } = profile;
+  // It would ride up on the keyboard and cover the box being typed in.
+  const isHidden = useIsKeyboardOpen() && navPosition === 'bottom';
   const place =
     navPosition === 'top' ? { top: insets.top + NAV_MARGIN } : { bottom: insets.bottom + NAV_MARGIN };
   return (
-    <View style={[styles.wrapper, place]}>
+    <View style={[styles.wrapper, place, isHidden && styles.hidden]}>
       <View accessibilityRole="tablist" style={[styles.pill, { backgroundColor: `${theme.glow.lift}F2` }]}>
         {tabOrder.map((id) => (
           <TabTrigger key={id} name={id} asChild>
@@ -67,6 +83,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     pointerEvents: 'box-none',
   },
+  hidden: { display: 'none' },
   pill: {
     flexDirection: 'row',
     gap: 6,
@@ -75,7 +92,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     borderWidth: 1,
     borderColor: colors.outlineStrong,
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)',
   },
   tab: {
     width: 54,

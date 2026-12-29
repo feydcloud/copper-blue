@@ -15,6 +15,7 @@ import { getEquipment, getExercises, getProfile, getSplits, toDateString } from 
 import type { EquipmentConfig, Exercise, Split, UserProfile } from '@/db/schema';
 import { themes, type Theme } from '@/theme';
 import { warn } from '@/utils/haptics';
+import { keep } from '@/utils/keep';
 
 interface AppData {
   profile: UserProfile;
@@ -28,19 +29,21 @@ interface AppStore extends AppData {
   theme: Theme;
   /** Local date. Moves on at midnight and when the app comes back to the front. */
   today: string;
-  /** Goes up after every change, which makes `useQuery` read again. */
-  version: number;
   reload: () => Promise<void>;
   /**
    * Runs a database change and reloads the app's data. If it fails, the reason is shown in a
    * message and the result is undefined.
    */
   run: <T>(task: (db: SQLiteDatabase) => Promise<T>) => Promise<T | undefined>;
-  message: string | null;
   showMessage: (message: string) => void;
 }
 
 const AppContext = createContext<AppStore | null>(null);
+// These are apart from the rest, so a change only draws the parts that use it.
+const ThemeContext = createContext<Theme | null>(null);
+const MessageContext = createContext<string | null>(null);
+/** Goes up after every change, which makes `useQuery` read again. */
+const VersionContext = createContext(0);
 const MESSAGE_MS = 3500;
 
 async function loadAppData(db: SQLiteDatabase): Promise<AppData> {
@@ -52,6 +55,18 @@ async function loadAppData(db: SQLiteDatabase): Promise<AppData> {
   };
 }
 
+/** Most changes are to the log, which leaves all of this as it was. */
+function keepAppData(old: AppData, next: AppData): AppData {
+  const data = {
+    profile: keep(old.profile, next.profile),
+    equipment: keep(old.equipment, next.equipment),
+    exercises: keep(old.exercises, next.exercises),
+    splits: keep(old.splits, next.splits),
+  };
+  const isSame = (Object.keys(data) as (keyof AppData)[]).every((key) => data[key] === old[key]);
+  return isSame ? old : data;
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const db = useSQLiteContext();
   const [data, setData] = useState<AppData | null>(null);
@@ -61,7 +76,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const messageTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   async function reload() {
-    setData(await loadAppData(db));
+    const next = await loadAppData(db);
+    setData((old) => (old ? keepAppData(old, next) : next));
     setVersion((current) => current + 1);
   }
 
@@ -101,8 +117,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   if (!data) return null;
   const theme = themes[data.profile.themeAccent];
   return (
-    <AppContext value={{ ...data, db, theme, today, version, reload, run, message, showMessage }}>
-      {children}
+    <AppContext value={{ ...data, db, theme, today, reload, run, showMessage }}>
+      <ThemeContext value={theme}>
+        <VersionContext value={version}>
+          <MessageContext value={message}>{children}</MessageContext>
+        </VersionContext>
+      </ThemeContext>
     </AppContext>
   );
 }
@@ -114,19 +134,28 @@ export function useApp(): AppStore {
 }
 
 export function useTheme(): Theme {
-  return useApp().theme;
+  const theme = use(ThemeContext);
+  if (!theme) throw new Error('useTheme needs an AppProvider above it.');
+  return theme;
+}
+
+export function useMessage(): string | null {
+  return use(MessageContext);
 }
 
 /**
  * Reads from the database while the screen is in front: again whenever `key`, the date or any
- * saved data changes. The last result stays up while a new one loads.
+ * saved data changes. The last result stays up while a new one loads, and nothing is drawn again
+ * if the new one is the same. The result has to be plain data, so no Map or Set.
  */
 export function useQuery<T>(
   key: string,
   query: (db: SQLiteDatabase, today: string) => Promise<T>,
 ): T | undefined {
-  const { db, version, today } = useApp();
+  const { db, today } = useApp();
   const isFocused = useIsFocused();
+  // Screens behind the current one don't follow along. They read again when they come back.
+  const version = isFocused ? use(VersionContext) : -1;
   const [result, setResult] = useState<T>();
   const read = useEffectEvent(() => query(db, today));
 
@@ -134,7 +163,7 @@ export function useQuery<T>(
     if (!isFocused) return;
     let isCurrent = true;
     read().then((value) => {
-      if (isCurrent) setResult(() => value);
+      if (isCurrent) setResult((old) => (old === undefined ? value : keep(old, value)));
     });
     return () => {
       isCurrent = false;

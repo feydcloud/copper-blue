@@ -1,12 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
+import { StyleSheet, View } from 'react-native';
 
-import { Art } from '@/components/art';
 import { Button } from '@/components/button';
-import { Card, CardHeader, Panel } from '@/components/card';
-import { Chevron } from '@/components/chevron';
+import { Card, CardHeader } from '@/components/card';
 import { Chip, ChipRow } from '@/components/chip';
 import { ExercisePicker } from '@/components/exercise-picker';
 import { Gauge } from '@/components/gauge';
@@ -25,26 +22,20 @@ import {
   getWorkouts,
   stepToDumbbell,
   stepWeight,
-  summarizeSets,
   trainsMuscle,
   updateProfile,
   WEIGHT_STEPS,
   type GhostSet,
 } from '@/db/helpers';
-import { MUSCLES, type Exercise } from '@/db/schema';
-import { duration, easeOut } from '@/motion';
+import type { DraftSet, Exercise, MuscleId } from '@/db/schema';
 import { useApp, useQuery } from '@/state/app-state';
 import { colors, radius, space } from '@/theme';
-import {
-  formatMuscles,
-  formatNumber,
-  formatShortDate,
-  formatTick,
-  formatVolume,
-} from '@/utils/format';
+import { formatNumber, formatShortDate, formatVolume } from '@/utils/format';
+import { useStable } from '@/utils/use-stable';
 
+import { ExerciseCard } from './exercise-card';
+import { MuscleTile } from './muscle-tile';
 import { RestBar } from './rest-bar';
-import { SetRow } from './set-row';
 import { useWorkoutDraft, type SaveStatus } from './use-workout-draft';
 
 const STATUS_TEXT: Record<SaveStatus, string> = {
@@ -55,12 +46,6 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
   editing: 'Editing set • Check it off to log it',
   failed: 'Not saved yet • Trying again',
 };
-
-/** Cards glide when one opens or closes. Browsers would stretch the text, so they don't get it. */
-const REFLOW =
-  Platform.OS === 'web'
-    ? undefined
-    : LinearTransition.duration(duration.slow).easing(easeOut);
 
 const REST_OPTIONS = [
   { value: 0, label: 'Off' },
@@ -93,9 +78,9 @@ export function Log() {
 
   const exerciseIds = draft?.exercises.map((item) => item.exerciseId) ?? [];
   const ghosts = useQuery(`ghosts-${draft?.date}-${exerciseIds.join()}`, async (db) => {
-    const entries: [number, GhostSet[]][] = [];
-    for (const id of exerciseIds) entries.push([id, await getGhostSets(db, id, draft?.date)]);
-    return new Map(entries);
+    const sets: Record<number, GhostSet[]> = {};
+    for (const id of exerciseIds) sets[id] = await getGhostSets(db, id, draft?.date);
+    return sets;
   });
 
   const logged = useQuery(`logged-${draft?.date}-${draft?.title}`, async (db, today) => {
@@ -103,20 +88,11 @@ export function Log() {
     return (await getWorkouts(db, date, date)).find(({ title }) => title === draft?.title);
   });
 
-  if (!isLoaded) return <Screen title="Log Workout">{null}</Screen>;
-
-  const split = splits.find(({ id }) => id === (draft?.splitId ?? profile.activeSplitId));
-  const isRestDay = split?.days.some((day) => day.isRest && day.name === draft?.title) ?? false;
   const byId = new Map(library.map((exercise) => [exercise.id, exercise]));
 
-  const progress = countSets(draft?.exercises ?? []);
-  const muscles = draft ? getMuscleProgress(draft, library) : [];
-  const current = draft?.exercises.findIndex((item) => item.sets.some((set) => !set.locked)) ?? -1;
-  const isOpen = (exerciseId: number, index: number) => openIds[exerciseId] ?? index === current;
   /** Drops the choice made by hand, so a finished exercise closes and the next one opens. */
   const moveOn = (exerciseId: number) =>
     setOpenIds(({ [exerciseId]: finished, ...others }) => others);
-  const areAllOpen = draft?.exercises.every((item, i) => isOpen(item.exerciseId, i)) ?? false;
 
   function getNextWeight(exercise: Exercise, weightKg: number, direction: 1 | -1): number {
     if (stepIndex !== RACK) {
@@ -127,10 +103,60 @@ export function Log() {
     return next === weightKg && direction === -1 && exercise.equipment === 'bodyweight' ? 0 : next;
   }
 
-  function cycleTick(exerciseIndex: number, currentId: string | null) {
-    const current = benchTicks.findIndex((tick) => tick.id === currentId);
-    actions.setBenchTick(exerciseIndex, benchTicks[(current + 1) % benchTicks.length].id);
-  }
+  const exerciseActions = useStable({
+    toggle: (exerciseId: number, isExpanded: boolean) =>
+      setOpenIds((ids) => ({ ...ids, [exerciseId]: !isExpanded })),
+    nextTick: (exerciseIndex: number) => {
+      const current = benchTicks.findIndex(
+        ({ id }) => id === draft?.exercises[exerciseIndex].benchTickId,
+      );
+      actions.setBenchTick(exerciseIndex, benchTicks[(current + 1) % benchTicks.length].id);
+    },
+    logExercise: (exerciseIndex: number) => {
+      const item = draft?.exercises[exerciseIndex];
+      if (item) moveOn(item.exerciseId);
+      actions.completeAll((_, index) => index === exerciseIndex);
+    },
+    toggleMuscle: (muscle: MuscleId | null, isDone: boolean) => {
+      const isMine = (id: number) => trainsMuscle(byId.get(id), muscle);
+      if (isDone) actions.reopenAll(isMine);
+      else actions.completeAll(isMine);
+    },
+    step: (exerciseIndex: number, setIndex: number, direction: 1 | -1) => {
+      const item = draft?.exercises[exerciseIndex];
+      const exercise = item && byId.get(item.exerciseId);
+      if (!exercise) return;
+      const { weightKg } = item.sets[setIndex];
+      actions.updateSet(exerciseIndex, setIndex, {
+        weightKg: getNextWeight(exercise, weightKg, direction),
+      });
+    },
+    beatLast: (exerciseIndex: number, setIndex: number, toBeat: GhostSet | DraftSet) => {
+      const exercise = byId.get(draft?.exercises[exerciseIndex].exerciseId ?? -1);
+      if (!exercise) return;
+      actions.updateSet(exerciseIndex, setIndex, beatLastSet(toBeat, exercise, dumbbellsKg));
+    },
+    completeSet: (exerciseIndex: number, setIndex: number) => {
+      const item = draft?.exercises[exerciseIndex];
+      if (item?.sets.filter((set) => !set.locked).length === 1) moveOn(item.exerciseId);
+      actions.complete(exerciseIndex, setIndex);
+    },
+    addSet: actions.addSet,
+    updateSet: actions.updateSet,
+    copyDown: actions.copyDown,
+    reopen: actions.reopen,
+    deleteSet: actions.deleteSet,
+  });
+
+  if (!isLoaded) return <Screen title="Log Workout">{null}</Screen>;
+
+  const split = splits.find(({ id }) => id === (draft?.splitId ?? profile.activeSplitId));
+  const isRestDay = split?.days.some((day) => day.isRest && day.name === draft?.title) ?? false;
+  const progress = countSets(draft?.exercises ?? []);
+  const muscles = draft ? getMuscleProgress(draft, library) : [];
+  const current = draft?.exercises.findIndex((item) => item.sets.some((set) => !set.locked)) ?? -1;
+  const isOpen = (exerciseId: number, index: number) => openIds[exerciseId] ?? index === current;
+  const areAllOpen = draft?.exercises.every((item, i) => isOpen(item.exerciseId, i)) ?? false;
 
   return (
     <Screen
@@ -279,47 +305,15 @@ export function Log() {
             </Txt>
           </CardHeader>
           <View style={styles.muscles}>
-            {muscles.map(({ muscle, done, total }) => {
-              const label = muscle ? MUSCLES[muscle].label : 'Full Body';
-              const isDone = done === total;
-              const isMine = (id: number) => trainsMuscle(byId.get(id), muscle);
-              return (
-                <View key={label} style={styles.muscleCell}>
-                  <Tap
-                    accessibilityLabel={
-                      isDone
-                        ? `${label}, all sets logged. Tap to undo`
-                        : `Log all ${label} sets, ${total - done} left`
-                    }
-                    onPress={() =>
-                      isDone ? actions.reopenAll(isMine) : actions.completeAll(isMine)
-                    }
-                    style={styles.muscle}
-                  >
-                    <View style={styles.muscleTop}>
-                      <Art />
-                      <Txt variant="titleMd" numberOfLines={1}>
-                        {label}
-                      </Txt>
-                      <Txt variant="labelSm" color={theme.primary.onContainer}>
-                        {done} / {total} sets
-                      </Txt>
-                    </View>
-                    <View style={styles.muscleAction}>
-                      <Icon
-                        name={isDone ? 'check-circle' : 'done-all'}
-                        size={16}
-                        color={isDone ? colors.success : theme.primary.bright}
-                      />
-                      <Txt variant="labelSm" style={styles.grow}>
-                        {isDone ? 'Logged' : `Log ${total - done}`}
-                      </Txt>
-                      {isDone && <Icon name="undo" size={16} color={colors.textMuted} />}
-                    </View>
-                  </Tap>
-                </View>
-              );
-            })}
+            {muscles.map(({ muscle, done, total }) => (
+              <MuscleTile
+                key={muscle ?? 'full-body'}
+                muscle={muscle}
+                done={done}
+                total={total}
+                onToggle={exerciseActions.toggleMuscle}
+              />
+            ))}
           </View>
         </View>
       )}
@@ -363,162 +357,19 @@ export function Log() {
 
       {draft?.exercises.map((item, exerciseIndex) => {
         const exercise = byId.get(item.exerciseId);
-        if (!exercise) return null;
-        const past = ghosts?.get(exercise.id) ?? [];
-        const tickLabel = formatTick(benchTicks, item.benchTickId);
-        const isExpanded = isOpen(item.exerciseId, exerciseIndex);
-        const sets = countSets([item]);
-        const isDone = sets.done === sets.total;
-        const prCount = item.sets.filter(
-          ({ entryId }) => entryId !== null && prs.has(entryId),
-        ).length;
-        const toggle = () => setOpenIds({ ...openIds, [item.exerciseId]: !isExpanded });
         return (
-          <Animated.View key={`${item.exerciseId}-${exerciseIndex}`} layout={REFLOW}>
-            <Card>
-              <View style={styles.exerciseHeader}>
-                <Tap
-                  accessibilityLabel={`${exercise.name}, ${sets.done} of ${sets.total} sets logged`}
-                  accessibilityState={{ expanded: isExpanded }}
-                  onPress={toggle}
-                  style={styles.grow}
-                >
-                  <Txt variant="titleLg">{exercise.name}</Txt>
-                  <Txt variant="labelMd" color={colors.textMuted}>
-                    {formatMuscles(exercise.primaryMuscles)}
-                  </Txt>
-                </Tap>
-                <Tap
-                  accessibilityLabel={`${isExpanded ? 'Hide' : 'Show'} sets of ${exercise.name}`}
-                  onPress={toggle}
-                  style={styles.toggle}
-                >
-                  <Chevron isOpen={isExpanded} size={22} />
-                </Tap>
-              </View>
-
-              <View style={styles.exerciseBar}>
-                <Chip
-                  label={`${sets.done}/${sets.total} sets`}
-                  tone={isDone ? 'success' : 'neutral'}
-                  icon={isDone ? 'check' : undefined}
-                />
-                {prCount > 0 && (
-                  <Chip
-                    icon="emoji-events"
-                    label={prCount === 1 ? 'PR' : `${prCount} PRs`}
-                    tone="secondary"
-                  />
-                )}
-                {tickLabel ? (
-                  <Chip
-                    label={tickLabel}
-                    tone="primary"
-                    accessibilityLabel={`Bench angle, ${tickLabel}. Tap for the next angle`}
-                    onPress={() => cycleTick(exerciseIndex, item.benchTickId)}
-                  />
-                ) : (
-                  exercise.setup && <Chip label={exercise.setup} />
-                )}
-                <View style={styles.grow} />
-                {!isDone && (
-                  <Chip
-                    icon="done-all"
-                    label="Log Sets"
-                    tone="primary"
-                    accessibilityLabel={`Log all sets of ${exercise.name}`}
-                    onPress={() => {
-                      moveOn(item.exerciseId);
-                      actions.completeAll((_, index) => index === exerciseIndex);
-                    }}
-                  />
-                )}
-              </View>
-
-              {!isExpanded && (
-                <Panel>
-                  <Txt variant="labelMd" color={colors.textMuted}>
-                    {summarizeSets(exercise, item.sets, unit)}
-                  </Txt>
-                </Panel>
-              )}
-
-              {isExpanded && (
-                <Animated.View entering={FadeIn.duration(duration.fast)} style={styles.sets}>
-
-                  <View style={styles.columns}>
-                    <Txt variant="labelSm" color={colors.textFaint} style={styles.grow}>
-                      {exercise.equipment === 'dumbbell' ? `Dumbbell (${unit})` : `Added (${unit})`}
-                    </Txt>
-                    <Txt variant="labelSm" color={colors.textFaint} style={styles.repsColumn}>
-                      {exercise.tracking === 'seconds' ? 'Sec' : 'Reps'}
-                    </Txt>
-                    <Txt variant="labelSm" color={colors.textFaint} style={styles.actionsColumn}>
-                      Actions
-                    </Txt>
-                  </View>
-
-                  {item.sets.map((set, setIndex) => {
-                    const ghost = past.at(setIndex);
-                    const toBeat = ghost ?? past.at(-1) ?? (setIndex > 0 ? item.sets[setIndex - 1] : null);
-                    return (
-                      <SetRow
-                        key={setIndex}
-                        number={setIndex + 1}
-                        exercise={exercise}
-                        set={set}
-                        ghost={ghost}
-                        pr={set.entryId === null ? undefined : prs.get(set.entryId)}
-                        onBeatLast={
-                          toBeat &&
-                          (() =>
-                            actions.updateSet(
-                              exerciseIndex,
-                              setIndex,
-                              beatLastSet(toBeat, exercise, dumbbellsKg),
-                            ))
-                        }
-                        onStep={(direction) =>
-                          actions.updateSet(exerciseIndex, setIndex, {
-                            weightKg: getNextWeight(exercise, set.weightKg, direction),
-                          })
-                        }
-                        onChange={(patch) => actions.updateSet(exerciseIndex, setIndex, patch)}
-                        onCopyDown={
-                          !set.locked &&
-                          item.sets.some(
-                            (other, j) =>
-                              j > setIndex &&
-                              !other.locked &&
-                              (other.weightKg !== set.weightKg || other.reps !== set.reps),
-                          )
-                            ? () => actions.copyDown(exerciseIndex, setIndex)
-                            : null
-                        }
-                        onComplete={() => {
-                          if (sets.total - sets.done === 1) moveOn(item.exerciseId);
-                          actions.complete(exerciseIndex, setIndex);
-                        }}
-                        onReopen={() => actions.reopen(exerciseIndex, setIndex)}
-                        onDelete={() => actions.deleteSet(exerciseIndex, setIndex)}
-                      />
-                    );
-                  })}
-
-                  <Tap
-                    accessibilityLabel={`Add set to ${exercise.name}`}
-                    onPress={() => actions.addSet(exerciseIndex)}
-                    style={styles.addSet}
-                  >
-                    <Icon name="add" size={18} color={theme.primary.bright} />
-                    <Txt variant="labelMd" color={theme.primary.bright}>
-                      Add Set
-                    </Txt>
-                  </Tap>
-                </Animated.View>
-              )}
-            </Card>
-          </Animated.View>
+          exercise && (
+            <ExerciseCard
+              key={`${item.exerciseId}-${exerciseIndex}`}
+              item={item}
+              exerciseIndex={exerciseIndex}
+              exercise={exercise}
+              past={ghosts?.[exercise.id]}
+              prs={prs}
+              isExpanded={isOpen(item.exerciseId, exerciseIndex)}
+              actions={exerciseActions}
+            />
+          )
         );
       })}
     </Screen>
@@ -533,49 +384,6 @@ const styles = StyleSheet.create({
   rest: { alignItems: 'center', paddingVertical: space.xl },
   throttle: { gap: space.sm },
   throttleLabel: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  exerciseHeader: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  exerciseBar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
-  toggle: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: colors.outline,
-    backgroundColor: colors.input,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  sets: { gap: space.sm },
-  // Lets the tiles scroll to the edge of the screen.
   // Makes up for the space around each tile, so the grid lines up with the cards.
   muscles: { flexDirection: 'row', flexWrap: 'wrap', margin: -4 },
-  muscleCell: { width: `${100 / 3}%`, padding: 4 },
-  muscle: {
-    overflow: 'hidden',
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.outlineStrong,
-    backgroundColor: colors.input,
-  },
-  muscleTop: { gap: 2, padding: space.md, paddingBottom: 18, overflow: 'hidden' },
-  muscleAction: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: space.md,
-    paddingVertical: 10,
-  },
-  columns: { flexDirection: 'row', gap: space.sm, paddingHorizontal: 11 },
-  repsColumn: { width: 56, textAlign: 'center' },
-  actionsColumn: { width: 84, textAlign: 'center' },
-  addSet: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    minHeight: 46,
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: colors.outlineStrong,
-  },
 });

@@ -4,13 +4,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Txt } from '@/components/text';
 import { duration, easeOut } from '@/motion';
-import { useApp } from '@/state/app-state';
+import { useMessage } from '@/state/app-state';
 import { colors, radius, space } from '@/theme';
 
 /** Shows the app's current message over every screen. */
 export function Toast() {
   const insets = useSafeAreaInsets();
-  const { message } = useApp();
+  const message = useMessage();
   if (!message) return null;
   return (
     <Animated.View

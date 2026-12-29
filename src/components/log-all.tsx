@@ -23,7 +23,8 @@ export function LogAll({ open, onLog, onUndo }: Props) {
         <Button
           kind="primary"
           icon="done-all"
-          label="Log Whole Workout"
+          // The full name doesn't fit beside Undo on a narrow phone.
+          label={onUndo ? 'Log the Rest' : 'Log Whole Workout'}
           onPress={onLog}
           style={styles.main}
         />

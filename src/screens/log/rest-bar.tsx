@@ -62,7 +62,10 @@ export function RestBar({ startedAt, seconds, onClose }: Props) {
       }),
     );
   }, [endsAt, share, total]);
-  const fill = useAnimatedStyle(() => ({ width: `${share.get() * 100}%` }));
+  // A full bar slides out of view. Changing its width would lay the page out on every frame.
+  const fill = useAnimatedStyle(() => ({
+    transform: [{ translateX: `${(share.get() - 1) * 100}%` }],
+  }));
 
   const close = useEffectEvent(onClose);
   useEffect(() => {
@@ -135,5 +138,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.panel,
     overflow: 'hidden',
   },
-  fill: { position: 'absolute', top: 0, bottom: 0, left: 0, borderRadius: radius.full },
+  fill: { ...StyleSheet.absoluteFill, borderRadius: radius.full },
 });

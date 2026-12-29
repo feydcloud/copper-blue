@@ -21,6 +21,7 @@ import type { ActiveDraft, DraftSet, Exercise, PRRecord } from '@/db/schema';
 import { useApp } from '@/state/app-state';
 import { formatBulkLog, formatBulkUndo } from '@/utils/format';
 import { celebrate, thud, warn } from '@/utils/haptics';
+import { keep } from '@/utils/keep';
 
 const AUTOSAVE_MS = 5000;
 
@@ -43,6 +44,12 @@ function patchSet(
         : item,
     ),
   };
+}
+
+/** The old map if nothing in it changed, so the exercise cards aren't drawn again. */
+function keepPRs(old: Map<number, PRRecord>, next: Map<number, PRRecord>) {
+  const before = [...old];
+  return keep(before, [...next]) === before ? old : next;
 }
 
 /**
@@ -104,10 +111,12 @@ export function useWorkoutDraft() {
   }
 
   async function load() {
-    show(await getCurrentDraft(db, today));
+    const next = await getCurrentDraft(db, today);
+    const nextPRs = await getPRsByEntry(db, next?.date ?? today);
+    show(keep(latest.current, next));
     hasEdits.current = false;
     setBulkIds([]);
-    setPRs(await getPRsByEntry(db, latest.current?.date ?? today));
+    setPRs((old) => keepPRs(old, nextPRs));
     setStatus('ready');
     setIsLoaded(true);
   }
@@ -116,9 +125,10 @@ export function useWorkoutDraft() {
   async function unlog(entryIds: number[]) {
     if (entryIds.length === 0) return;
     await reopenSets(db, entryIds, today);
+    const nextPRs = await getPRsByEntry(db, latest.current?.date ?? today);
     edit((newest) => reopenInDraft(newest, entryIds));
     setRestStartedAt(null);
-    setPRs(await getPRsByEntry(db, latest.current?.date ?? today));
+    setPRs((old) => keepPRs(old, nextPRs));
     setStatus('editing');
     await reload();
     showMessage(formatBulkUndo(entryIds.length));
@@ -227,6 +237,10 @@ export function useWorkoutDraft() {
         const set = current?.exercises[exerciseIndex]?.sets[setIndex];
         if (!current || !set || set.locked) return;
         const { entryId, pr } = await completeSet(db, current, exerciseIndex, setIndex);
+        if (pr) celebrate();
+        else thud();
+        // Everything on screen changes at once, instead of once for each answer.
+        const nextPRs = await getPRsByEntry(db, current.date);
         // The logged numbers win over anything typed while the set was being saved.
         edit((newest) =>
           patchSet(newest, exerciseIndex, setIndex, {
@@ -238,9 +252,7 @@ export function useWorkoutDraft() {
         );
         const left = countSets(latest.current?.exercises ?? []);
         setRestStartedAt(left.done < left.total ? Date.now() : null);
-        if (pr) celebrate();
-        else thud();
-        setPRs(await getPRsByEntry(db, current.date));
+        setPRs((old) => keepPRs(old, nextPRs));
         setStatus('locked');
         await reload();
       }),
@@ -252,23 +264,24 @@ export function useWorkoutDraft() {
         if (!current) return;
         const result = await completeSets(db, current, filter);
         if (result.entryIds.length === 0) return;
+        if (result.prs > 0) celebrate();
+        else thud();
+        const nextPRs = await getPRsByEntry(db, current.date);
         const logged = new Set(result.entryIds);
         // As in `complete`, only the sets that were logged change.
         edit((newest) => ({
           ...newest,
-          exercises: newest.exercises.map((item, i) => ({
-            ...item,
-            sets: item.sets.map((set, j) => {
+          exercises: newest.exercises.map((item, i) => {
+            const sets = item.sets.map((set, j) => {
               const saved = result.draft.exercises[i]?.sets[j];
               return saved && saved.entryId !== null && logged.has(saved.entryId) ? saved : set;
-            }),
-          })),
+            });
+            return sets.some((set, j) => set !== item.sets[j]) ? { ...item, sets } : item;
+          }),
         }));
         setBulkIds(result.entryIds);
         setRestStartedAt(null);
-        if (result.prs > 0) celebrate();
-        else thud();
-        setPRs(await getPRsByEntry(db, current.date));
+        setPRs((old) => keepPRs(old, nextPRs));
         setStatus('locked');
         await reload();
         showMessage(formatBulkLog(result));
@@ -294,10 +307,11 @@ export function useWorkoutDraft() {
         const current = latest.current;
         if (!current?.exercises[exerciseIndex]?.sets[setIndex]?.locked) return;
         await reopenSet(db, current, exerciseIndex, setIndex);
+        const nextPRs = await getPRsByEntry(db, current.date);
         edit((newest) =>
           patchSet(newest, exerciseIndex, setIndex, { entryId: null, locked: false }),
         );
-        setPRs(await getPRsByEntry(db, current.date));
+        setPRs((old) => keepPRs(old, nextPRs));
         setStatus('editing');
         await reload();
       }),

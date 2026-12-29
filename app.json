@@ -2,14 +2,14 @@
   "expo": {
     "name": "Copper Blue",
     "slug": "copper-blue",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "copperblue",
     "userInterfaceStyle": "dark",
     "android": {
       "package": "com.copperblue.app",
-      "versionCode": 3,
+      "versionCode": 4,
       "adaptiveIcon": {
         "backgroundColor": "#14121C",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

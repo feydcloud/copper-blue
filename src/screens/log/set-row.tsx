@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 
@@ -13,43 +14,39 @@ import { useApp } from '@/state/app-state';
 import { colors, radius, space } from '@/theme';
 import { formatPR } from '@/utils/format';
 
+import type { ExerciseActions } from './exercise-card';
+
 interface Props {
-  number: number;
+  exerciseIndex: number;
+  setIndex: number;
   exercise: Exercise;
   set: DraftSet;
   /** The same set last time, shown dimmed. */
   ghost: GhostSet | undefined;
+  /** What "Beat Last" goes one better than. */
+  toBeat: GhostSet | DraftSet | undefined;
   pr: PRRecord | undefined;
-  /** Null when there is nothing to beat yet. */
-  onBeatLast: (() => void) | null;
-  /** Null when the sets after this one already match, or there are none left to do. */
-  onCopyDown: (() => void) | null;
-  onStep: (direction: 1 | -1) => void;
-  onChange: (patch: Partial<DraftSet>) => void;
-  onComplete: () => void;
-  onReopen: () => void;
-  onDelete: () => void;
+  /** False when the sets after this one already match, or there are none left to do. */
+  canCopyDown: boolean;
+  actions: ExerciseActions;
 }
 
-export function SetRow({
-  number,
+export const SetRow = memo(function SetRow({
+  exerciseIndex,
+  setIndex,
   exercise,
   set,
   ghost,
+  toBeat,
   pr,
-  onBeatLast,
-  onCopyDown,
-  onStep,
-  onChange,
-  onComplete,
-  onReopen,
-  onDelete,
+  canCopyDown,
+  actions,
 }: Props) {
   const { theme, equipment } = useApp();
   const { unit } = equipment;
   const { primary, secondary } = theme;
   const isTimed = exercise.tracking === 'seconds';
-  const label = `set ${number}`;
+  const label = `set ${setIndex + 1}`;
   const numberColor = set.locked ? colors.text : colors.textMuted;
 
   return (
@@ -57,12 +54,12 @@ export function SetRow({
       style={[
         styles.row,
         set.locked && { backgroundColor: `${primary.container}80` },
-        pr && { borderColor: secondary.base, boxShadow: `0 0 14px ${secondary.base}40` },
+        pr && { borderColor: secondary.base },
       ]}
     >
       <View style={styles.top}>
         <Txt variant="labelSm" color={numberColor}>
-          Set {number}
+          Set {setIndex + 1}
         </Txt>
         {ghost && (
           <Txt variant="labelSm" color={colors.textFaint} style={styles.ghost} numberOfLines={1}>
@@ -77,10 +74,7 @@ export function SetRow({
             entering={ZoomIn.duration(duration.slow)
               .easing(easeOut)
               .withInitialValues({ transform: [{ scale: 0.9 }] })}
-            style={[
-              styles.pr,
-              { backgroundColor: secondary.base, boxShadow: `0 0 16px ${secondary.base}B3` },
-            ]}
+            style={[styles.pr, { backgroundColor: secondary.base }]}
           >
             <Icon name="emoji-events" size={14} color={secondary.on} />
             <Txt variant="labelSm" color={secondary.on}>
@@ -88,18 +82,21 @@ export function SetRow({
             </Txt>
           </Animated.View>
         )}
-        {!set.locked && onBeatLast && (
-          <Tap accessibilityLabel={`Beat last set, ${label}`} hitSlop={10} onPress={onBeatLast}>
+        {!set.locked && toBeat && (
+          <Tap
+            accessibilityLabel={`Beat last set, ${label}`} hitSlop={10}
+            onPress={() => actions.beatLast(exerciseIndex, setIndex, toBeat)}
+          >
             <Txt variant="labelSm" color={primary.bright}>
               Beat Last
             </Txt>
           </Tap>
         )}
-        {onCopyDown && (
+        {canCopyDown && (
           <Tap
             accessibilityLabel={`Copy ${label} to the sets below`}
             hitSlop={10}
-            onPress={onCopyDown}
+            onPress={() => actions.copyDown(exerciseIndex, setIndex)}
             style={styles.copy}
           >
             <Icon name="south" size={13} color={primary.bright} />
@@ -119,7 +116,7 @@ export function SetRow({
             background={colors.card}
             color={colors.text}
             disabled={set.locked}
-            onPress={() => onStep(-1)}
+            onPress={() => actions.step(exerciseIndex, setIndex, -1)}
           />
           <NumberInput
             label={`Weight in ${unit}, ${label}`}
@@ -127,7 +124,9 @@ export function SetRow({
             editable={!set.locked}
             value={fromKg(set.weightKg, unit)}
             onChange={(weight) =>
-              onChange({ weightKg: toKg(Math.min(weight ?? 0, MAX_WEIGHT[unit]), unit) })
+              actions.updateSet(exerciseIndex, setIndex, {
+                weightKg: toKg(Math.min(weight ?? 0, MAX_WEIGHT[unit]), unit),
+              })
             }
             style={[styles.weight, { color: numberColor }]}
           />
@@ -138,14 +137,18 @@ export function SetRow({
             background={colors.card}
             color={primary.bright}
             disabled={set.locked}
-            onPress={() => onStep(1)}
+            onPress={() => actions.step(exerciseIndex, setIndex, 1)}
           />
         </View>
         <NumberInput
           label={`${isTimed ? 'Seconds' : 'Reps'}, ${label}`}
           editable={!set.locked}
           value={set.reps}
-          onChange={(reps) => onChange({ reps: Math.min(Math.round(reps ?? 0), 999) })}
+          onChange={(reps) =>
+            actions.updateSet(exerciseIndex, setIndex, {
+              reps: Math.min(Math.round(reps ?? 0), 999),
+            })
+          }
           style={[styles.reps, set.locked && styles.locked, { color: numberColor }]}
         />
         <View style={styles.actions}>
@@ -158,18 +161,18 @@ export function SetRow({
               >
                 <Icon name="check" color={primary.on} />
               </View>
-              <IconButton icon="edit" label={`Edit ${label}`} onPress={onReopen} />
+              <IconButton icon="edit" label={`Edit ${label}`} onPress={() => actions.reopen(exerciseIndex, setIndex)} />
             </>
           ) : (
             <>
-              <IconButton icon="delete" label={`Delete ${label}`} onPress={onDelete} />
+              <IconButton icon="delete" label={`Delete ${label}`} onPress={() => actions.deleteSet(exerciseIndex, setIndex)} />
               <IconButton
                 icon="check"
                 label={`Complete ${label}`}
                 haptic={false}
                 color={primary.bright}
                 background={primary.container}
-                onPress={onComplete}
+                onPress={() => actions.completeSet(exerciseIndex, setIndex)}
               />
             </>
           )}
@@ -177,7 +180,7 @@ export function SetRow({
       </View>
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   row: {

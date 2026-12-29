@@ -915,7 +915,7 @@ export async function getGhostSets(
   );
 }
 
-type DraftExercise = ActiveDraft['exercises'][number];
+export type DraftExercise = ActiveDraft['exercises'][number];
 
 /**
  * One exercise ready to train: weights and reps from last time where there are any, otherwise
@@ -1078,24 +1078,8 @@ function replaceSet(
   return { ...draft, exercises };
 }
 
-/** Logs one set and looks for a PR. For use inside `write`. */
-async function logSet(
-  db: SQLiteDatabase,
-  draft: ActiveDraft,
-  exerciseIndex: number,
-  setIndex: number,
-  now: number,
-): Promise<{ entryId: number; pr: PRRecord | null }> {
-  const item = draft.exercises[exerciseIndex];
-  const set = item.sets[setIndex];
-  const reps = Math.round(set.reps);
-  if (set.entryId !== null) throw new Error('This set is already logged.');
-  if (!(reps > 0)) {
-    // The set can be out of sight when many are logged at once, so say which one it is.
-    const { name } = await requireExercise(db, item.exerciseId);
-    throw new Error(`${name}, set ${setIndex + 1}: enter at least 1 rep.`);
-  }
-
+/** Finds or adds the workout a draft logs to, and gives back its id. For use inside `write`. */
+async function openWorkout(db: SQLiteDatabase, draft: ActiveDraft, now: number): Promise<number> {
   // Opening the Log tab long before the first set shouldn't count as training time.
   const startedAt = Math.max(draft.startedAt, now - 10 * 60_000);
   // The subquery drops the link if the split was deleted in the meantime.
@@ -1114,14 +1098,36 @@ async function logSet(
     draft.date,
     draft.title,
   );
-  const { benchTicks } = await getEquipment(db);
+  return workout!.id;
+}
+
+/** Logs one set and looks for a PR. For use inside `write`. */
+async function logSet(
+  db: SQLiteDatabase,
+  workoutId: number,
+  benchTicks: BenchTick[],
+  draft: ActiveDraft,
+  exerciseIndex: number,
+  setIndex: number,
+  now: number,
+): Promise<{ entryId: number; pr: PRRecord | null }> {
+  const item = draft.exercises[exerciseIndex];
+  const set = item.sets[setIndex];
+  const reps = Math.round(set.reps);
+  if (set.entryId !== null) throw new Error('This set is already logged.');
+  if (!(reps > 0)) {
+    // The set can be out of sight when many are logged at once, so say which one it is.
+    const { name } = await requireExercise(db, item.exerciseId);
+    throw new Error(`${name}, set ${setIndex + 1}: enter at least 1 rep.`);
+  }
+
   const tickIndex = benchTicks.findIndex((tick) => tick.id === item.benchTickId);
 
   const result = await db.runAsync(
     `INSERT INTO log_entries (workout_log_id, exercise_id, set_number, weight_kg, reps,
        bench_tick, bench_degrees, completed_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    workout!.id,
+    workoutId,
     item.exerciseId,
     setIndex + 1,
     set.weightKg,
@@ -1146,7 +1152,9 @@ export function completeSet(
   now = Date.now(),
 ): Promise<{ entryId: number; pr: PRRecord | null }> {
   return write(db, async () => {
-    const logged = await logSet(db, draft, exerciseIndex, setIndex, now);
+    const { benchTicks } = await getEquipment(db);
+    const workoutId = await openWorkout(db, draft, now);
+    const logged = await logSet(db, workoutId, benchTicks, draft, exerciseIndex, setIndex, now);
     const { entryId } = logged;
     await storeDraft(db, replaceSet(draft, exerciseIndex, setIndex, { entryId, locked: true }));
     return logged;
@@ -1172,11 +1180,26 @@ async function logOpenSets(
 ): Promise<BulkLog> {
   const now = Date.now();
   const result: BulkLog = { draft, entryIds: [], prs: 0 };
+  const isOpen = draft.exercises.some(
+    (item, i) => filter(item.exerciseId, i) && item.sets.some((set) => !set.locked),
+  );
+  if (!isOpen) return result;
+
+  const { benchTicks } = await getEquipment(db);
+  const workoutId = await openWorkout(db, draft, now);
   for (const [exerciseIndex, item] of draft.exercises.entries()) {
     if (!filter(item.exerciseId, exerciseIndex)) continue;
     for (const [setIndex, set] of item.sets.entries()) {
       if (set.locked) continue;
-      const { entryId, pr } = await logSet(db, draft, exerciseIndex, setIndex, now);
+      const { entryId, pr } = await logSet(
+        db,
+        workoutId,
+        benchTicks,
+        draft,
+        exerciseIndex,
+        setIndex,
+        now,
+      );
       result.draft = replaceSet(result.draft, exerciseIndex, setIndex, {
         entryId,
         locked: true,
@@ -1256,14 +1279,14 @@ export function reopenSets(
 export function reopenInDraft(draft: ActiveDraft, entryIds: number[]): ActiveDraft {
   return {
     ...draft,
-    exercises: draft.exercises.map((item) => ({
-      ...item,
-      sets: item.sets.map((set) =>
-        set.entryId !== null && entryIds.includes(set.entryId)
-          ? { ...set, entryId: null, locked: false }
-          : set,
-      ),
-    })),
+    exercises: draft.exercises.map((item) => {
+      const isIn = (set: DraftSet) => set.entryId !== null && entryIds.includes(set.entryId);
+      if (!item.sets.some(isIn)) return item;
+      return {
+        ...item,
+        sets: item.sets.map((set) => (isIn(set) ? { ...set, entryId: null, locked: false } : set)),
+      };
+    }),
   };
 }
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Glow } from '@/components/glow';
@@ -64,6 +64,8 @@ export function Screen({
       <ScrollView
         ref={scroller}
         automaticallyAdjustKeyboardInsets
+        // Browsers would count the scroll that brings a box into view as a drag.
+        keyboardDismissMode={Platform.OS === 'web' ? 'none' : 'on-drag'}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[

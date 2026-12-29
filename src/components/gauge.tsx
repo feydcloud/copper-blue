@@ -1,23 +1,23 @@
 import { useEffect, useId } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
-  useAnimatedProps,
+  interpolateColor,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
+  type SharedValue,
 } from 'react-native-reanimated';
-import Svg, { Defs, Line, LinearGradient, Path, Stop } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { Txt } from '@/components/text';
 import { duration, easeOut } from '@/motion';
 import { useTheme } from '@/state/app-state';
 import { colors, radius } from '@/theme';
 
-const AnimatedPath = Animated.createAnimatedComponent(Path);
-
 const SIZE = 220;
 const CENTER = SIZE / 2;
 const ARC_RADIUS = 100;
+const STROKE = 9;
 const HUB = 76;
 const TICKS = 36;
 /** The dial starts at the lower left and runs clockwise. Degrees, with 0 pointing right. */
@@ -32,7 +32,18 @@ function pointAt(angle: number, distance: number) {
 const FROM = pointAt(START, ARC_RADIUS);
 const TO = pointAt(START + SWEEP, ARC_RADIUS);
 const ARC = `M${FROM.x} ${FROM.y}A${ARC_RADIUS} ${ARC_RADIUS} 0 1 1 ${TO.x} ${TO.y}`;
-const ARC_LENGTH = (SWEEP / 360) * 2 * Math.PI * ARC_RADIUS;
+
+/** One path for a run of tick marks, which is far cheaper to draw than a line for each. */
+function ticksPath(from: number, to: number): string {
+  let path = '';
+  for (let i = from; i < to; i++) {
+    const at = START + (SWEEP * i) / TICKS;
+    const inner = pointAt(at, 53);
+    const outer = pointAt(at, i % 6 === 0 ? 61 : 58);
+    path += `M${inner.x} ${inner.y}L${outer.x} ${outer.y}`;
+  }
+  return path;
+}
 
 interface Props {
   value: number;
@@ -43,11 +54,15 @@ interface Props {
   accessibilityLabel: string;
 }
 
-/** A speedometer dial with the value in the middle. */
+/**
+ * A speedometer dial with the value in the middle. The drawings never change while it moves: the
+ * colored arc is uncovered by turning views, so no frame has to paint it again.
+ */
 export function Gauge({ value, max, marks, caption, accessibilityLabel }: Props) {
   const { primary, art } = useTheme();
-  const gradientId = `gauge${useId().replace(/\W/g, '')}`;
   const share = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
+  const lit = share > 0 ? Math.floor(share * TICKS) + 1 : 0;
+  const ends = [primary.bright, art[1]];
 
   // One value moves the arc and the needle, so they can't drift apart.
   const progress = useSharedValue(0);
@@ -57,54 +72,44 @@ export function Gauge({ value, max, marks, caption, accessibilityLabel }: Props)
   const needle = useAnimatedStyle(() => ({
     transform: [{ rotate: `${START + SWEEP * progress.get()}deg` }],
   }));
-  const arc = useAnimatedProps(() => ({
-    strokeDashoffset: ARC_LENGTH * (1 - progress.get()),
-    // The round end would leave a dot at zero.
-    strokeOpacity: progress.get() > 0.002 ? 1 : 0,
-  }));
+  // The round ends of the arc. They would leave a dot at zero.
+  const startCap = useAnimatedStyle(() => ({ opacity: progress.get() > 0.002 ? 1 : 0 }));
+  const endCap = useAnimatedStyle(() => {
+    const angle = START + SWEEP * progress.get();
+    return {
+      opacity: progress.get() > 0.002 ? 1 : 0,
+      // The arc's gradient runs from left to right.
+      backgroundColor: interpolateColor(Math.cos((angle * Math.PI) / 180), [-1, 1], ends),
+      transform: [{ rotate: `${angle}deg` }, { translateX: ARC_RADIUS }],
+    };
+  });
 
   return (
     <View accessible accessibilityLabel={accessibilityLabel} style={styles.gauge}>
       <Svg width={SIZE} height={SIZE}>
-        <Defs>
-          <LinearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="0" stopColor={primary.bright} />
-            <Stop offset="1" stopColor={art[1]} />
-          </LinearGradient>
-        </Defs>
         <Path
           d={ARC}
           stroke={colors.outlineStrong}
-          strokeWidth={9}
+          strokeWidth={STROKE}
           strokeLinecap="round"
           fill="none"
         />
-        <AnimatedPath
-          animatedProps={arc}
-          d={ARC}
-          stroke={`url(#${gradientId})`}
-          strokeWidth={9}
-          strokeLinecap="round"
-          strokeDasharray={[ARC_LENGTH, ARC_LENGTH * 2]}
-          fill="none"
-        />
-        {Array.from({ length: TICKS + 1 }, (_, i) => {
-          const at = START + (SWEEP * i) / TICKS;
-          const inner = pointAt(at, 53);
-          const outer = pointAt(at, i % 6 === 0 ? 61 : 58);
-          return (
-            <Line
-              key={i}
-              x1={inner.x}
-              y1={inner.y}
-              x2={outer.x}
-              y2={outer.y}
-              stroke={i / TICKS <= share ? primary.base : colors.outlineStrong}
-              strokeWidth={1.5}
-            />
-          );
-        })}
+        <Path d={ticksPath(lit, TICKS + 1)} stroke={colors.outlineStrong} strokeWidth={1.5} />
+        <Path d={ticksPath(0, lit)} stroke={primary.base} strokeWidth={1.5} />
       </Svg>
+      <ArcHalf offset={0} progress={progress} />
+      <ArcHalf offset={180} progress={progress} />
+      <Animated.View
+        style={[
+          styles.cap,
+          {
+            backgroundColor: ends[0],
+            transform: [{ rotate: `${START}deg` }, { translateX: ARC_RADIUS }],
+          },
+          startCap,
+        ]}
+      />
+      <Animated.View style={[styles.cap, endCap]} />
       {marks.map((mark) => {
         const { x, y } = pointAt(START + (SWEEP * mark) / Math.max(max, 1), 78);
         return (
@@ -140,8 +145,65 @@ export function Gauge({ value, max, marks, caption, accessibilityLabel }: Props)
   );
 }
 
+/**
+ * Half a turn of the colored arc, starting `offset` degrees along it. A fixed half circle keeps
+ * the drawing inside its own part, and a second one turns with the needle to uncover it.
+ */
+function ArcHalf({ offset, progress }: { offset: 0 | 180; progress: SharedValue<number> }) {
+  const { primary, art } = useTheme();
+  const gradientId = `gauge${useId().replace(/\W/g, '')}`;
+  const cover = useAnimatedStyle(() => {
+    const angle = SWEEP * progress.get();
+    const own = offset === 0 ? Math.min(angle, 180) : Math.max(angle, 180);
+    return { transform: [{ rotate: `${own - 180 - offset}deg` }] };
+  });
+  // Turns the other way, so the drawing itself stands still.
+  const drawing = useAnimatedStyle(() => {
+    const angle = SWEEP * progress.get();
+    const own = offset === 0 ? Math.min(angle, 180) : Math.max(angle, 180);
+    return { transform: [{ rotate: `${360 - START - own}deg` }] };
+  });
+  return (
+    <View style={[styles.half, { transform: [{ rotate: `${START + offset - 180}deg` }] }]}>
+      <Animated.View style={[styles.half, cover]}>
+        <Animated.View style={[styles.drawing, drawing]}>
+          <Svg width={SIZE} height={SIZE}>
+            <Defs>
+              <LinearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0">
+                <Stop offset="0" stopColor={primary.bright} />
+                <Stop offset="1" stopColor={art[1]} />
+              </LinearGradient>
+            </Defs>
+            <Path d={ARC} stroke={`url(#${gradientId})`} strokeWidth={STROKE} fill="none" />
+          </Svg>
+        </Animated.View>
+      </Animated.View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   gauge: { width: SIZE, height: SIZE - 14, alignSelf: 'center' },
+  // The upper half of the dial, which turns around the middle of the whole dial.
+  half: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: SIZE,
+    height: CENTER,
+    overflow: 'hidden',
+    transformOrigin: [CENTER, CENTER, 0],
+    pointerEvents: 'none',
+  },
+  drawing: { width: SIZE, height: SIZE },
+  cap: {
+    position: 'absolute',
+    left: CENTER - STROKE / 2,
+    top: CENTER - STROKE / 2,
+    width: STROKE,
+    height: STROKE,
+    borderRadius: STROKE / 2,
+  },
   mark: { position: 'absolute', width: 36, height: 18, alignItems: 'center' },
   needle: {
     position: 'absolute',

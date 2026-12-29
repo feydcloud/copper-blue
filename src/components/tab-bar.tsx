@@ -8,7 +8,7 @@ import type { TabId } from '@/db/schema';
 import { useApp, useTheme } from '@/state/app-state';
 import { colors, radius, space } from '@/theme';
 
-export const NAV_HEIGHT = 58;
+export const NAV_HEIGHT = 66;
 export const NAV_MARGIN = 10;
 
 export const TABS: Record<TabId, { label: string; icon: IconName }> = {
@@ -22,12 +22,13 @@ export const TABS: Record<TabId, { label: string; icon: IconName }> = {
 /** The floating pill. Its position and order come from Appearance and Layout in Settings. */
 export function TabBar() {
   const insets = useSafeAreaInsets();
-  const { navPosition, tabOrder } = useApp().profile;
+  const { profile, theme } = useApp();
+  const { navPosition, tabOrder } = profile;
   const place =
     navPosition === 'top' ? { top: insets.top + NAV_MARGIN } : { bottom: insets.bottom + NAV_MARGIN };
   return (
     <View style={[styles.wrapper, place]}>
-      <View accessibilityRole="tablist" style={styles.pill}>
+      <View accessibilityRole="tablist" style={[styles.pill, { backgroundColor: `${theme.glow.lift}F2` }]}>
         {tabOrder.map((id) => (
           <TabTrigger key={id} name={id} asChild>
             <TabButton id={id} />
@@ -48,9 +49,12 @@ function TabButton({ id, isFocused, onPress }: TabTriggerSlotProps & { id: TabId
       accessibilityLabel={label}
       accessibilityState={{ selected: isFocused }}
       onPress={onPress}
-      style={[styles.tab, isFocused && { backgroundColor: primary.base }]}
+      style={[
+        styles.tab,
+        isFocused && { backgroundColor: primary.base, borderColor: primary.bright },
+      ]}
     >
-      <Icon name={icon} size={24} color={isFocused ? primary.on : colors.textMuted} />
+      <Icon name={icon} size={22} color={isFocused ? primary.on : colors.textMuted} />
     </Tap>
   );
 }
@@ -65,16 +69,22 @@ const styles = StyleSheet.create({
   },
   pill: {
     flexDirection: 'row',
-    gap: 4,
-    width: '100%',
-    maxWidth: 340,
+    gap: 6,
     height: NAV_HEIGHT,
-    padding: 6,
+    padding: 5,
+    borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: colors.outlineStrong,
+    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)',
+  },
+  tab: {
+    width: 54,
+    height: 54,
     borderRadius: radius.full,
     borderWidth: 1,
     borderColor: colors.outline,
-    backgroundColor: colors.card,
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)',
+    backgroundColor: colors.input,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  tab: { flex: 1, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
 });

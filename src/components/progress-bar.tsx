@@ -1,11 +1,13 @@
 import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
+import { cssEaseOut, duration } from '@/motion';
 import { useTheme } from '@/state/app-state';
 import { colors, radius } from '@/theme';
 
-/** `percent` from 0 to 100. Runs from the primary to the secondary accent unless `color` is set. */
+/** A thin bar in an outlined track. `percent` runs from 0 to 100. */
 export function ProgressBar({ percent, color }: { percent: number; color?: string }) {
-  const { primary, secondary } = useTheme();
+  const { primary, art } = useTheme();
   const clamped = Math.min(100, Math.max(0, percent));
   return (
     <View
@@ -13,12 +15,16 @@ export function ProgressBar({ percent, color }: { percent: number; color?: strin
       accessibilityValue={{ min: 0, max: 100, now: Math.round(clamped) }}
       style={styles.track}
     >
-      <View
+      <Animated.View
         style={[
           styles.fill,
-          { width: `${clamped}%`, backgroundColor: color ?? primary.base },
+          {
+            width: `${clamped}%`,
+            backgroundColor: color ?? primary.base,
+            transitionTimingFunction: cssEaseOut,
+          },
           !color && {
-            backgroundImage: `linear-gradient(90deg, ${primary.base}, ${secondary.base})`,
+            backgroundImage: `linear-gradient(90deg, ${primary.bright}, ${art[1]})`,
           },
         ]}
       />
@@ -30,8 +36,19 @@ const styles = StyleSheet.create({
   track: {
     height: 8,
     borderRadius: radius.full,
-    backgroundColor: colors.input,
+    borderWidth: 1,
+    borderColor: colors.outlineStrong,
+    backgroundColor: colors.panel,
     overflow: 'hidden',
   },
-  fill: { height: '100%', borderRadius: radius.full },
+  fill: {
+    // Out of the layout flow, so changing the width moves nothing else.
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    borderRadius: radius.full,
+    transitionProperty: 'width',
+    transitionDuration: duration.slow,
+  },
 });

@@ -3,6 +3,7 @@ import Animated, { FadeInUp, FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Txt } from '@/components/text';
+import { duration, easeOut } from '@/motion';
 import { useApp } from '@/state/app-state';
 import { colors, radius, space } from '@/theme';
 
@@ -14,8 +15,8 @@ export function Toast() {
   return (
     <Animated.View
       key={message}
-      entering={FadeInUp.duration(220)}
-      exiting={FadeOutUp.duration(150)}
+      entering={FadeInUp.duration(duration.slow).easing(easeOut)}
+      exiting={FadeOutUp.duration(duration.press).easing(easeOut)}
       accessibilityLiveRegion="polite"
       style={[styles.toast, { top: insets.top + space.sm }]}
     >
@@ -31,7 +32,7 @@ const styles = StyleSheet.create({
     maxWidth: '90%',
     paddingHorizontal: space.lg,
     paddingVertical: space.md,
-    borderRadius: radius.md,
+    borderRadius: radius.full,
     backgroundColor: colors.raised,
     boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)',
     pointerEvents: 'none',

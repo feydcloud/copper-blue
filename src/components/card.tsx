@@ -13,18 +13,31 @@ export function Card({ children, style }: Props) {
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
-/** A darker box inside a card. */
+/** A lighter box inside a card. */
 export function Panel({ children, style }: Props) {
   return <View style={[styles.panel, style]}>{children}</View>;
 }
 
+interface HeaderProps {
+  title: string;
+  subtitle?: string;
+  children?: ReactNode;
+}
+
 /** A card title with something on the right. */
-export function CardHeader({ title, children }: { title: string; children?: ReactNode }) {
+export function CardHeader({ title, subtitle, children }: HeaderProps) {
   return (
     <View style={styles.header}>
-      <Txt variant="titleLg" accessibilityRole="header" style={styles.title}>
-        {title}
-      </Txt>
+      <View style={styles.title}>
+        <Txt variant="titleLg" accessibilityRole="header">
+          {title}
+        </Txt>
+        {subtitle !== undefined && (
+          <Txt variant="labelMd" color={colors.textMuted}>
+            {subtitle}
+          </Txt>
+        )}
+      </View>
       {children}
     </View>
   );
@@ -36,7 +49,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.outline,
-    padding: space.lg,
+    padding: 18,
     gap: space.md,
   },
   panel: {

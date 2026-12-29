@@ -2,27 +2,33 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Body, { type Slug } from 'react-native-body-highlighter';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { Button } from '@/components/button';
 import { Card, CardHeader, Panel } from '@/components/card';
 import { Chip, ChipRow } from '@/components/chip';
-import { ProgressBar } from '@/components/progress-bar';
+import { Gauge } from '@/components/gauge';
 import { Screen } from '@/components/screen';
 import { Segmented } from '@/components/segmented';
+import { StatRow, StatTile } from '@/components/stat-tile';
 import { Txt } from '@/components/text';
 import {
+  completeTodaysSets,
+  countSets,
+  getCurrentDraft,
   getDiagramRegions,
+  getLoggedIds,
   getMusclesForSlug,
   getMuscleStatuses,
+  reopenSets,
+  trainsMuscle,
   updateProfile,
   type MuscleStatus,
 } from '@/db/helpers';
 import { MUSCLES, type MuscleId } from '@/db/schema';
 import { useApp, useQuery } from '@/state/app-state';
 import { colors, radius, space } from '@/theme';
-import { formatMonthDay, formatVolume } from '@/utils/format';
-import { tick } from '@/utils/haptics';
+import { formatBulkLog, formatBulkUndo, formatMonthDay, formatVolume } from '@/utils/format';
+import { celebrate, thud, tick } from '@/utils/haptics';
 
 const SIDES = [
   { value: 'front', label: 'Front' },
@@ -64,7 +70,10 @@ export function Muscle() {
   const { profile, theme, run } = useApp();
   const [side, setSide] = useState<'front' | 'back'>('front');
   const [selected, setSelected] = useState<MuscleId>('chest');
-  const statuses = useQuery('muscles', (db) => getMuscleStatuses(db));
+  const data = useQuery('muscles', async (db, date) => ({
+    statuses: await getMuscleStatuses(db),
+    draft: await getCurrentDraft(db, date),
+  }));
 
   const onThisSide = [
     ...new Set(
@@ -91,7 +100,11 @@ export function Muscle() {
     setSelected(muscles[(muscles.indexOf(selected) + 1) % muscles.length]);
   }
 
-  const regions = getDiagramRegions(statuses ?? [], side);
+  const header = { eyebrow: 'Copper Blue • Anatomy', title: 'Muscle Tracking' };
+  if (!data) return <Screen {...header}>{null}</Screen>;
+  const { statuses, draft } = data;
+
+  const regions = getDiagramRegions(statuses, side);
   const bodyData = ALL_SLUGS.map((slug) => {
     const status = regions.find((region) => region.slug === slug)?.status;
     return {
@@ -110,8 +123,7 @@ export function Muscle() {
 
   return (
     <Screen
-      eyebrow="Copper Blue • Anatomy"
-      title="Muscle Tracking"
+      {...header}
       trailing={
         <Button
           icon="tune"
@@ -154,7 +166,7 @@ export function Muscle() {
         </View>
         <ChipRow>
           {onThisSide.map((muscle) => {
-            const status = statuses?.find((item) => item.muscle === muscle);
+            const status = statuses.find((item) => item.muscle === muscle);
             return (
               <Chip
                 key={muscle}
@@ -171,14 +183,11 @@ export function Muscle() {
         </ChipRow>
       </Card>
 
-      {statuses && (
-        <Animated.View key={selected} entering={FadeInDown.duration(220)}>
-          <MuscleDetail
-            status={statuses.find((status) => status.muscle === selected)!}
-            sharedWith={siblings.filter((muscle) => muscle !== selected)}
-          />
-        </Animated.View>
-      )}
+      <MuscleDetail
+        draft={draft}
+        status={statuses.find((status) => status.muscle === selected)!}
+        sharedWith={siblings.filter((muscle) => muscle !== selected)}
+      />
     </Screen>
   );
 }
@@ -199,53 +208,100 @@ function Legend({ color, label }: { color: string; label: string }) {
   );
 }
 
-function MuscleDetail({ status, sharedWith }: { status: MuscleStatus; sharedWith: MuscleId[] }) {
-  const { equipment, today, theme } = useApp();
+interface MuscleDetailProps {
+  draft: Awaited<ReturnType<typeof getCurrentDraft>>;
+  status: MuscleStatus;
+  sharedWith: MuscleId[];
+}
+
+function MuscleDetail({ draft, status, sharedWith }: MuscleDetailProps) {
+  const { equipment, exercises, today, theme, run, showMessage } = useApp();
   const { unit } = equipment;
+  const isMine = (id: number) =>
+    trainsMuscle(
+      exercises.find((exercise) => exercise.id === id),
+      status.muscle,
+    );
+  const sets = countSets(draft?.exercises.filter((item) => isMine(item.exerciseId)) ?? []);
+  const open = sets.total - sets.done;
   const { recoveryPercent: recovery, recoveryTrend, lastTrained } = status;
   const isReady = recovery >= 70;
   const change = recovery - recoveryTrend[0];
+
+  async function logMuscle() {
+    const result = await run((db) => completeTodaysSets(db, today, isMine));
+    if (!result || result.entryIds.length === 0) return;
+    if (result.prs > 0) celebrate();
+    else thud();
+    showMessage(formatBulkLog(result));
+  }
+
+  async function undoMuscle() {
+    const entryIds = draft ? getLoggedIds(draft, isMine) : [];
+    await run((db) => reopenSets(db, entryIds, today));
+    showMessage(formatBulkUndo(entryIds.length));
+  }
 
   return (
     <Card>
       <CardHeader title={MUSCLES[status.muscle].label}>
         <Chip
-          label={isReady ? `${recovery}% Ready` : `${recovery}% Recovered`}
+          label={isReady ? 'Ready to Train' : 'Still Recovering'}
           tone={isReady ? 'success' : 'secondary'}
         />
       </CardHeader>
+      <Gauge
+        value={recovery}
+        max={100}
+        marks={[0, 25, 50, 75, 100]}
+        caption="% Recovered"
+        accessibilityLabel={`${recovery} percent recovered`}
+      />
+      {open > 0 && (
+        <Button
+          kind="primary"
+          icon="done-all"
+          label={`Log ${open} ${MUSCLES[status.muscle].label} ${open === 1 ? 'Set' : 'Sets'} Today`}
+          onPress={logMuscle}
+        />
+      )}
+      {open === 0 && sets.done > 0 && (
+        <Button
+          icon="undo"
+          label={`Undo ${sets.done} Logged ${sets.done === 1 ? 'Set' : 'Sets'}`}
+          onPress={undoMuscle}
+        />
+      )}
       {sharedWith.length > 0 && (
         <Txt variant="labelSm" color={colors.textFaint}>
           Shares this area of the diagram with{' '}
           {sharedWith.map((muscle) => MUSCLES[muscle].label).join(' and ')}.
         </Txt>
       )}
-      <View style={styles.toggles}>
-        <Panel style={styles.grow}>
-          <Txt variant="labelSm" color={colors.textMuted}>
-            Primary / Secondary
-          </Txt>
-          <Txt variant="labelLg">
-            {formatVolume(status.primaryVolumeKg, unit)} /{' '}
-            {formatVolume(status.secondaryVolumeKg, unit)}
-          </Txt>
-          <Txt variant="labelSm" color={colors.textFaint}>
-            {status.weeklySets} {status.weeklySets === 1 ? 'set' : 'sets'} this week
-          </Txt>
-        </Panel>
-        <Panel style={styles.grow}>
-          <Txt variant="labelSm" color={colors.textMuted}>
-            Last Trained
-          </Txt>
-          <Txt variant="labelLg">
-            {!lastTrained
+      <StatRow>
+        <StatTile
+          icon="fitness-center"
+          label="Primary"
+          value={formatVolume(status.primaryVolumeKg, unit)}
+          note={`+ ${formatVolume(status.secondaryVolumeKg, unit)} secondary`}
+        />
+        <StatTile
+          icon="repeat"
+          label="This Week"
+          value={`${status.weeklySets} ${status.weeklySets === 1 ? 'set' : 'sets'}`}
+        />
+        <StatTile
+          icon="event"
+          label="Last Trained"
+          value={
+            !lastTrained
               ? 'Not yet'
               : lastTrained === today
-                ? `Today • ${formatMonthDay(lastTrained)}`
-                : formatMonthDay(lastTrained)}
-          </Txt>
-        </Panel>
-      </View>
+                ? 'Today'
+                : formatMonthDay(lastTrained)
+          }
+        />
+      </StatRow>
       <Panel>
         <View style={styles.legend}>
           <Txt variant="labelSm" color={colors.textMuted} style={styles.grow}>
@@ -273,7 +329,6 @@ function MuscleDetail({ status, sharedWith }: { status: MuscleStatus; sharedWith
             </View>
           ))}
         </View>
-        <ProgressBar percent={recovery} color={isReady ? colors.success : theme.secondary.base} />
       </Panel>
       <View style={styles.exercises}>
         <Txt variant="labelSm" color={colors.textMuted}>

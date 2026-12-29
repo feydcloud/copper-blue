@@ -8,6 +8,7 @@ import { Tap } from '@/components/tap';
 import { Txt } from '@/components/text';
 import { formatWeight, fromKg, MAX_WEIGHT, toKg, type GhostSet } from '@/db/helpers';
 import type { DraftSet, Exercise, PRRecord } from '@/db/schema';
+import { duration, easeOut } from '@/motion';
 import { useApp } from '@/state/app-state';
 import { colors, radius, space } from '@/theme';
 import { formatPR } from '@/utils/format';
@@ -21,6 +22,8 @@ interface Props {
   pr: PRRecord | undefined;
   /** Null when there is nothing to beat yet. */
   onBeatLast: (() => void) | null;
+  /** Null when the sets after this one already match, or there are none left to do. */
+  onCopyDown: (() => void) | null;
   onStep: (direction: 1 | -1) => void;
   onChange: (patch: Partial<DraftSet>) => void;
   onComplete: () => void;
@@ -35,6 +38,7 @@ export function SetRow({
   ghost,
   pr,
   onBeatLast,
+  onCopyDown,
   onStep,
   onChange,
   onComplete,
@@ -70,7 +74,9 @@ export function SetRow({
         <View style={styles.spacer} />
         {pr && (
           <Animated.View
-            entering={ZoomIn.duration(220)}
+            entering={ZoomIn.duration(duration.slow)
+              .easing(easeOut)
+              .withInitialValues({ transform: [{ scale: 0.9 }] })}
             style={[
               styles.pr,
               { backgroundColor: secondary.base, boxShadow: `0 0 16px ${secondary.base}B3` },
@@ -85,7 +91,20 @@ export function SetRow({
         {!set.locked && onBeatLast && (
           <Tap accessibilityLabel={`Beat last set, ${label}`} hitSlop={10} onPress={onBeatLast}>
             <Txt variant="labelSm" color={primary.bright}>
-              Beat Last Set
+              Beat Last
+            </Txt>
+          </Tap>
+        )}
+        {onCopyDown && (
+          <Tap
+            accessibilityLabel={`Copy ${label} to the sets below`}
+            hitSlop={10}
+            onPress={onCopyDown}
+            style={styles.copy}
+          >
+            <Icon name="south" size={13} color={primary.bright} />
+            <Txt variant="labelSm" color={primary.bright}>
+              Copy Down
             </Txt>
           </Tap>
         )}
@@ -171,6 +190,7 @@ const styles = StyleSheet.create({
   },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 22 },
   ghost: { flexShrink: 1 },
+  copy: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   spacer: { flex: 1 },
   pr: {
     flexDirection: 'row',
@@ -196,7 +216,7 @@ const styles = StyleSheet.create({
   done: {
     width: 40,
     height: 40,
-    borderRadius: radius.sm,
+    borderRadius: radius.full,
     alignItems: 'center',
     justifyContent: 'center',
   },

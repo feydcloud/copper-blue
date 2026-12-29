@@ -3,9 +3,10 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { Chip, ChipRow } from '@/components/chip';
-import { Icon } from '@/components/icon';
+import { Chevron } from '@/components/chevron';
 import { Tap } from '@/components/tap';
 import { Txt } from '@/components/text';
+import { duration } from '@/motion';
 import { useTheme } from '@/state/app-state';
 import { colors, radius, space } from '@/theme';
 
@@ -38,7 +39,7 @@ export function Dropdown({ eyebrow, title, facts, children }: Props) {
             <Txt variant="titleLg">{title}</Txt>
           </View>
           <View style={[styles.chevron, { backgroundColor: primary.container }]}>
-            <Icon name={isOpen ? 'expand-less' : 'expand-more'} color={primary.bright} />
+            <Chevron isOpen={isOpen} color={primary.bright} />
           </View>
         </View>
         <ChipRow>
@@ -48,7 +49,7 @@ export function Dropdown({ eyebrow, title, facts, children }: Props) {
         </ChipRow>
       </Tap>
       {isOpen && (
-        <Animated.View entering={FadeIn.duration(220)} style={styles.section}>
+        <Animated.View entering={FadeIn.duration(duration.fast)} style={styles.section}>
           {children}
         </Animated.View>
       )}

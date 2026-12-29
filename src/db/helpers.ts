@@ -162,6 +162,7 @@ interface ProfileRow {
   primary_targets: string;
   secondary_targets: string;
   tracking_year: number;
+  rest_seconds: number;
   yearly_day_offsets: string;
 }
 
@@ -199,6 +200,7 @@ export async function getProfile(db: SQLiteDatabase): Promise<UserProfile> {
     primaryTargets: JSON.parse(row.primary_targets),
     secondaryTargets: JSON.parse(row.secondary_targets),
     trackingYear: row.tracking_year,
+    restSeconds: row.rest_seconds,
     yearlyDayOffsets: JSON.parse(row.yearly_day_offsets),
   };
 }
@@ -225,6 +227,7 @@ async function applyProfilePatch(db: SQLiteDatabase, patch: ProfilePatch): Promi
     primary_targets: patch.primaryTargets && JSON.stringify(patch.primaryTargets),
     secondary_targets: patch.secondaryTargets && JSON.stringify(patch.secondaryTargets),
     tracking_year: patch.trackingYear,
+    rest_seconds: patch.restSeconds,
   };
   if (patch.categoryOrders) {
     const { categoryOrders } = await getProfile(db);
@@ -986,6 +989,58 @@ export async function createTodaysDraft(
   return { ...draft, exercises };
 }
 
+/** What the Log tab shows right now: the session in progress, or else today's plan. */
+export async function getCurrentDraft(
+  db: SQLiteDatabase,
+  today = toDateString(),
+): Promise<ActiveDraft | null> {
+  const saved = await getActiveDraft(db, today);
+  if (saved) {
+    const { savedAt, ...draft } = saved;
+    return draft;
+  }
+  const session = await getTodaysSession(db, today);
+  return session && createTodaysDraft(db, session);
+}
+
+export interface SetProgress {
+  done: number;
+  total: number;
+}
+
+export function countSets(exercises: DraftExercise[]): SetProgress {
+  const sets = exercises.flatMap((item) => item.sets);
+  return { done: sets.filter((set) => set.locked).length, total: sets.length };
+}
+
+/** Null stands for full body exercises, which have no primary muscles of their own. */
+export function trainsMuscle(exercise: Exercise | undefined, muscle: MuscleId | null): boolean {
+  if (!exercise) return false;
+  return muscle === null
+    ? exercise.primaryMuscles.length === 0
+    : exercise.primaryMuscles.includes(muscle);
+}
+
+/** Set counts for each primary muscle in a draft, in the order they come up. */
+export function getMuscleProgress(
+  draft: ActiveDraft,
+  exercises: Exercise[],
+): (SetProgress & { muscle: MuscleId | null })[] {
+  const byId = new Map(exercises.map((exercise) => [exercise.id, exercise]));
+  const muscles = new Set<MuscleId | null>();
+  for (const { exerciseId } of draft.exercises) {
+    const primary = byId.get(exerciseId)?.primaryMuscles;
+    if (primary?.length === 0) muscles.add(null);
+    primary?.forEach((muscle) => muscles.add(muscle));
+  }
+  return [...muscles].map((muscle) => ({
+    muscle,
+    ...countSets(
+      draft.exercises.filter((item) => trainsMuscle(byId.get(item.exerciseId), muscle)),
+    ),
+  }));
+}
+
 /** "Repeat This Workout": a draft for today with the same sets as a past workout. */
 export async function createDraftFromWorkout(
   db: SQLiteDatabase,
@@ -1023,6 +1078,62 @@ function replaceSet(
   return { ...draft, exercises };
 }
 
+/** Logs one set and looks for a PR. For use inside `write`. */
+async function logSet(
+  db: SQLiteDatabase,
+  draft: ActiveDraft,
+  exerciseIndex: number,
+  setIndex: number,
+  now: number,
+): Promise<{ entryId: number; pr: PRRecord | null }> {
+  const item = draft.exercises[exerciseIndex];
+  const set = item.sets[setIndex];
+  const reps = Math.round(set.reps);
+  if (set.entryId !== null) throw new Error('This set is already logged.');
+  if (!(reps > 0)) {
+    // The set can be out of sight when many are logged at once, so say which one it is.
+    const { name } = await requireExercise(db, item.exerciseId);
+    throw new Error(`${name}, set ${setIndex + 1}: enter at least 1 rep.`);
+  }
+
+  // Opening the Log tab long before the first set shouldn't count as training time.
+  const startedAt = Math.max(draft.startedAt, now - 10 * 60_000);
+  // The subquery drops the link if the split was deleted in the meantime.
+  await db.runAsync(
+    `INSERT INTO workout_logs (date, title, split_id, started_at, ended_at)
+     VALUES (?, ?, (SELECT id FROM splits WHERE id = ?), ?, ?)
+     ON CONFLICT (date, title) DO UPDATE SET ended_at = MAX(ended_at, excluded.ended_at)`,
+    draft.date,
+    draft.title,
+    draft.splitId,
+    startedAt,
+    now,
+  );
+  const workout = await db.getFirstAsync<{ id: number }>(
+    'SELECT id FROM workout_logs WHERE date = ? AND title = ?',
+    draft.date,
+    draft.title,
+  );
+  const { benchTicks } = await getEquipment(db);
+  const tickIndex = benchTicks.findIndex((tick) => tick.id === item.benchTickId);
+
+  const result = await db.runAsync(
+    `INSERT INTO log_entries (workout_log_id, exercise_id, set_number, weight_kg, reps,
+       bench_tick, bench_degrees, completed_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    workout!.id,
+    item.exerciseId,
+    setIndex + 1,
+    set.weightKg,
+    reps,
+    tickIndex === -1 ? null : tickIndex,
+    benchTicks[tickIndex]?.degrees ?? null,
+    now,
+  );
+  const entryId = result.lastInsertRowId;
+  return { entryId, pr: await recordPR(db, entryId) };
+}
+
 /**
  * Checks off one set: logs it, looks for a PR and saves the draft with the set locked, all or
  * nothing. The caller then puts `entryId` and `locked` on the set in its own state.
@@ -1035,50 +1146,68 @@ export function completeSet(
   now = Date.now(),
 ): Promise<{ entryId: number; pr: PRRecord | null }> {
   return write(db, async () => {
-    const item = draft.exercises[exerciseIndex];
-    const set = item.sets[setIndex];
-    const reps = Math.round(set.reps);
-    if (set.entryId !== null) throw new Error('This set is already logged.');
-    if (!(reps > 0)) throw new Error('Enter at least 1 rep.');
-
-    // Opening the Log tab long before the first set shouldn't count as training time.
-    const startedAt = Math.max(draft.startedAt, now - 10 * 60_000);
-    // The subquery drops the link if the split was deleted in the meantime.
-    await db.runAsync(
-      `INSERT INTO workout_logs (date, title, split_id, started_at, ended_at)
-       VALUES (?, ?, (SELECT id FROM splits WHERE id = ?), ?, ?)
-       ON CONFLICT (date, title) DO UPDATE SET ended_at = MAX(ended_at, excluded.ended_at)`,
-      draft.date,
-      draft.title,
-      draft.splitId,
-      startedAt,
-      now,
-    );
-    const workout = await db.getFirstAsync<{ id: number }>(
-      'SELECT id FROM workout_logs WHERE date = ? AND title = ?',
-      draft.date,
-      draft.title,
-    );
-    const { benchTicks } = await getEquipment(db);
-    const tickIndex = benchTicks.findIndex((tick) => tick.id === item.benchTickId);
-
-    const result = await db.runAsync(
-      `INSERT INTO log_entries (workout_log_id, exercise_id, set_number, weight_kg, reps,
-         bench_tick, bench_degrees, completed_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      workout!.id,
-      item.exerciseId,
-      setIndex + 1,
-      set.weightKg,
-      reps,
-      tickIndex === -1 ? null : tickIndex,
-      benchTicks[tickIndex]?.degrees ?? null,
-      now,
-    );
-    const entryId = result.lastInsertRowId;
-    const pr = await recordPR(db, entryId);
+    const logged = await logSet(db, draft, exerciseIndex, setIndex, now);
+    const { entryId } = logged;
     await storeDraft(db, replaceSet(draft, exerciseIndex, setIndex, { entryId, locked: true }));
-    return { entryId, pr };
+    return logged;
+  });
+}
+
+/** Which of a draft's exercises to log at once. */
+export type ExerciseFilter = (exerciseId: number, exerciseIndex: number) => boolean;
+
+export interface BulkLog {
+  /** The draft with the newly logged sets locked. */
+  draft: ActiveDraft;
+  /** The new rows, which `reopenSets` takes to undo this. */
+  entryIds: number[];
+  prs: number;
+}
+
+/** For use inside `write`. */
+async function logOpenSets(
+  db: SQLiteDatabase,
+  draft: ActiveDraft,
+  filter: ExerciseFilter,
+): Promise<BulkLog> {
+  const now = Date.now();
+  const result: BulkLog = { draft, entryIds: [], prs: 0 };
+  for (const [exerciseIndex, item] of draft.exercises.entries()) {
+    if (!filter(item.exerciseId, exerciseIndex)) continue;
+    for (const [setIndex, set] of item.sets.entries()) {
+      if (set.locked) continue;
+      const { entryId, pr } = await logSet(db, draft, exerciseIndex, setIndex, now);
+      result.draft = replaceSet(result.draft, exerciseIndex, setIndex, {
+        entryId,
+        locked: true,
+        reps: Math.round(set.reps),
+      });
+      result.entryIds.push(entryId);
+      if (pr) result.prs++;
+    }
+  }
+  if (result.entryIds.length > 0) await storeDraft(db, result.draft);
+  return result;
+}
+
+/** Checks off every open set of the chosen exercises, all or nothing. */
+export function completeSets(
+  db: SQLiteDatabase,
+  draft: ActiveDraft,
+  filter: ExerciseFilter = () => true,
+): Promise<BulkLog> {
+  return write(db, () => logOpenSets(db, draft, filter));
+}
+
+/** `completeSets` for screens that don't hold the draft themselves, such as Home. */
+export function completeTodaysSets(
+  db: SQLiteDatabase,
+  today = toDateString(),
+  filter: ExerciseFilter = () => true,
+): Promise<BulkLog | null> {
+  return write(db, async () => {
+    const draft = await getCurrentDraft(db, today);
+    return draft && logOpenSets(db, draft, filter);
   });
 }
 
@@ -1093,37 +1222,78 @@ export function reopenSet(
   setIndex: number,
 ): Promise<void> {
   return write(db, async () => {
-    const item = draft.exercises[exerciseIndex];
-    const { entryId } = item.sets[setIndex];
-    const entry =
-      entryId === null
-        ? null
-        : await db.getFirstAsync<{ workoutId: number }>(
-            'SELECT workout_log_id AS workoutId FROM log_entries WHERE id = ?',
-            entryId,
-          );
-    if (entry) {
-      await db.runAsync('DELETE FROM log_entries WHERE id = ?', entryId);
-      const left = await db.getFirstAsync<{ endedAt: number | null }>(
-        'SELECT MAX(completed_at) AS endedAt FROM log_entries WHERE workout_log_id = ?',
-        entry.workoutId,
-      );
-      if (left?.endedAt) {
-        await db.runAsync(
-          'UPDATE workout_logs SET ended_at = ? WHERE id = ?',
-          left.endedAt,
-          entry.workoutId,
-        );
-      } else {
-        await db.runAsync('DELETE FROM workout_logs WHERE id = ?', entry.workoutId);
-      }
-      await rebuildPRs(db, item.exerciseId);
-    }
+    const { entryId } = draft.exercises[exerciseIndex].sets[setIndex];
+    if (entryId !== null) await unlogEntries(db, [entryId]);
     await storeDraft(
       db,
       replaceSet(draft, exerciseIndex, setIndex, { entryId: null, locked: false }),
     );
   });
+}
+
+/** The log rows of the chosen exercises' finished sets, which `reopenSets` takes. */
+export function getLoggedIds(draft: ActiveDraft, filter: ExerciseFilter): number[] {
+  return draft.exercises
+    .filter((item, i) => filter(item.exerciseId, i))
+    .flatMap((item) => item.sets.map(({ entryId }) => entryId))
+    .filter((entryId) => entryId !== null);
+}
+
+/** Undoes `completeSets` and `completeTodaysSets`: the sets go back to being open. */
+export function reopenSets(
+  db: SQLiteDatabase,
+  entryIds: number[],
+  today = toDateString(),
+): Promise<void> {
+  return write(db, async () => {
+    const draft = await getCurrentDraft(db, today);
+    await unlogEntries(db, entryIds);
+    if (draft) await storeDraft(db, reopenInDraft(draft, entryIds));
+  });
+}
+
+/** The draft with these logged sets open again. */
+export function reopenInDraft(draft: ActiveDraft, entryIds: number[]): ActiveDraft {
+  return {
+    ...draft,
+    exercises: draft.exercises.map((item) => ({
+      ...item,
+      sets: item.sets.map((set) =>
+        set.entryId !== null && entryIds.includes(set.entryId)
+          ? { ...set, entryId: null, locked: false }
+          : set,
+      ),
+    })),
+  };
+}
+
+/** Takes sets out of the log, with their workout if it ends up empty. For use inside `write`. */
+async function unlogEntries(db: SQLiteDatabase, entryIds: number[]): Promise<void> {
+  const workoutIds = new Set<number>();
+  const exerciseIds = new Set<number>();
+  for (const entryId of entryIds) {
+    const entry = await db.getFirstAsync<{ workoutId: number; exerciseId: number }>(
+      `SELECT workout_log_id AS workoutId, exercise_id AS exerciseId
+       FROM log_entries WHERE id = ?`,
+      entryId,
+    );
+    if (!entry) continue;
+    await db.runAsync('DELETE FROM log_entries WHERE id = ?', entryId);
+    workoutIds.add(entry.workoutId);
+    exerciseIds.add(entry.exerciseId);
+  }
+  for (const workoutId of workoutIds) {
+    const left = await db.getFirstAsync<{ endedAt: number | null }>(
+      'SELECT MAX(completed_at) AS endedAt FROM log_entries WHERE workout_log_id = ?',
+      workoutId,
+    );
+    if (left?.endedAt) {
+      await db.runAsync('UPDATE workout_logs SET ended_at = ? WHERE id = ?', left.endedAt, workoutId);
+    } else {
+      await db.runAsync('DELETE FROM workout_logs WHERE id = ?', workoutId);
+    }
+  }
+  for (const exerciseId of exerciseIds) await rebuildPRs(db, exerciseId);
 }
 
 /**
@@ -1536,7 +1706,13 @@ export async function getYearlyStats(
 }
 
 export interface WeekSummary {
-  days: { date: string; isWorked: boolean; isRest: boolean; isToday: boolean }[];
+  days: {
+    date: string;
+    isWorked: boolean;
+    isRest: boolean;
+    isToday: boolean;
+    volumeKg: number;
+  }[];
   workedDays: number;
   plannedDays: number;
   volumeKg: number;
@@ -1562,6 +1738,7 @@ export async function getWeekSummary(
       isWorked: worked.has(date),
       isRest: split ? getSplitDay(split, profile.splitAnchorDate, date).isRest : false,
       isToday: date === today,
+      volumeKg: sumSets(sets.filter((set) => set.date === date)).volumeKg,
     };
   });
   return {

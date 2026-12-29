@@ -34,11 +34,14 @@ export function Button({
       color: primary.on,
       box: {
         backgroundColor: primary.base,
-        backgroundImage: `linear-gradient(90deg, ${primary.base}, ${primary.bright})`,
-        boxShadow: `0 6px 16px ${primary.base}33`,
+        backgroundImage: `linear-gradient(90deg, ${primary.bright}, ${primary.base})`,
+        boxShadow: `0 8px 24px ${primary.base}33`,
       },
     },
-    secondary: { color: colors.text, box: { backgroundColor: colors.input } },
+    secondary: {
+      color: colors.text,
+      box: { backgroundColor: colors.panel, borderColor: colors.outlineStrong },
+    },
     danger: { color: colors.onErrorContainer, box: { backgroundColor: colors.errorContainer } },
   }[kind];
   const iconView = icon && <Icon name={icon} size={18} color={looks.color} />;
@@ -95,7 +98,9 @@ export function IconButton({
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 46,
+    minHeight: 50,
+    borderWidth: 1,
+    borderColor: 'transparent',
     paddingHorizontal: space.lg,
     borderRadius: radius.full,
     flexDirection: 'row',
@@ -104,5 +109,11 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   label: { flexShrink: 1 },
-  icon: { borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
+  icon: {
+    borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: colors.outline,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

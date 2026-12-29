@@ -11,9 +11,12 @@ import { Screen } from '@/components/screen';
 import { Txt } from '@/components/text';
 import { VolumeSplitBar } from '@/components/volume-split-bar';
 import {
+  getCalendar,
+  getPeriodRange,
   getPeriodStats,
   getStrengthAnalytics,
   getUpcomingSessions,
+  getWorkouts,
   getYearlyStats,
   type Period,
 } from '@/db/helpers';
@@ -28,19 +31,40 @@ import {
   formatVolume,
 } from '@/utils/format';
 
-import { Consistency } from './consistency';
+import { Consistency, type HistoryView } from './consistency';
 
 const CONFIDENCE = { low: 'Low', medium: 'Medium', high: 'High' } as const;
 
-export function History({ initialDate }: { initialDate?: string }) {
+interface Props {
+  /** The day a link asked for. */
+  openDate?: string;
+  /** Changes on every link, so the same day can be opened twice. */
+  openedAt?: string;
+}
+
+export function History({ openDate, openedAt }: Props) {
   const { profile, equipment, theme, today } = useApp();
-  const [date, setDate] = useState(initialDate ?? today);
+  const [date, setDate] = useState(openDate ?? today);
   const [period, setPeriod] = useState<Period>('month');
+  const [lastOpenedAt, setLastOpenedAt] = useState(openedAt);
+  if (openedAt !== lastOpenedAt) {
+    setLastOpenedAt(openedAt);
+    setDate(openDate ?? today);
+    setPeriod('month');
+  }
   const year = Number(date.slice(0, 4));
 
-  const periodStats = useQuery(`period-${period}-${date}`, (db) =>
-    getPeriodStats(db, period, date),
-  );
+  // Read together, so the old view stays up until every part of the new one is ready.
+  const view = useQuery(`view-${period}-${date}`, async (db): Promise<HistoryView> => {
+    const { from, to } = getPeriodRange(period, date);
+    return {
+      period,
+      date,
+      stats: await getPeriodStats(db, period, date),
+      days: await getCalendar(db, from, to),
+      workouts: period === 'year' ? [] : await getWorkouts(db, date, date),
+    };
+  });
   const data = useQuery(`history-${year}`, async (db) => ({
     yearly: await getYearlyStats(db, year),
     strength: await getStrengthAnalytics(db),
@@ -62,23 +86,23 @@ export function History({ initialDate }: { initialDate?: string }) {
   const trendText = trend == null ? '–' : `${formatSigned(trend, 1)}%`;
 
   const cards: Record<string, ReactNode> = {
-    consistency: (
+    consistency: view && (
       <Consistency
         key="consistency"
         period={period}
         onPeriodChange={setPeriod}
         date={date}
         onDateChange={setDate}
-        stats={periodStats}
+        view={view}
       />
     ),
     summary: (
       <View key="summary" style={styles.row}>
-        <Summary label="Workouts" value={formatNumber(periodStats?.workouts ?? 0)} />
+        <Summary label="Workouts" value={formatNumber(view?.stats.workouts ?? 0)} />
         <Summary label="Streak" value={`${data?.yearly.currentStreak ?? 0}d`} />
         <Summary
           label="Volume"
-          value={formatVolume(periodStats?.volumeKg ?? 0, equipment.unit)}
+          value={formatVolume(view?.stats.volumeKg ?? 0, equipment.unit)}
         />
       </View>
     ),
@@ -168,6 +192,7 @@ export function History({ initialDate }: { initialDate?: string }) {
     <Screen
       eyebrow={`Copper Blue • ${profile.name || 'Athlete'}`}
       title="History & Stats"
+      scrollKey={openedAt}
       trailing={
         <View style={styles.year}>
           <IconButton
@@ -186,7 +211,7 @@ export function History({ initialDate }: { initialDate?: string }) {
         </View>
       }
     >
-      {profile.categoryOrders.history.map((id) => cards[id])}
+      {view && data && profile.categoryOrders.history.map((id) => cards[id])}
     </Screen>
   );
 }

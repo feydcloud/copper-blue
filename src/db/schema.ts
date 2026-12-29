@@ -2,7 +2,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import type { Slug } from 'react-native-body-highlighter';
 
 export const DATABASE_NAME = 'copper-blue.db';
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 3;
 
 // ---------------------------------------------------------------------------
 // Muscles
@@ -43,14 +43,20 @@ export const MUSCLE_IDS = Object.keys(MUSCLES) as MuscleId[];
 export type Unit = 'kg' | 'lbs';
 export type NavPosition = 'bottom' | 'top';
 export type AnatomyModel = 'male' | 'female';
-export type ThemeAccent = 'copper-blue' | 'seafoam-copper' | 'indigo-teal' | 'emerald-amber';
+export type ThemeAccent =
+  | 'violet-glow'
+  | 'copper-blue'
+  | 'seafoam-copper'
+  | 'indigo-teal'
+  | 'emerald-amber';
+export const DEFAULT_THEME: ThemeAccent = 'violet-glow';
 
 export const DEFAULT_TAB_ORDER = ['home', 'log', 'muscle', 'history', 'profile'] as const;
 export type TabId = (typeof DEFAULT_TAB_ORDER)[number];
 
 /** Default card order for each screen whose cards can be rearranged. */
 export const DEFAULT_CATEGORY_ORDERS = {
-  home: ['days-worked', 'today-split', 'stats', 'week-strip'],
+  home: ['today-split', 'week-strip', 'stats', 'days-worked'],
   history: ['consistency', 'summary', 'upcoming', 'analytics', 'ai-export'],
   profile: ['hero', 'statistics', 'ai-export', 'settings'],
 };
@@ -76,6 +82,8 @@ export interface UserProfile {
   primaryTargets: MuscleId[];
   secondaryTargets: MuscleId[];
   trackingYear: number;
+  /** Rest timer between sets. 0 turns it off. */
+  restSeconds: number;
   /** Manual corrections to the yearly day count, keyed by year. Logs are never touched. */
   yearlyDayOffsets: Record<string, number>;
 }
@@ -276,16 +284,31 @@ CREATE TABLE pr_records (
 CREATE INDEX idx_pr_records_exercise ON pr_records(exercise_id);
 `;
 
-/** Creates the tables on first launch. Later schema changes go in as further version steps. */
+/** Creates the tables on first launch, then runs the version steps an older install is missing. */
 export async function migrateDatabase(db: SQLiteDatabase): Promise<void> {
   // Both settings belong to the connection, so they are applied on every launch.
   await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
 
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
-  if ((row?.user_version ?? 0) >= SCHEMA_VERSION) return;
+  const version = row?.user_version ?? 0;
+  if (version >= SCHEMA_VERSION) return;
 
   await db.withTransactionAsync(async () => {
-    await db.execAsync(CREATE_TABLES);
+    if (version < 1) await db.execAsync(CREATE_TABLES);
+    // Version 2 is the violet redesign. Everyone starts on it and can switch back in Appearance.
+    if (version < 2) await db.runAsync('UPDATE user_profile SET theme_accent = ?', DEFAULT_THEME);
+    if (version < 3) {
+      await db.execAsync(
+        'ALTER TABLE user_profile ADD COLUMN rest_seconds INTEGER NOT NULL DEFAULT 90',
+      );
+      // Today's workout moves to the top of Home, unless the cards were rearranged by hand.
+      await db.runAsync(
+        `UPDATE user_profile SET category_orders = json_set(category_orders, '$.home', json(?))
+         WHERE json_extract(category_orders, '$.home') = ?`,
+        JSON.stringify(DEFAULT_CATEGORY_ORDERS.home),
+        JSON.stringify(['days-worked', 'today-split', 'stats', 'week-strip']),
+      );
+    }
     await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);
   });
 }

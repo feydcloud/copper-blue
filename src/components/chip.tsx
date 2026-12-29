@@ -30,7 +30,7 @@ export function Chip({
 }: Props) {
   const { primary, secondary } = useTheme();
   const [background, color] = {
-    neutral: [colors.input, colors.textMuted],
+    neutral: [colors.input, colors.text],
     primary: [primary.container, primary.onContainer],
     secondary: [secondary.container, secondary.onContainer],
     success: [colors.successContainer, colors.onSuccessContainer],
@@ -70,6 +70,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: colors.outline,
   },
   action: { paddingVertical: 8, paddingHorizontal: 12 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

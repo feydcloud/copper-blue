@@ -1,4 +1,4 @@
-import { formatWeight, fromKg, parseDate } from '@/db/helpers';
+import { countSets, formatWeight, fromKg, parseDate, type BulkLog } from '@/db/helpers';
 import { MUSCLES, type BenchTick, type MuscleId, type PRRecord, type Unit } from '@/db/schema';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -70,6 +70,26 @@ export function formatMuscles(muscles: MuscleId[], separator = ' • '): string 
   return muscles.length > 0
     ? muscles.map((muscle) => MUSCLES[muscle].label).join(separator)
     : 'Full Body';
+}
+
+export function formatGreeting(now = new Date()): string {
+  const hour = now.getHours();
+  return hour < 12 ? 'Good Morning' : hour < 18 ? 'Good Afternoon' : 'Good Evening';
+}
+
+/** The message after logging many sets at once. */
+export function formatBulkLog({ draft, entryIds, prs }: BulkLog): string {
+  const { done, total } = countSets(draft.exercises);
+  const sets =
+    done === total
+      ? 'Whole workout logged'
+      : `Logged ${entryIds.length} ${entryIds.length === 1 ? 'set' : 'sets'}`;
+  return prs > 0 ? `${sets} • ${prs} ${prs === 1 ? 'PR' : 'PRs'}` : sets;
+}
+
+/** The message after taking logged sets back. */
+export function formatBulkUndo(count: number): string {
+  return `${count} ${count === 1 ? 'set' : 'sets'} no longer logged`;
 }
 
 /** "Tick 2 • 30°", or null if the tick isn't on the bench any more. */

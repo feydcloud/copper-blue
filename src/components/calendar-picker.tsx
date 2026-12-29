@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { IconButton } from '@/components/button';
+import { Chevron } from '@/components/chevron';
 import { Chip } from '@/components/chip';
 import { Icon } from '@/components/icon';
 import { Panel } from '@/components/card';
@@ -78,7 +79,7 @@ export function CalendarPicker({ label, value, onChange }: Props) {
           {formatFullDate(value)}
         </Txt>
         {value === today && <Chip label="Today" tone="primary" />}
-        <Icon name={isOpen ? 'expand-less' : 'expand-more'} color={colors.textMuted} />
+        <Chevron isOpen={isOpen} color={colors.textMuted} />
       </Tap>
       {isOpen && (
         <Panel>

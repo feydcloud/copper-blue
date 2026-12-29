@@ -9,14 +9,13 @@ import { Tap } from '@/components/tap';
 import { Txt } from '@/components/text';
 import {
   addDays,
-  getCalendar,
   getPeriodRange,
-  getWorkouts,
   type CalendarDay,
   type Period,
   type PeriodStats,
+  type WorkoutDetail,
 } from '@/db/helpers';
-import { useApp, useQuery } from '@/state/app-state';
+import { useApp } from '@/state/app-state';
 import { colors, radius, space, type Theme } from '@/theme';
 import { formatFullDate, formatShortDate, MONTHS } from '@/utils/format';
 
@@ -48,22 +47,35 @@ function cellStyle(day: CalendarDay | undefined, { primary, secondary }: Theme) 
   return { backgroundColor: day?.status === 'before-start' ? 'transparent' : colors.input };
 }
 
+/** Everything the card shows for one day, month or year. */
+export interface HistoryView {
+  period: Period;
+  date: string;
+  stats: PeriodStats;
+  /** Every day of the period. */
+  days: CalendarDay[];
+  /** The workouts of `date`. Left out for a year. */
+  workouts: WorkoutDetail[];
+}
+
 interface Props {
   period: Period;
   onPeriodChange: (period: Period) => void;
   date: string;
   onDateChange: (date: string) => void;
-  stats: PeriodStats | undefined;
+  /** What is on screen. It trails `period` and `date` for a moment, while the next view loads. */
+  view: HistoryView;
 }
 
-export function Consistency({ period, onPeriodChange, date, onDateChange, stats }: Props) {
+export function Consistency({ period, onPeriodChange, date, onDateChange, view }: Props) {
   const { theme } = useApp();
-  const percent = stats?.consistencyPercent ?? null;
+  const percent = view.stats.consistencyPercent;
+  const shown = view.period;
   return (
     <Card>
       <CardHeader title="Consistency">
         <Txt variant="labelMd" color={theme.primary.bright}>
-          {percent === null ? 'Nothing planned yet' : `${percent}% this ${PERIOD_NAMES[period]}`}
+          {percent === null ? 'Nothing planned yet' : `${percent}% this ${PERIOD_NAMES[shown]}`}
         </Txt>
       </CardHeader>
       <Segmented
@@ -72,9 +84,10 @@ export function Consistency({ period, onPeriodChange, date, onDateChange, stats 
         value={period}
         onChange={onPeriodChange}
       />
-      {period === 'year' ? (
+      {shown === 'year' ? (
         <YearPanel
-          year={date.slice(0, 4)}
+          year={view.date.slice(0, 4)}
+          days={view.days}
           onOpenMonth={(month) => {
             onDateChange(month);
             onPeriodChange('month');
@@ -85,26 +98,28 @@ export function Consistency({ period, onPeriodChange, date, onDateChange, stats 
           <View style={styles.header}>
             <IconButton
               icon="chevron-left"
-              label={`Previous ${PERIOD_NAMES[period]}`}
+              label={`Previous ${PERIOD_NAMES[shown]}`}
               onPress={() =>
                 onDateChange(
-                  addDays(period === 'day' ? date : getPeriodRange('month', date).from, -1),
+                  addDays(shown === 'day' ? date : getPeriodRange('month', date).from, -1),
                 )
               }
             />
             <Txt variant="titleMd" style={styles.heading}>
-              {period === 'day' ? formatFullDate(date) : formatMonth(date)}
+              {shown === 'day' ? formatFullDate(view.date) : formatMonth(view.date)}
             </Txt>
             <IconButton
               icon="chevron-right"
-              label={`Next ${PERIOD_NAMES[period]}`}
+              label={`Next ${PERIOD_NAMES[shown]}`}
               onPress={() =>
-                onDateChange(addDays(period === 'day' ? date : getPeriodRange('month', date).to, 1))
+                onDateChange(addDays(shown === 'day' ? date : getPeriodRange('month', date).to, 1))
               }
             />
           </View>
-          {period === 'month' && <MonthGrid date={date} onSelect={onDateChange} />}
-          <DayDetail date={date} />
+          {shown === 'month' && (
+            <MonthGrid days={view.days} selected={date} onSelect={onDateChange} />
+          )}
+          <DayDetail view={view} />
         </>
       )}
       <View style={styles.legend}>
@@ -130,16 +145,20 @@ function LegendItem({ label, color, border }: { label: string; color: string; bo
   );
 }
 
-function MonthGrid({ date, onSelect }: { date: string; onSelect: (date: string) => void }) {
+interface MonthGridProps {
+  days: CalendarDay[];
+  selected: string;
+  onSelect: (date: string) => void;
+}
+
+function MonthGrid({ days, selected, onSelect }: MonthGridProps) {
   const { theme, today } = useApp();
-  const { from, to } = getPeriodRange('month', date);
-  const days = useQuery(`calendar-${from}`, (db) => getCalendar(db, from, to));
-  const byDate = new Map(days?.map((day) => [day.date, day]));
+  const byDate = new Map(days.map((day) => [day.date, day]));
   return (
     <View>
       <WeekdayHeader />
       <View style={styles.grid}>
-        {getMonthCells(date).map((cell, i) => {
+        {getMonthCells(days[0].date).map((cell, i) => {
           if (!cell) return <View key={i} style={styles.cell} />;
           const day = byDate.get(cell);
           const textColor =
@@ -154,13 +173,13 @@ function MonthGrid({ date, onSelect }: { date: string; onSelect: (date: string) 
                 accessibilityLabel={`${formatShortDate(cell)}, ${day ? STATUS_LABELS[day.status] : ''}${
                   day && day.prs > 0 ? ', PR' : ''
                 }`}
-                accessibilityState={{ selected: cell === date }}
+                accessibilityState={{ selected: cell === selected }}
                 hitSlop={2}
                 onPress={() => onSelect(cell)}
                 style={[
                   styles.day,
                   cellStyle(day, theme),
-                  cell === date && { borderColor: colors.text },
+                  cell === selected && { borderColor: colors.text },
                 ]}
               >
                 <Txt
@@ -178,28 +197,22 @@ function MonthGrid({ date, onSelect }: { date: string; onSelect: (date: string) 
   );
 }
 
-function DayDetail({ date }: { date: string }) {
-  const data = useQuery(`day-${date}`, async (db) => ({
-    date,
-    workouts: await getWorkouts(db, date, date),
-    day: (await getCalendar(db, date, date))[0],
-  }));
-  // The old day stays in `data` until the new one has loaded.
-  if (data?.date !== date) return null;
-  if (data.workouts.length > 0) {
-    return data.workouts.map((workout) => <WorkoutCard key={workout.id} workout={workout} />);
+function DayDetail({ view: { date, days, workouts } }: { view: HistoryView }) {
+  if (workouts.length > 0) {
+    return workouts.map((workout) => <WorkoutCard key={workout.id} workout={workout} />);
   }
+  const status = days.find((day) => day.date === date)!.status;
   return (
     <Panel style={styles.header}>
       <View style={styles.grow}>
         <Txt variant="labelSm" color={colors.textMuted}>
           {formatShortDate(date)}
         </Txt>
-        <Txt variant="titleMd">{STATUS_LABELS[data.day.status]}</Txt>
+        <Txt variant="titleMd">{STATUS_LABELS[status]}</Txt>
       </View>
       <Chip
-        label={data.day.status === 'upcoming' ? 'Upcoming' : 'No sets'}
-        tone={data.day.status === 'upcoming' ? 'primary' : 'neutral'}
+        label={status === 'upcoming' ? 'Upcoming' : 'No sets'}
+        tone={status === 'upcoming' ? 'primary' : 'neutral'}
       />
     </Panel>
   );
@@ -207,14 +220,15 @@ function DayDetail({ date }: { date: string }) {
 
 function YearPanel({
   year,
+  days,
   onOpenMonth,
 }: {
   year: string;
+  days: CalendarDay[];
   onOpenMonth: (date: string) => void;
 }) {
   const { theme } = useApp();
-  const days = useQuery(`year-${year}`, (db) => getCalendar(db, `${year}-01-01`, `${year}-12-31`));
-  const sessions = days?.reduce((sum, day) => sum + day.workouts, 0) ?? 0;
+  const sessions = days.reduce((sum, day) => sum + day.workouts, 0);
   return (
     <>
       <Txt variant="labelSm" color={colors.textMuted}>
@@ -223,7 +237,7 @@ function YearPanel({
       <View style={styles.months}>
         {MONTHS.map((name, i) => {
           const month = `${year}-${String(i + 1).padStart(2, '0')}`;
-          const own = days?.filter((day) => day.date.startsWith(month)) ?? [];
+          const own = days.filter((day) => day.date.startsWith(month));
           const count = own.reduce((sum, day) => sum + day.workouts, 0);
           return (
             <Tap

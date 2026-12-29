@@ -1,145 +1,275 @@
-import { Link, router } from 'expo-router';
-import type { ReactNode } from 'react';
+import { router } from 'expo-router';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
-import { Button } from '@/components/button';
+import { ArtCard } from '@/components/art';
+import { Button, IconButton } from '@/components/button';
 import { Card, CardHeader } from '@/components/card';
 import { Chip, ChipRow } from '@/components/chip';
+import { Icon, type IconName } from '@/components/icon';
+import { LogAll } from '@/components/log-all';
 import { ProgressBar } from '@/components/progress-bar';
 import { Screen } from '@/components/screen';
+import { Segmented } from '@/components/segmented';
+import { Sparkline } from '@/components/sparkline';
+import { StatRow, StatTile } from '@/components/stat-tile';
 import { Tap } from '@/components/tap';
 import { Txt } from '@/components/text';
 import {
+  addDays,
+  completeTodaysSets,
+  countSets,
   formatWeight,
+  getCurrentDraft,
   getRecentPRs,
   getTodaysSession,
+  getUpcomingSessions,
   getWeekSummary,
   getYearlyStats,
+  reopenSets,
+  type ScheduledSession,
 } from '@/db/helpers';
 import { MUSCLES } from '@/db/schema';
+import { duration } from '@/motion';
 import { useApp, useQuery } from '@/state/app-state';
 import { colors, radius, space } from '@/theme';
 import {
+  formatBulkLog,
+  formatGreeting,
   formatLongDate,
+  formatMonthDay,
   formatMuscles,
   formatNumber,
+  formatShortDate,
   formatSigned,
   formatVolume,
   WEEKDAY_INITIALS,
 } from '@/utils/format';
+import { celebrate, thud } from '@/utils/haptics';
+
+const PLAN_DAYS = [
+  { value: 'today', label: 'Today', weight: 2 },
+  { value: 'tomorrow', label: 'Tomorrow' },
+] as const;
 
 export function Home() {
-  const { profile, equipment, theme, today } = useApp();
+  const { profile, equipment, theme, today, run, showMessage } = useApp();
+  /** The sets logged by the last "Log Whole Workout", so it can be undone. */
+  const [bulkIds, setBulkIds] = useState<number[]>([]);
+  const [planDay, setPlanDay] = useState<'today' | 'tomorrow'>('today');
   const year = Number(today.slice(0, 4));
   const data = useQuery('home', async (db, date) => ({
     stats: await getYearlyStats(db, Number(date.slice(0, 4)), date),
     session: await getTodaysSession(db, date),
+    tomorrow: await getTodaysSession(db, addDays(date, 1)),
+    draft: await getCurrentDraft(db, date),
     week: await getWeekSummary(db, date),
     recentPR: (await getRecentPRs(db, 1)).at(0),
+    next: (await getUpcomingSessions(db, 2, date)).find(({ daysUntil }) => daysUntil > 0),
+    greeting: formatGreeting(),
   }));
-  if (!data) return <Screen eyebrow={formatLongDate(today)} title={profile.name || 'Athlete'}>{null}</Screen>;
-  const { stats, session, week, recentPR } = data;
+  const name = profile.name || 'Athlete';
+  if (!data) {
+    return (
+      <Screen eyebrow={formatLongDate(today)} title={name}>
+        {null}
+      </Screen>
+    );
+  }
+  const { stats, session, tomorrow, draft, week, recentPR, next, greeting } = data;
+  const sets = countSets(draft?.exercises ?? []);
+  const canUndo =
+    draft?.exercises.some((item) =>
+      item.sets.some((set) => set.entryId !== null && bulkIds.includes(set.entryId)),
+    ) ?? false;
   const hasTargets = profile.primaryTargets.length + profile.secondaryTargets.length > 0;
+
+  async function logAll() {
+    const result = await run((db) => completeTodaysSets(db, today));
+    if (!result || result.entryIds.length === 0) return;
+    setBulkIds(result.entryIds);
+    if (result.prs > 0) celebrate();
+    else thud();
+    showMessage(formatBulkLog(result));
+  }
+
+  async function undoAll() {
+    await run((db) => reopenSets(db, bulkIds, today));
+    setBulkIds([]);
+  }
 
   const cards: Record<string, ReactNode> = {
     'days-worked': (
       <Card key="days-worked">
+        <Txt variant="titleMd">Days Worked Out</Txt>
+        <ProgressBar percent={stats.percentOfYear} />
         <View style={styles.between}>
           <Txt variant="labelMd" color={colors.textMuted} style={styles.grow}>
-            Days Worked Out ({year})
+            {stats.percentOfYear.toFixed(1)}% of {year}
           </Txt>
           <View style={styles.baseline}>
-            <Txt variant="statMd">{stats.daysWorked}</Txt>
-            <Txt variant="labelSm" color={colors.textMuted}>
+            <Txt variant="titleLg">{stats.daysWorked}</Txt>
+            <Txt variant="labelMd" color={colors.textMuted}>
               / {stats.daysInYear} days
             </Txt>
           </View>
         </View>
-        <ProgressBar percent={stats.percentOfYear} />
       </Card>
     ),
 
     'today-split': (
-      <Card key="today-split">
-        <View style={styles.between}>
-          <View style={styles.grow}>
-            <Txt variant="labelSm" color={colors.textMuted}>
-              Today’s Scheduled Split
-            </Txt>
-            <Txt variant="headlineMd">{session?.day.name ?? 'No Split Selected'}</Txt>
-            {session && !session.day.isRest && (
-              <Txt variant="labelMd" color={colors.textMuted}>
-                {formatMuscles(session.primaryMuscles)}
-              </Txt>
+      <View key="today-split" style={styles.section}>
+        <ArtCard>
+          <Segmented
+            label="Which day to show"
+            options={PLAN_DAYS}
+            value={planDay}
+            onChange={setPlanDay}
+          />
+          <Animated.View
+            key={planDay}
+            entering={FadeIn.duration(duration.fast)}
+            style={styles.plan}
+          >
+            {planDay === 'tomorrow' ? (
+              <TomorrowPlan session={tomorrow} next={next} />
+            ) : (
+              <>
+                <View>
+                  <Txt variant="labelMd" color={theme.primary.onContainer}>
+                    {session?.split.name ?? 'Today'}
+                  </Txt>
+                  <Txt variant="headlineLg">{session?.day.name ?? 'No Split Selected'}</Txt>
+                </View>
+                {draft && sets.total > 0 && (
+                  <>
+                    <View style={styles.divider} />
+                    <View style={styles.between}>
+                      <View style={styles.badge}>
+                        <Icon name="fitness-center" />
+                      </View>
+                      <View style={styles.grow}>
+                        <Txt variant="titleMd">{draft.exercises.length} exercises</Txt>
+                        {session && (
+                          <Txt variant="labelSm" color={theme.primary.onContainer} numberOfLines={2}>
+                            {formatMuscles(session.primaryMuscles, ', ')}
+                          </Txt>
+                        )}
+                      </View>
+                      <Txt variant="titleLg">
+                        {sets.done} / {sets.total} sets
+                      </Txt>
+                    </View>
+                    <ProgressBar
+                      percent={(sets.done / sets.total) * 100}
+                      color={theme.primary.onContainer}
+                    />
+                    {/* "Repeat This Workout" can put a different workout on the Log tab. */}
+                    {draft.title !== session?.day.name && (
+                      <Txt variant="labelSm" color={theme.primary.onContainer}>
+                        On the Log tab now: {draft.title}
+                      </Txt>
+                    )}
+                    <LogAll
+                      open={sets.total - sets.done}
+                      onLog={logAll}
+                      onUndo={canUndo ? undoAll : undefined}
+                    />
+                  </>
+                )}
+                <Button
+                  icon="arrow-forward"
+                  iconLast
+                  label={sets.total > 0 ? 'View Sets' : 'Open Log'}
+                  onPress={() => router.navigate('/log')}
+                />
+              </>
             )}
-          </View>
-          <View style={styles.badges}>
-            {session && <Chip label={session.split.name} tone="primary" />}
-            <Link href={{ pathname: '/settings/[panel]', params: { panel: 'split' } }} asChild>
-              <Tap accessibilityRole="link" accessibilityLabel="Edit split" hitSlop={10}>
-                <Txt variant="labelMd" color={theme.primary.bright}>
-                  Edit
-                </Txt>
-              </Tap>
-            </Link>
-          </View>
-        </View>
-        <Txt variant="labelSm" color={colors.textMuted}>
-          Target Muscles
-        </Txt>
-        <ChipRow>
-          {profile.primaryTargets.map((muscle) => (
-            <Chip key={muscle} label={MUSCLES[muscle].label} tone="primary" />
-          ))}
-          {profile.secondaryTargets.map((muscle) => (
-            <Chip key={muscle} label={MUSCLES[muscle].label} tone="secondary" />
-          ))}
-          {!hasTargets && <Chip label="No targets selected" />}
-        </ChipRow>
-        <View style={styles.actions}>
-          <Button
-            kind="primary"
-            icon="add"
-            label="Log Workout"
-            onPress={() => router.navigate('/log')}
-            style={styles.action}
-          />
-          <Button
+          </Animated.View>
+        </ArtCard>
+
+        <View style={styles.shortcuts}>
+          <Shortcut
             icon="tune"
-            label="Adjust Workout"
+            label="Adjust"
+            hint="Adjust today’s workout"
             onPress={() => router.navigate({ pathname: '/log', params: { adjust: Date.now() } })}
-            style={styles.action}
+          />
+          <Shortcut icon="calendar-view-week" label="Split" hint="Edit split" panel="split" />
+          <Shortcut icon="gps-fixed" label="Targets" hint="Edit targets" panel="targets" />
+          <Shortcut
+            icon="fitness-center"
+            label="Dumbbells"
+            hint="Edit dumbbells"
+            panel="dumbbells"
           />
         </View>
-      </Card>
+
+        <View style={styles.targets}>
+          <Txt variant="titleLg">Target Muscles</Txt>
+          <ChipRow>
+            {profile.primaryTargets.map((muscle) => (
+              <Chip key={muscle} label={MUSCLES[muscle].label} tone="primary" />
+            ))}
+            {profile.secondaryTargets.map((muscle) => (
+              <Chip key={muscle} label={MUSCLES[muscle].label} tone="secondary" />
+            ))}
+            {!hasTargets && <Chip label="No targets selected" />}
+          </ChipRow>
+        </View>
+      </View>
     ),
 
     stats: (
       <View key="stats" style={styles.section}>
-        <CardHeader title="Statistics Overview" />
-        <View style={styles.grid}>
-          <Stat
-            label="Workouts This Year"
-            value={formatNumber(stats.workouts)}
+        <Card>
+          <CardHeader
+            title="This Week"
+            subtitle={`${formatMonthDay(week.days[0].date)} – ${formatMonthDay(week.days[6].date)}`}
+          >
+            <IconButton
+              icon="insights"
+              label="Open History & Stats"
+              size={44}
+              color={colors.text}
+              onPress={() => router.navigate('/history')}
+            />
+          </CardHeader>
+          <View style={styles.volume}>
+            <View style={styles.grow}>
+              <Txt variant="statLg" numberOfLines={1} adjustsFontSizeToFit>
+                {formatVolume(week.volumeKg, equipment.unit)}
+              </Txt>
+              <Txt variant="labelMd" color={colors.textMuted}>
+                {week.volumeChangePercent === null
+                  ? 'Volume lifted'
+                  : `${formatSigned(week.volumeChangePercent, 1)}% vs last week`}
+              </Txt>
+            </View>
+            <Sparkline
+              values={week.days.map((day) => day.volumeKg)}
+              markIndex={week.days.findIndex((day) => day.isToday)}
+              label="Volume for each day this week"
+            />
+          </View>
+        </Card>
+        <StatRow>
+          <StatTile
+            icon="event-available"
+            label={`In ${year}`}
+            value={`${formatNumber(stats.workouts)} ${stats.workouts === 1 ? 'workout' : 'workouts'}`}
             note={`${formatSigned(stats.workoutsVsLastYear)} vs last yr`}
           />
-          <Stat
-            label="Current & Best Streak"
+          <StatTile
+            icon="local-fire-department"
+            label="Streak"
             value={`${stats.currentStreak}d`}
             note={`Longest: ${stats.bestStreak}d`}
           />
-          <Stat
-            label="Weekly Volume"
-            value={formatVolume(week.volumeKg, equipment.unit)}
-            note={
-              week.volumeChangePercent === null
-                ? 'No volume last week'
-                : `${formatSigned(week.volumeChangePercent, 1)}% vs last week`
-            }
-          />
-          <Stat
-            label="Recent PR"
-            badge={recentPR && <Chip label="PR" tone="secondary" />}
+          <StatTile
+            icon="emoji-events"
+            label="Last PR"
             value={
               !recentPR
                 ? '–'
@@ -149,13 +279,13 @@ export function Home() {
             }
             note={
               !recentPR
-                ? 'Beat a past set to earn one'
+                ? 'Beat a past set'
                 : recentPR.weightKg > 0
                   ? `${recentPR.exercise.name} × ${recentPR.reps}`
                   : recentPR.exercise.name
             }
           />
-        </View>
+        </StatRow>
       </View>
     ),
 
@@ -182,7 +312,10 @@ export function Home() {
               style={[
                 styles.day,
                 day.isToday && { borderColor: theme.secondary.base },
-                day.isWorked && { backgroundColor: theme.primary.base },
+                day.isWorked && {
+                  backgroundColor: theme.primary.base,
+                  backgroundImage: `linear-gradient(180deg, ${theme.primary.bright}, ${theme.primary.base})`,
+                },
               ]}
             >
               <Txt variant="labelSm" color={day.isWorked ? theme.primary.on : colors.textMuted}>
@@ -200,8 +333,25 @@ export function Home() {
 
   return (
     <Screen
-      eyebrow={formatLongDate(today)}
-      title={profile.name || 'Athlete'}
+      eyebrow={`${greeting} • ${formatShortDate(today)}`}
+      title={name}
+      leading={
+        <Tap
+          accessibilityLabel="Open profile"
+          onPress={() => router.navigate('/profile')}
+          style={[
+            styles.avatar,
+            {
+              backgroundColor: theme.primary.base,
+              backgroundImage: `linear-gradient(135deg, ${theme.secondary.base}, ${theme.primary.base})`,
+            },
+          ]}
+        >
+          <Txt variant="headlineMd" color={theme.primary.on}>
+            {name[0].toUpperCase()}
+          </Txt>
+        </Tap>
+      }
       trailing={
         <Chip
           icon="local-fire-department"
@@ -215,49 +365,152 @@ export function Home() {
   );
 }
 
-interface StatProps {
-  label: string;
-  value: string;
-  note: string;
-  badge?: ReactNode;
+interface TomorrowPlanProps {
+  /** Null if no split is selected. */
+  session: ScheduledSession | null;
+  /** The next training day after today, for when tomorrow is a rest day. */
+  next: ScheduledSession | undefined;
 }
 
-function Stat({ label, value, note, badge }: StatProps) {
-  return (
-    <Card style={styles.stat}>
-      <View style={styles.between}>
-        <Txt variant="labelSm" color={colors.textMuted} style={styles.grow}>
-          {label}
+/** What the split has planned for tomorrow. Only for reading: nothing can be logged early. */
+function TomorrowPlan({ session, next }: TomorrowPlanProps) {
+  const { exercises, theme } = useApp();
+  const color = theme.primary.onContainer;
+  if (!session) {
+    return (
+      <View>
+        <Txt variant="headlineLg">No Split Selected</Txt>
+        <Txt variant="labelMd" color={color}>
+          Choose a workout split to see what comes next.
         </Txt>
-        {badge}
       </View>
-      <Txt variant="statMd" numberOfLines={1} adjustsFontSizeToFit>
-        {value}
-      </Txt>
-      <Txt variant="labelSm" color={colors.textMuted} numberOfLines={2}>
-        {note}
-      </Txt>
-    </Card>
+    );
+  }
+
+  const { day, date } = session;
+  const sets = day.exercises.reduce((sum, item) => sum + item.sets, 0);
+  return (
+    <>
+      <View>
+        <Txt variant="labelMd" color={color}>
+          {formatLongDate(date)}
+        </Txt>
+        <Txt variant="headlineLg">{day.name}</Txt>
+        {!day.isRest && (
+          <Txt variant="labelMd" color={color}>
+            {formatMuscles(session.primaryMuscles, ', ')}
+          </Txt>
+        )}
+      </View>
+      <View style={styles.divider} />
+      {day.isRest ? (
+        <View style={styles.between}>
+          <View style={styles.badge}>
+            <Icon name="self-improvement" />
+          </View>
+          <View style={styles.grow}>
+            <Txt variant="titleMd">No workout planned</Txt>
+            {next && (
+              <Txt variant="labelSm" color={color}>
+                Next: {next.day.name}, {formatShortDate(next.date)}
+              </Txt>
+            )}
+          </View>
+        </View>
+      ) : (
+        <>
+          <View style={styles.between}>
+            <Txt variant="titleMd" style={styles.grow}>
+              {day.exercises.length} {day.exercises.length === 1 ? 'exercise' : 'exercises'}
+            </Txt>
+            <Txt variant="titleMd">
+              {sets} {sets === 1 ? 'set' : 'sets'}
+            </Txt>
+          </View>
+          {day.exercises.map((item, i) => {
+            const exercise = exercises.find(({ id }) => id === item.exerciseId);
+            return (
+              <View key={i} style={styles.between}>
+                <Txt variant="labelMd" style={styles.grow}>
+                  {exercise?.name}
+                </Txt>
+                <Txt variant="labelMd" color={color}>
+                  {item.sets} × {item.reps}
+                  {exercise?.tracking === 'seconds' ? ' sec' : ''}
+                </Txt>
+              </View>
+            );
+          })}
+        </>
+      )}
+    </>
+  );
+}
+
+interface ShortcutProps {
+  icon: IconName;
+  label: string;
+  /** What it does, for screen readers. */
+  hint: string;
+  /** The settings page to open, unless `onPress` is given. */
+  panel?: string;
+  onPress?: () => void;
+}
+
+function Shortcut({ icon, label, hint, panel = '', onPress }: ShortcutProps) {
+  const { primary } = useApp().theme;
+  return (
+    <Tap
+      accessibilityLabel={hint}
+      onPress={
+        onPress ?? (() => router.push({ pathname: '/settings/[panel]', params: { panel } }))
+      }
+      style={styles.shortcut}
+    >
+      <View style={[styles.badge, styles.shortcutIcon]}>
+        <Icon name={icon} size={22} color={primary.bright} />
+      </View>
+      <Txt variant="labelMd">{label}</Txt>
+    </Tap>
   );
 }
 
 const styles = StyleSheet.create({
   grow: { flex: 1 },
-  section: { gap: space.md },
-  between: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
-  baseline: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
-  badges: { alignItems: 'flex-end', gap: space.sm, maxWidth: '45%' },
-  action: { flex: 1, paddingHorizontal: space.sm },
-  actions: { flexDirection: 'row', gap: space.sm },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
-  stat: { flexGrow: 1, flexBasis: '45%', gap: 4, padding: space.md },
+  avatar: {
+    width: 52,
+    height: 52,
+    borderRadius: radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  section: { gap: space.lg },
+  plan: { gap: space.md },
+  targets: { gap: space.md },
+  divider: { height: 1, backgroundColor: colors.outlineStrong },
+  badge: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: colors.outlineStrong,
+    backgroundColor: colors.input,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  shortcuts: { flexDirection: 'row' },
+  shortcut: { flex: 1, alignItems: 'center', gap: space.sm },
+  shortcutIcon: { width: 54, height: 54 },
+  volume: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  between: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  baseline: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
   week: { flexDirection: 'row', gap: 6 },
   day: {
     flex: 1,
     alignItems: 'center',
     gap: 2,
-    paddingVertical: space.sm,
-    borderRadius: radius.md,
+    paddingVertical: space.md,
+    borderRadius: radius.full,
     borderWidth: 1,
     borderColor: 'transparent',
     backgroundColor: colors.input,

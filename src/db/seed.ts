@@ -3,6 +3,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import {
   DEFAULT_CATEGORY_ORDERS,
   DEFAULT_TAB_ORDER,
+  DEFAULT_THEME,
   migrateDatabase,
   type BenchTick,
   type Exercise,
@@ -395,8 +396,8 @@ export async function seedDatabase(db: SQLiteDatabase, today: string): Promise<v
     const first = await db.getFirstAsync<{ id: number }>('SELECT id FROM splits ORDER BY id LIMIT 1');
     await db.runAsync(
       `INSERT INTO user_profile (id, start_date, active_split_id, split_anchor_date, tab_order,
-         category_orders, primary_targets, secondary_targets, tracking_year)
-       VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         category_orders, primary_targets, secondary_targets, tracking_year, theme_accent)
+       VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       today,
       first?.id ?? null,
       today,
@@ -405,6 +406,7 @@ export async function seedDatabase(db: SQLiteDatabase, today: string): Promise<v
       JSON.stringify(DEFAULT_PRIMARY_TARGETS),
       JSON.stringify(DEFAULT_SECONDARY_TARGETS),
       Number(today.slice(0, 4)),
+      DEFAULT_THEME,
     );
   }
 }

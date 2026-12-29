@@ -1,7 +1,6 @@
-import { Comfortaa_700Bold } from '@expo-google-fonts/comfortaa/700Bold';
-import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
-import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
-import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
+import { Outfit_300Light } from '@expo-google-fonts/outfit/300Light';
+import { Outfit_400Regular } from '@expo-google-fonts/outfit/400Regular';
+import { Outfit_500Medium } from '@expo-google-fonts/outfit/500Medium';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -14,17 +13,15 @@ import { Toast } from '@/components/toast';
 import { DATABASE_NAME } from '@/db/schema';
 import { initDatabase } from '@/db/seed';
 import { AppProvider, useApp } from '@/state/app-state';
-import { colors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     ...MaterialIcons.font,
-    Comfortaa_700Bold,
-    Inter_400Regular,
-    Inter_600SemiBold,
-    Inter_700Bold,
+    Outfit_300Light,
+    Outfit_400Regular,
+    Outfit_500Medium,
   });
   if (!loaded && !error) return null;
 
@@ -39,7 +36,8 @@ export default function RootLayout() {
 
 /** Rendered once the saved data has loaded, so the splash screen can go. */
 function Routes() {
-  const { onboarded } = useApp().profile;
+  const { profile, theme } = useApp();
+  const { onboarded } = profile;
   useEffect(() => {
     SplashScreen.hideAsync();
   }, []);
@@ -48,7 +46,7 @@ function Routes() {
     <>
       <StatusBar style="light" />
       <Stack
-        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface } }}
+        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.glow.surface } }}
       >
         <Stack.Protected guard={onboarded}>
           <Stack.Screen name="(tabs)" />

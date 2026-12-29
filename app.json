@@ -2,16 +2,16 @@
   "expo": {
     "name": "Copper Blue",
     "slug": "copper-blue",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "copperblue",
     "userInterfaceStyle": "dark",
     "android": {
       "package": "com.copperblue.app",
-      "versionCode": 1,
+      "versionCode": 3,
       "adaptiveIcon": {
-        "backgroundColor": "#0B0F14",
+        "backgroundColor": "#14121C",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -27,18 +27,31 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0B0F14",
+          "backgroundColor": "#14121C",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 160
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "useLegacyPackaging": true,
+            "gifEnabled": false,
+            "webpEnabled": false,
+            "webpAnimated": false
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#0B0F14",
+    "backgroundColor": "#14121C",
     "extra": {
       "router": {
         "asyncRoutes": {
